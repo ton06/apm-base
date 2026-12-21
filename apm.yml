@@ -1,24 +1,26 @@
-# APM manifest — https://microsoft.github.io/apm/reference/manifest-schema/
+# Manifesto APM — https://microsoft.github.io/apm/reference/manifest-schema/
 name: apm-base
 version: 0.1.0
-description: Base APM package for AI agent primitives
+description: Fluxo de desenvolvimento orientado a especificação, skills e agentes para desenvolver e sustentar aplicações, em português do Brasil
 author: Wellington Oliveira Agostinho
 license: MIT
 
-# Publishable packages should leave targets unset; each consumer picks its harnesses.
-# targets: [copilot, claude, cursor, codex]
+# Pacotes publicados deixam targets sem definir: cada consumidor escolhe os seus harnesses.
+# Alvos testados: Claude Code e GitHub Copilot. Os arquivos usam só frontmatter padrão
+# (name, description, handoffs, applyTo) para facilitar outros alvos no futuro.
+# targets: [copilot, claude]
 
-# Explicit consent to deploy and pack all primitives authored under .apm/.
+# Consentimento explícito para implantar e empacotar todas as primitivas em .apm/.
 includes: auto
 
-# Add dependencies as the package grows:
+# Dependências, quando houver:
 # dependencies:
 #   apm:
-#     - github/awesome-copilot/skills/review-and-refactor#v1.0.0
+#     - dono/repositorio/caminho#v1.0.0
 #   mcp:
 #     - name: io.github.github/github-mcp-server
 #       transport: http
 
-# Commands runnable with `apm run <name>`:
+# Comandos executáveis com `apm run <nome>`:
 # scripts:
 #   audit: "apm audit"
