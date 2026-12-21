@@ -1,0 +1,24 @@
+# APM manifest — https://microsoft.github.io/apm/reference/manifest-schema/
+name: apm-base
+version: 0.1.0
+description: Base APM package for AI agent primitives
+author: Wellington Oliveira Agostinho
+license: MIT
+
+# Publishable packages should leave targets unset; each consumer picks its harnesses.
+# targets: [copilot, claude, cursor, codex]
+
+# Explicit consent to deploy and pack all primitives authored under .apm/.
+includes: auto
+
+# Add dependencies as the package grows:
+# dependencies:
+#   apm:
+#     - github/awesome-copilot/skills/review-and-refactor#v1.0.0
+#   mcp:
+#     - name: io.github.github/github-mcp-server
+#       transport: http
+
+# Commands runnable with `apm run <name>`:
+# scripts:
+#   audit: "apm audit"
