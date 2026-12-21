@@ -1,74 +1,129 @@
 # apm-base
 
-Base [APM](https://github.com/microsoft/apm) package for AI agent primitives.
-It ships one starter of each primitive type — skill, instruction, prompt, and agent — so
-you can copy, rename, and extend this repository into your own package.
+Pacote [APM](https://github.com/microsoft/apm) com um fluxo de **desenvolvimento orientado a especificação** e skills e agentes para **desenvolver e sustentar aplicações**, tudo em português do Brasil.
 
-## Requirements
+## Instalação
 
-- [APM CLI](https://microsoft.github.io/apm/getting-started/installation/)
-- Git
-
-## Install
-
-From a consumer repository that already has an `apm.yml`:
+Em um repositório que já tenha `apm.yml`:
 
 ```bash
 apm install ton06/apm-base
+apm compile   # gera AGENTS.md e CLAUDE.md com as instructions sempre ativas
 ```
 
-To pin a release, tag this repository (`vX.Y.Z` matching `version` in `apm.yml`) and install with:
+No Copilot, o `apm install` já implanta as instructions em `.github/instructions/`. No Claude Code e nos demais harnesses, as instructions com `applyTo: "**"` chegam pelo `AGENTS.md` (e pelo `CLAUDE.md`, que o importa) gerado por `apm compile`.
 
-```bash
-apm install ton06/apm-base#v0.1.0
+Depois, rode a skill `configurar-repositorio` uma vez e, em seguida, `definir-constituicao`.
+
+Para fixar uma versão, crie a tag `vX.Y.Z` (igual ao `version` do `apm.yml`) e instale com `apm install ton06/apm-base#v0.1.0`.
+
+## O fluxo
+
+```mermaid
+flowchart LR
+  K[definir-constituicao] --> F[definir-funcionalidade] --> D[dividir-em-specs]
+  D --> E[escrever-spec] --> P[planejar-spec] --> I[implementar-spec] --> R[revisar-implementacao]
+  R -- tarefas novas --> I
+  R -- próxima spec --> E
+  E -.-> V[verificar-requisitos]
+  P -.-> A[analisar-consistencia]
 ```
 
-## Test locally
+Uma **funcionalidade** é uma capacidade inteira do produto e pode envolver vários repositórios. Ela é dividida em **specs**, cada uma do tamanho de um PR em um único repositório.
 
-In this repository, deploy your own primitives into the harnesses you use:
+```text
+docs/
+  constituicao.md                 princípios, portões de qualidade, repositórios do sistema
+  sabatinas/                      perguntas e decisões das sabatinas avulsas
+features/
+  001-checkout/
+    funcionalidade.md             problema, histórias, critérios, índice de specs (todos os repositórios)
+    sabatina.md
+    specs/
+      02-tela-carrinho/           só as specs deste repositório
+        spec.md                   requisitos R… e cenários de aceite A…
+        plan.md
+        contracts/                contrato com a spec de outro repositório
+        tarefas.md
+        checklists/
+```
+
+- **Spec ativa pela branch:** `001-checkout/02-tela-carrinho`. O trabalho de definição da funcionalidade usa `001-checkout/funcionalidade`.
+- **Vários repositórios:** cada repositório guarda uma cópia de `funcionalidade.md` com o índice completo e indica qual é o repositório canônico. O índice mostra o status das specs de outros repositórios. Quando a dependência ainda está pendente, a implementação segue contra o contrato, com um dublê.
+- **Sabatinas em arquivo:** toda sabatina grava as perguntas, as recomendações, as respostas e as decisões em Markdown. Você pode responder no próprio arquivo.
+
+## Agentes
+
+| Agente | Propósito |
+| --- | --- |
+| [`conduzir-funcionalidade`](.apm/agents/conduzir-funcionalidade.agent.md) | Orquestra o fluxo e indica a próxima etapa |
+| [`definir-constituicao`](.apm/agents/definir-constituicao.agent.md) | Constituição do projeto |
+| [`definir-funcionalidade`](.apm/agents/definir-funcionalidade.agent.md) | Sabatina e `funcionalidade.md` |
+| [`dividir-em-specs`](.apm/agents/dividir-em-specs.agent.md) | Índice de specs e pastas |
+| [`escrever-spec`](.apm/agents/escrever-spec.agent.md) | `spec.md` da fatia |
+| [`planejar-spec`](.apm/agents/planejar-spec.agent.md) | Plano, contratos e tarefas |
+| [`implementar-spec`](.apm/agents/implementar-spec.agent.md) | Implementação com TDD |
+| [`revisar-implementacao`](.apm/agents/revisar-implementacao.agent.md) | Revisão contra a spec e os padrões |
+| [`verificar-requisitos`](.apm/agents/verificar-requisitos.agent.md) | Checklist da escrita da spec (opcional) |
+| [`analisar-consistencia`](.apm/agents/analisar-consistencia.agent.md) | Análise somente leitura (opcional) |
+| [`diagnosticar-bug`](.apm/agents/diagnosticar-bug.agent.md) | Bugs difíceis, falhas intermitentes, desempenho |
+| [`melhorar-arquitetura`](.apm/agents/melhorar-arquitetura.agent.md) | Oportunidades de aprofundar módulos |
+| [`triar-issues`](.apm/agents/triar-issues.agent.md) | Triagem de issues e PRs |
+
+Os agentes do fluxo declaram `handoffs` para a etapa seguinte. No Copilot eles aparecem como botões; nos outros harnesses, peça a próxima etapa pelo nome.
+
+## Skills
+
+O fluxo usa as nove skills de mesmo nome dos agentes acima. As skills de apoio são:
+
+| Skill | Propósito |
+| --- | --- |
+| [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
+| [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |
+| [`diagnosticar-bug`](.apm/skills/diagnosticar-bug/SKILL.md) | Reprodução, redução, hipóteses, instrumentação, correção |
+| [`projetar-modulos`](.apm/skills/projetar-modulos/SKILL.md) | Vocabulário de módulos profundos e costuras |
+| [`modelar-dominio`](.apm/skills/modelar-dominio/SKILL.md) | Glossário e ADRs |
+| [`prototipar`](.apm/skills/prototipar/SKILL.md) | Protótipos descartáveis de lógica ou de interface |
+| [`pesquisar`](.apm/skills/pesquisar/SKILL.md) | Pesquisa em fontes primárias, registrada em arquivo |
+| [`descrever-pr`](.apm/skills/descrever-pr/SKILL.md) | Descrição de PR com resumo visual, evidências e risco |
+| [`criar-assistente-manual`](.apm/skills/criar-assistente-manual/SKILL.md) | Script interativo para os passos que só uma pessoa pode fazer |
+| [`proteger-git`](.apm/skills/proteger-git/SKILL.md) | Hook do Claude Code que bloqueia git destrutivo |
+| [`escrever-para-agentes`](.apm/skills/escrever-para-agentes/SKILL.md) | Como escrever skills, agentes, instructions e AGENTS.md |
+| [`triar-issues`](.apm/skills/triar-issues/SKILL.md) | Estados de triagem e briefing para implementação |
+| [`melhorar-arquitetura`](.apm/skills/melhorar-arquitetura/SKILL.md) | Relatório de candidatos e decisão (invocada pelo usuário) |
+| [`passar-bastao`](.apm/skills/passar-bastao/SKILL.md) | Documento para continuar o trabalho em outra sessão (invocada pelo usuário) |
+| [`configurar-repositorio`](.apm/skills/configurar-repositorio/SKILL.md) | Tracker, rótulos, glossário e ADRs (invocada pelo usuário) |
+| [`modo-ultraenxuto`](.apm/skills/modo-ultraenxuto/SKILL.md) | Compressão máxima das respostas (invocada pelo usuário) |
+
+## Instructions e prompt
+
+| Primitiva | Propósito |
+| --- | --- |
+| [`respostas-enxutas`](.apm/instructions/respostas-enxutas.instructions.md) | Respostas curtas no chat, sem perder fatos técnicos; "modo normal" desliga |
+| [`mudanca-minima`](.apm/instructions/mudanca-minima.instructions.md) | A menor mudança que resolve a tarefa inteira, sem cortar segurança nem testes |
+| [`padroes-de-codigo`](.apm/instructions/padroes-de-codigo.instructions.md) | Regras gerais para qualquer alteração de código |
+| [`notas-de-release`](.apm/prompts/notas-de-release.prompt.md) | Notas de release desde uma referência do git |
+
+## Testar localmente
 
 ```bash
 apm install --target copilot,claude
+apm compile
 apm audit
 ```
 
-These commands write deployed files to harness folders such as `.github/`, `.agents/`, and
-`.claude/`, and generate `apm.lock.yaml`. Commit `apm.yml`, `apm.lock.yaml`, and `.apm/`;
-consumers install from `.apm/`, not from the deployed folders.
+Faça commit de `apm.yml`, `apm.lock.yaml` e `.apm/`. Os consumidores instalam a partir de `.apm/`, não das pastas implantadas.
 
-## What's included
+## Inspiração
 
-| Primitive | Path | Purpose |
-| --- | --- | --- |
-| Skill | [`.apm/skills/code-review/SKILL.md`](.apm/skills/code-review/SKILL.md) | Review checklist loaded when a request matches its description |
-| Instruction | [`.apm/instructions/coding-standards.instructions.md`](.apm/instructions/coding-standards.instructions.md) | General coding rules applied to every file (`applyTo: "**"`) |
-| Prompt | [`.apm/prompts/release-notes.prompt.md`](.apm/prompts/release-notes.prompt.md) | Draft Added/Changed/Fixed/Removed release notes since a git ref |
-| Agent | [`.apm/agents/code-reviewer.agent.md`](.apm/agents/code-reviewer.agent.md) | Code review persona that follows the code-review skill |
+O texto deste pacote é original. As ideias vêm destes projetos, a quem fica o crédito:
 
-## Adding primitives
+- [mattpocock/skills](https://github.com/mattpocock/skills): sabatina em árvore de decisões, TDD em fatias verticais, módulos profundos, diagnóstico de bugs e triagem.
+- [github/spec-kit](https://github.com/github/spec-kit): desenvolvimento orientado a especificação, com constituição, spec, plano e tarefas.
+- [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman): respostas enxutas que preservam a carga técnica.
+- [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): a menor mudança completa.
+- [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer): resumos visuais na descrição de mudanças.
 
-Create one markdown file (or folder) under `.apm/` for each primitive:
+## Licença
 
-- **Skill** — `.apm/skills/<name>/SKILL.md` with `name` matching the folder name and a
-  `description` that starts with "Use when…". Extra files go in `references/`, `scripts/`,
-  or `assets/` beside `SKILL.md`.
-- **Instruction** — `.apm/instructions/<name>.instructions.md` with `description` and an
-  `applyTo` glob.
-- **Prompt** — `.apm/prompts/<name>.prompt.md` with `description` and optional `input` entries
-  referenced as `${input:<name>}`.
-- **Agent** — `.apm/agents/<name>.agent.md` with `name` and `description`.
-
-Dependencies (other APM packages and MCP servers) are declared under `dependencies:` in
-[`apm.yml`](apm.yml). Leave `targets` unset in a published package so each consumer can pick
-its own harnesses.
-
-## Reference
-
-- [APM documentation](https://microsoft.github.io/apm/)
-- [Manifest schema](https://microsoft.github.io/apm/reference/manifest-schema/)
-- [Write primitives](https://microsoft.github.io/apm/producer/write-primitives/)
-- [Create a package](https://microsoft.github.io/apm/producer/create-a-package/)
-
-## License
-
-[MIT](LICENSE)
+[MIT](LICENSE).
