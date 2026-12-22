@@ -42,7 +42,7 @@ Formato:
 
 ❓ **P1** - **<título>**: <pergunta, com as opções quando houver>
 
-➡️ Recomendação: <resposta recomendada e o motivo>
+➡ Recomendação: <resposta recomendada e o motivo>
 
 **Resposta:**
 
