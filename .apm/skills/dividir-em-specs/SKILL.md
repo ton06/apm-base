@@ -32,8 +32,8 @@ Proponha a divisão ao usuário como uma tabela, antes de gravar. Uma spec que p
    | 01-api-carrinho (H1) | api | pendente | | |
    | 02-tela-carrinho (H1) | web | pendente | 01 | |
 
-   - **Status**: `pendente`, `em andamento` ou `pronta`.
-   - **Link**: issue ou PR, quando houver. Para specs de outros repositórios, ofereça criar a issue lá pelo issue tracker configurado (veja `configurar-repositorio`); é opcional.
+   - **Status**: `pendente`, `em andamento` ou `pronta`. O status `concluída` é só da funcionalidade inteira.
+   - **Link**: issue ou PR, quando houver; o do PR entra no fechamento da spec (`descrever-pr`). Para specs de outros repositórios, ofereça criar a issue lá pelo issue tracker configurado (veja `configurar-repositorio`); é opcional.
 
 2. Crie só as pastas das specs **deste** repositório: `features/NNN-nome/specs/NN-nome/`, vazias por enquanto. Specs de outros repositórios ficam apenas no índice.
 

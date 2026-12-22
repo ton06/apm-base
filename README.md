@@ -7,7 +7,7 @@ Pacote [APM](https://github.com/microsoft/apm) com um fluxo de **desenvolvimento
 Em um repositório que já tenha `apm.yml` (crie com `apm init`):
 
 ```bash
-apm install ton06/apm-base#v0.1.2
+apm install ton06/apm-base#v0.1.3
 apm compile   # gera AGENTS.md e CLAUDE.md com as instructions sempre ativas
 apm install   # retira as cópias de .claude/rules/ que o AGENTS.md passou a carregar
 ```
@@ -33,7 +33,8 @@ flowchart LR
   K[definir-constituicao] --> F[definir-funcionalidade] --> D[dividir-em-specs]
   D --> E[escrever-spec] --> P[planejar-spec] --> I[implementar-spec] --> R[revisar-implementacao]
   R -- tarefas novas --> I
-  R -- próxima spec --> E
+  R --> Z[descrever-pr]
+  Z -- próxima spec --> E
   E -.-> V[verificar-requisitos]
   P -.-> A[analisar-consistencia]
 ```
@@ -94,7 +95,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes acima. As skills de apoio s
 | [`modelar-dominio`](.apm/skills/modelar-dominio/SKILL.md) | Glossário e ADRs |
 | [`prototipar`](.apm/skills/prototipar/SKILL.md) | Protótipos descartáveis de lógica ou de interface |
 | [`pesquisar`](.apm/skills/pesquisar/SKILL.md) | Pesquisa em fontes primárias, registrada em arquivo |
-| [`descrever-pr`](.apm/skills/descrever-pr/SKILL.md) | Descrição de PR com resumo visual, evidências e risco |
+| [`descrever-pr`](.apm/skills/descrever-pr/SKILL.md) | Descrição de PR com resumo visual, evidências e risco; fecha a spec no índice |
 | [`criar-assistente-manual`](.apm/skills/criar-assistente-manual/SKILL.md) | Script interativo para os passos que só uma pessoa pode fazer |
 | [`proteger-git`](.apm/skills/proteger-git/SKILL.md) | Hook do Claude Code que bloqueia git destrutivo |
 | [`escrever-para-agentes`](.apm/skills/escrever-para-agentes/SKILL.md) | Como escrever skills, agentes, instructions e AGENTS.md |

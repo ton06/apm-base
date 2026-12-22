@@ -38,9 +38,15 @@ Cada apontamento leva arquivo e linha, o problema e a correção sugerida. Separ
 
 Os dois eixos podem rodar em paralelo, em subagentes com contexto limpo, cada um recebendo só o diff e os documentos do seu eixo.
 
+## O que nunca foi executado
+
+Os testes não alcançam tudo. Procure no diff o que ainda não rodou nenhuma vez: passos de workflow que só disparam na branch principal ou em uma tag, scripts interativos, migrações, tratamento de falha externa, builds de produção.
+
+Para cada um, faça um ensaio sem efeito externo: rode o próprio passo extraído do arquivo, com comandos falsos no lugar dos que publicam ou gravam, em um caso que deve passar e em um que deve falhar. O ensaio usa uma pasta temporária e dados descartáveis. O que não der para ensaiar vai para o relatório como **não executado**, com o motivo e como conferir depois.
+
 ## Registrar o que falta
 
-Se houver itens **parcial**, **ausente**, **contradiz** ou apontamentos que bloqueiam, acrescente ao fim de `tarefas.md` uma seção `## Revisão AAAA-MM-DD` com as novas tarefas (continuando a numeração), cada uma citando o requisito ou o apontamento. Não edite a spec, o plano nem o código.
+Se houver itens **parcial**, **ausente**, **contradiz** ou apontamentos que bloqueiam, acrescente ao fim de `tarefas.md` uma seção `## Revisão AAAA-MM-DD` com as novas tarefas (continuando a numeração), cada uma citando o requisito ou o apontamento. Se a spec já estava `pronta` no índice de `funcionalidade.md`, volte o status para `em andamento`. Não edite a spec, o plano nem o código.
 
 Para dependências de outro repositório ainda servidas por dublê, registre na mesma seção que o teste de integração real continua pendente e com qual spec.
 
@@ -49,10 +55,12 @@ Para dependências de outro repositório ainda servidas por dublê, registre na 
 1. Veredito em uma linha: **pronto para PR**, **pronto com pendências externas** ou **precisa de ajustes**.
 2. Tabela do eixo spec (requisito, situação, evidência).
 3. Lista do eixo padrões, primeiro o que bloqueia.
-4. Tarefas acrescentadas, se houver, e o próximo passo: `implementar-spec` para elas, ou `descrever-pr` se estiver pronto.
+4. O que foi ensaiado e o que continua **não executado**.
+5. Tarefas acrescentadas, se houver, e o próximo passo: `implementar-spec` para elas, ou `descrever-pr` se estiver pronto.
 
 ## Concluído quando
 
 - [ ] Todo requisito e cenário tem uma situação com evidência.
 - [ ] Todo apontamento tem arquivo, linha e correção.
+- [ ] Todo trecho que os testes não alcançam foi ensaiado ou aparece como não executado.
 - [ ] O que falta está em `tarefas.md`, e só lá.
