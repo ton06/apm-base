@@ -1,6 +1,6 @@
 # Manifesto APM — https://microsoft.github.io/apm/reference/manifest-schema/
 name: apm-base
-version: 0.1.1
+version: 0.1.2
 description: Fluxo de desenvolvimento orientado a especificação, skills e agentes para desenvolver e sustentar aplicações, em português do Brasil
 author: Wellington Oliveira Agostinho
 license: MIT

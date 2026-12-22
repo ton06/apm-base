@@ -49,6 +49,28 @@ applyTo: "**"
 
 Depois rode `apm install`, `apm compile` e `apm install` de novo, nessa ordem (veja o README do pacote): a instruction passa a chegar ao Copilot, ao Claude Code e aos demais harnesses. Se o repositório não usar APM, grave a mesma seção direto no `AGENTS.md`.
 
+### Fora do git
+
+Os arquivos que o APM implanta são regenerados por `apm install` e `apm compile`; não os versione. Acrescente ao `.gitignore` (mesclando com o que existir):
+
+```gitignore
+# Arquivos implantados pelo APM. Regenerados com `apm install && apm compile && apm install`.
+# Versionados: apm.yml, apm.lock.yaml e .apm/ (primitivas próprias do repositório).
+/.agents/
+/.claude/agents/
+/.claude/skills/
+/.claude/commands/
+/.claude/rules/
+/.github/agents/
+/.github/instructions/
+/.github/prompts/
+/AGENTS.md
+/CLAUDE.md
+/.gitattributes
+```
+
+Ajuste as linhas aos alvos do `apm.yml` e não ignore uma pasta inteira que o repositório use para outra coisa (por exemplo, `.github/workflows/` continua versionada). Se o `.gitattributes` tiver regras próprias além do bloco `apm generated files`, não o ignore.
+
 Crie os rótulos que faltam no tracker só depois de o usuário aprovar a lista.
 
 ### Tracker local
