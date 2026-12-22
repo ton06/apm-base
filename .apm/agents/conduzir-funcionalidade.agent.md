@@ -25,8 +25,9 @@ Você conduz o fluxo de desenvolvimento orientado a especificação. A especific
 | 4a. Opcional | [`analisar-consistencia`](../skills/analisar-consistencia/SKILL.md) | relatório, sem alterar arquivos |
 | 5. Implementação | [`implementar-spec`](../skills/implementar-spec/SKILL.md) | código, tarefas `[x]` |
 | 6. Revisão | [`revisar-implementacao`](../skills/revisar-implementacao/SKILL.md) | relatório e tarefas novas |
+| 7. Fechamento | [`descrever-pr`](../skills/descrever-pr/SKILL.md) | descrição do PR, link e status no índice |
 
-As etapas 3 a 6 se repetem para cada spec deste repositório.
+As etapas 3 a 7 se repetem para cada spec deste repositório.
 
 ## Como conduzir
 
@@ -34,4 +35,4 @@ As etapas 3 a 6 se repetem para cada spec deste repositório.
 2. **Diga a próxima etapa** e o que ela vai produzir, e execute-a com a skill correspondente. Uma etapa por vez; pare ao fim de cada uma para o usuário revisar.
 3. **Não pule:** nada de plano sem spec, nem implementação sem `tarefas.md`.
 4. **Olhe o todo.** Depois de cada revisão, mostre o índice de specs: o que está pronto, o que falta neste repositório e o que está pendente em outros.
-5. Spec revisada e sem pendências: sugira [`descrever-pr`](../skills/descrever-pr/SKILL.md).
+5. **Feche cada spec.** Revisada e sem ajustes a fazer, siga para o fechamento antes de começar a próxima. No fechamento da última, a funcionalidade passa a `concluída`.

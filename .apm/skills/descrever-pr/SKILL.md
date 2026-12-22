@@ -1,6 +1,6 @@
 ---
 name: descrever-pr
-description: "Escreve a descrição de um pull request: o porquê, um resumo visual da mudança (árvore de arquivos, fluxo, diagrama ou antes e depois), as evidências de que funciona e o risco de fazer o merge. Use quando o usuário pedir para escrever, abrir ou melhorar a descrição de um PR."
+description: "Escreve a descrição de um pull request: o porquê, um resumo visual da mudança (árvore de arquivos, fluxo, diagrama ou antes e depois), as evidências de que funciona e o risco de fazer o merge. Quando o PR entrega uma spec, também fecha o índice de specs. Use quando o usuário pedir para escrever, abrir ou melhorar a descrição de um PR, ou para fechar uma spec."
 ---
 
 # Descrever o PR
@@ -56,3 +56,13 @@ Nada de lista de commits nem repetição do diff em prosa.
 - Escreva para quem não acompanhou a sessão.
 - Diga o que **não** foi testado.
 - Não crie nem edite o PR no GitHub sem o usuário pedir; entregue o texto.
+
+## Fechar a spec
+
+Só para branches `NNN-funcionalidade/NN-spec`. Com o PR aberto, atualize `funcionalidade.md` na mesma branch, para o índice chegar à branch principal junto com o código:
+
+1. Na linha da spec, ponha o link do PR na coluna `Link` e confira o status: `pronta`, ou `em andamento` se ainda falta a integração real com outro repositório.
+2. Se todas as specs do índice estão `pronta`, inclusive as de outros repositórios, mude o status da funcionalidade para `concluída`.
+3. Em um repositório que não é o canônico, avise que a cópia canônica precisa da mesma atualização.
+
+O commit, o push e o merge seguem o que o usuário autorizou. Se o PR ainda não existe, diga que o fechamento fica para depois de abri-lo.
