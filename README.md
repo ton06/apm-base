@@ -7,7 +7,7 @@ Pacote [APM](https://github.com/microsoft/apm) com um fluxo de **desenvolvimento
 Em um repositório que já tenha `apm.yml` (crie com `apm init`):
 
 ```bash
-apm install ton06/apm-base#v0.1.1
+apm install ton06/apm-base#v0.1.2
 apm compile   # gera AGENTS.md e CLAUDE.md com as instructions sempre ativas
 apm install   # retira as cópias de .claude/rules/ que o AGENTS.md passou a carregar
 ```
@@ -19,6 +19,8 @@ Por que três comandos:
 - **Segundo `apm install`:** percebe que o `AGENTS.md` já carrega as instructions e remove as cópias de `.claude/rules/`. Sem ele, o Claude Code recebe as instructions duas vezes.
 
 Limitação conhecida: o Copilot lê tanto `.github/instructions/` quanto o `AGENTS.md`, então nele as instructions sempre ativas aparecem duas vezes. Na versão testada (APM 1.0.0), nenhuma opção do `apm compile` evita isso quando o alvo inclui o Copilot.
+
+Os arquivos implantados (`.agents/`, `.claude/`, `.github/agents|instructions|prompts/`, `AGENTS.md`, `CLAUDE.md`) não devem ser versionados no repositório consumidor; a skill `configurar-repositorio` acrescenta as linhas ao `.gitignore`. Versione `apm.yml`, `apm.lock.yaml` e `.apm/`.
 
 Não edite o `AGENTS.md` nem o `CLAUDE.md` à mão: o `apm compile` regenera os dois arquivos. Para regras do próprio repositório, crie uma instruction em `.apm/instructions/`.
 
