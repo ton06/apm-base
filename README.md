@@ -4,18 +4,25 @@ Pacote [APM](https://github.com/microsoft/apm) com um fluxo de **desenvolvimento
 
 ## Instalação
 
-Em um repositório que já tenha `apm.yml`:
+Em um repositório que já tenha `apm.yml` (crie com `apm init`):
 
 ```bash
-apm install ton06/apm-base
+apm install ton06/apm-base#v0.1.1
 apm compile   # gera AGENTS.md e CLAUDE.md com as instructions sempre ativas
+apm install   # retira as cópias de .claude/rules/ que o AGENTS.md passou a carregar
 ```
 
-No Copilot, o `apm install` já implanta as instructions em `.github/instructions/`. No Claude Code e nos demais harnesses, as instructions com `applyTo: "**"` chegam pelo `AGENTS.md` (e pelo `CLAUDE.md`, que o importa) gerado por `apm compile`.
+Por que três comandos:
+
+- **Primeiro `apm install`:** implanta as skills, os agentes, o prompt e as instructions. Para o Claude, as instructions vão para `.claude/rules/`; para o Copilot, para `.github/instructions/`.
+- **`apm compile`:** gera o `AGENTS.md`, com as instructions de `applyTo: "**"`, e um `CLAUDE.md` que o importa. Ele é necessário para Codex, Gemini e outros harnesses sem regras nativas.
+- **Segundo `apm install`:** percebe que o `AGENTS.md` já carrega as instructions e remove as cópias de `.claude/rules/`. Sem ele, o Claude Code recebe as instructions duas vezes.
+
+Limitação conhecida: o Copilot lê tanto `.github/instructions/` quanto o `AGENTS.md`, então nele as instructions sempre ativas aparecem duas vezes. Na versão testada (APM 1.0.0), nenhuma opção do `apm compile` evita isso quando o alvo inclui o Copilot.
+
+Não edite o `AGENTS.md` nem o `CLAUDE.md` à mão: o `apm compile` regenera os dois arquivos. Para regras do próprio repositório, crie uma instruction em `.apm/instructions/`.
 
 Depois, rode a skill `configurar-repositorio` uma vez e, em seguida, `definir-constituicao`.
-
-Para fixar uma versão, crie a tag `vX.Y.Z` (igual ao `version` do `apm.yml`) e instale com `apm install ton06/apm-base#v0.1.0`.
 
 ## O fluxo
 
@@ -109,6 +116,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes acima. As skills de apoio s
 ```bash
 apm install --target copilot,claude
 apm compile
+apm install
 apm audit
 ```
 

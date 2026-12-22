@@ -12,7 +12,7 @@ O leitor é um modelo que segue o texto ao pé da letra, carrega o texto inteiro
 - **Instruction** (`.apm/instructions/*.instructions.md`, com `applyTo`): regra que vale **sempre** para certos arquivos ou para toda conversa. Curta, porque é carregada em todo turno.
 - **Skill** (`.apm/skills/<nome>/SKILL.md`): procedimento que o agente carrega **quando precisa**. Pode ser longa e ter arquivos de apoio.
 - **Agente** (`.apm/agents/<nome>.agent.md`): uma persona com foco, que usa uma ou mais skills. Fino: o procedimento fica na skill.
-- **AGENTS.md / CLAUDE.md**: o que vale para o repositório inteiro e não é procedimento: comandos de build e teste, mapa de pastas, convenções.
+- **AGENTS.md / CLAUDE.md**: o que vale para o repositório inteiro e não é procedimento: comandos de build e teste, mapa de pastas, convenções. Em repositórios com APM, esses arquivos são gerados por `apm compile`: escreva uma instruction com `applyTo: "**"` em vez de editá-los.
 
 ## A descrição decide tudo
 

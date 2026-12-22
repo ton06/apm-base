@@ -5,7 +5,7 @@ description: "Faz a triagem de issues e PRs do issue tracker: classifica em bug 
 
 # Triar issues
 
-Use o issue tracker e os rótulos definidos por `configurar-repositorio` (seção de configuração em `AGENTS.md` ou `CLAUDE.md`). Sem configuração, sugira rodar `configurar-repositorio` antes.
+Use o issue tracker e os rótulos definidos por `configurar-repositorio` (seção `## Configuração das skills`, carregada no contexto como instruction). Sem configuração, sugira rodar `configurar-repositorio` antes.
 
 ## Estados
 

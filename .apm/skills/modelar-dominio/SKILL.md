@@ -9,7 +9,7 @@ O código, as specs e as conversas devem usar **a mesma palavra para a mesma coi
 
 ## Onde ficam
 
-Veja a seção de configuração em `AGENTS.md` ou `CLAUDE.md` (criada por `configurar-repositorio`). Sem configuração: `GLOSSARY.md` na raiz e ADRs em `docs/adr/`. Em monorepos, pode haver um glossário por contexto (`src/cobranca/GLOSSARY.md`); o mais próximo do código em questão vence.
+Veja a seção `## Configuração das skills`, gravada por `configurar-repositorio` e carregada no contexto como instruction. Sem configuração: `GLOSSARY.md` na raiz e ADRs em `docs/adr/`. Em monorepos, pode haver um glossário por contexto (`src/cobranca/GLOSSARY.md`); o mais próximo do código em questão vence.
 
 Se os arquivos não existirem, **não sugira criá-los de antemão**. Crie no momento em que o primeiro termo ou a primeira decisão for de fato resolvido.
 
