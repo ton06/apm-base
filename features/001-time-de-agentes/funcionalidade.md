@@ -1,7 +1,7 @@
 # Funcionalidade 001: time de agentes com orquestração
 
 - Repositório canônico: apm-base
-- Status: em definição
+- Status: em andamento
 - Criada em: 2026-12-23
 
 ## Problema
@@ -70,5 +70,16 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
+| 01-papeis-do-time (H4) | apm-base | em andamento | | |
+| 02-conducao-do-time (H1, H3, H6, H7) | apm-base | pendente | 01 | |
+| 03-configurar-time (H2) | apm-base | pendente | 02 | |
+| 04-time-no-agentrove (H1, H2, H5) | apm-base | pendente | 03 | |
+| 05-time-no-copilot (H5) | apm-base | pendente | 03 | |
 
-_A preencher com `dividir-em-specs`._
+O que cada spec entrega:
+
+- **01**: as cinco personas, utilizáveis uma a uma, e a revisão isolada de quem implementou. Inclui dizer nas skills que a lista de repositórios orienta e não bloqueia.
+- **02**: a condução, com as perguntas de início, a distribuição, o acompanhamento, as falhas e o relatório.
+- **03**: a configuração guiada de nomes e modelos e a troca por pedido.
+- **04**: a criação das personas no Agentrove e o disparo de cada agente com o seu modelo.
+- **05**: os ajustes para o Copilot. Nenhum agente é executado no Copilot por enquanto, por decisão de 2026-12-23; a spec espera a liberação do teste.
