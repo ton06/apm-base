@@ -5,7 +5,7 @@
 
 ## Resumo
 
-O QA ganha uma linha em cada tabela da configuração. Uma seção curta em `configurar-time` trata qualquer papel que falte, e a referência do Agentrove passa a criar uma persona por papel aceito, sem contar quantos são.
+O QA ganha uma linha em cada tabela da configuração. Uma seção curta em `configurar-time` trata qualquer papel que falte, e a referência do Agentrove passa a criar uma persona por papel aceito, sem contar quantos são, e a esperar o "sim" antes de atualizar as existentes.
 
 ## Contexto técnico
 
@@ -26,7 +26,7 @@ O que já existe e será aproveitado:
 | --- | --- |
 | 1. Texto próprio | atende |
 | 2. Uma fonte por regra | atende: ver "Onde fica cada regra" |
-| 3. A decisão é do usuário | atende: R4, R11 e R12; as deduções estão em "Assumido", na spec |
+| 3. A decisão é do usuário | atende: R4, R11, R12 e R13; as deduções estão em "Assumido", na spec |
 | 4. Testado em uso | atende com o teste abaixo; o que ele não alcança vai escrito no PR |
 | 5. Independente de ferramenta | atende: a regra geral fica em `configurar-time`, e o que é do Agentrove, na referência dele |
 | 6. Nada sensível no git | atende: a configuração e os registros do teste ficam fora do repositório |
@@ -37,7 +37,7 @@ O que já existe e será aproveitado:
 | --- | --- |
 | Perfil, proposta, papel que falta, recusa, fornecedor | `configurar-time` |
 | Formato do arquivo | `configurar-time/modelos/time.md` |
-| Persona: criar, reaproveitar, acionar sem ela | `conduzir-time/ferramentas/agentrove.md` |
+| Persona: criar, reaproveitar, atualizar, acionar sem ela | `conduzir-time/ferramentas/agentrove.md` |
 | Momento das perguntas de início | `conduzir-time`, sem mudança |
 
 ## Decisões
@@ -50,6 +50,9 @@ O que já existe e será aproveitado:
 - **Um só aviso de fornecedor.** A seção passa a comparar a implementação com a revisão e com o QA. Alternativa descartada: uma seção própria para o QA, que repetiria a regra. QA e revisão podem ficar no mesmo fornecedor.
 - **Sem número de papéis no texto.** "Crie as cinco" vira "uma para cada papel aceito". Alternativa descartada: trocar por "seis", que erraria de novo no próximo papel.
 - **`conduzir-time/SKILL.md` fica com a spec 02.** A condição dela para propor cita só a falta do arquivo ou da seção. O gatilho entra na descrição e no texto de `configurar-time`. Alternativa descartada: editar já a condição, porque a spec 02 altera esse arquivo em paralelo. Se A5 falhar, T12 acrescenta uma frase lá.
+- **Atualizar personas espera o "sim"** (decisão do usuário, 2026-12-24). A condução mostra o que muda e encerra a vez; só a resposta libera `update_persona`. Alternativa descartada: gravar e contar depois, porque a pessoa perderia a chance de recusar, e porque a versão intermediária, mostrar e seguir sem perguntar, falhou em `a8d1`, `a8e` e `a8f`: mandava parar e continuar ao mesmo tempo.
+- **Um "sim" para as personas e para o QA.** A mensagem lista os dois itens, e a pessoa pode aceitar só um deles. Alternativa descartada: duas confirmações, porque acrescentaria uma parada e fugiria da regra de R4.
+- **Trocar o trecho, e não reforçá-lo.** O item "Atualizar depois de uma versão nova do pacote" é reescrito mais curto. Alternativa descartada: somar outro aviso, porque o reforço anterior não mudou o resultado e manteria a contradição.
 - **README entra na spec.** Não estava na lista do pedido, mas quem já tem cinco papéis precisa saber como ganhar o QA. São duas frases, longe do parágrafo que a spec 02 deve mudar.
 
 ## Arquivos
@@ -64,7 +67,7 @@ O que já existe e será aproveitado:
 - `.apm/skills/conduzir-time/ferramentas/agentrove.md`: alterar
   - criação: uma persona por papel aceito;
   - time sem configuração: papel sem persona entra como novo;
-  - atualização: mostrar também o papel que falta;
+  - atualização: mostrar o que muda e o papel que falta, dizer o que o "sim" aceita e só gravar depois dele;
   - acionamento, passo 2: recriar só persona de papel que está na configuração; os demais rodam sem persona.
 - `README.md`: alterar, "Nomes e modelos" e o passo 3 do Agentrove
 
@@ -93,6 +96,8 @@ Antes do merge, tudo em pasta temporária fora do repositório:
 
 ## Riscos
 
+- A condução ainda grava antes do "sim": A8 roda três vezes, e a prova é o registro de chamadas, não o relato. Uma falha volta à arquitetura, sem novo reforço no texto.
+- Depois do "sim", a condução cria só a persona do QA, porque `configurar-time` diz que esse aceite não muda a persona dos outros: a conferência de A8 exige as cinco atualizações.
 - A condução lê o `time.md` sem abrir `configurar-time` e não oferece o QA: A5 roda três vezes; uma falha aciona T12.
 - O teste altera a configuração ou as personas reais: a trava evita; no fim, comparar o `time.md` real e `list_personas` com o que havia antes.
 - A gravação reescreve o arquivo inteiro e muda linha alheia: o `diff` de A6 só pode ter linhas do QA.

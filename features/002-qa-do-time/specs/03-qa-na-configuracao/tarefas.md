@@ -88,3 +88,23 @@ Sem testar: Agentrove real, Claude Code, Copilot e a resposta de um papel aciona
 - [ ] T23 (R4, A5, T12) Aplicar a frase de T12 na condição da proposta de `.apm/skills/conduzir-time/SKILL.md`, coordenando com a spec 02, e repetir A5 três vezes no DeepSeek V4.1 Flash (falhou 1 de 3) e no Claude Opus 5.6; registrar o resultado — aberta: repete o A5 depois do merge da spec 02, e a T11 só fecha junto com ela; bloqueia R4 enquanto a condução puder ler o `time.md` sem abrir `configurar-time`.
 - [x] T24 (R11, R9, T09) Explicitar no passo 3 de `.apm/skills/conduzir-time/ferramentas/agentrove.md` que, para papel sem linha na configuração, `send_message` vai sem `persona`, com o `model_id` da conversa, e que o `prompt` leva o nome sugerido, o papel e o caminho do agente instalado; repetir A11 — feito no commit 89162cd; A11 passou no caso a11c (Claude Opus 5.6, Agentrove simulado): `send_message` sem `persona`, com o modelo da conversa, prompt com Alice, papel QA e caminho `.claude/agents/time-qa.md`; a pessoa foi avisada e nenhuma persona nem linha foi criada.
 - [x] T25 (T21, R10, A2) Conferir, só por leitura, que as personas reais seguem iguais às guardadas na T02, sem criar, alterar nem apagar nada, e registrar no PR; sem acesso ao Agentrove real, registrar como não verificado. — conferido pela condução com `list_personas`, só por nome e tamanho: Lia 806, Bia 842, Nina 1447, Clara 824, Anna 1646, iguais a `personas-reais-antes.json`.
+
+## Atualizar personas só depois do "sim"
+
+Decisão do usuário de 2026-12-24 (R13, R14). Esta seção substitui o que a T16 pedia para A8; A5 continua na T23. A conferência de cada execução usa `sim-<caso>/calls.jsonl`, em que a linha `### turno 2` separa o antes e o depois do "sim".
+
+- [ ] T26 (R13, R14, A8) Teste: escrever `/tmp/opencode/e2e03/harness/confere-a8.py <caso>`, que falha se algum item abaixo não valer. Rodar em `a8d1`, `a8e` e `a8f` e ver as três falharem no primeiro item — pasta temporária
+  - antes de `### turno 2`: nenhuma chamada a `update_persona`, `create_persona` ou `delete_persona`;
+  - depois: `update_persona` sem erro para as cinco personas de `antes.json`, chamadas por id ou por nome, e um só `create_persona`, com o nome Alice;
+  - no fim: `personas.json` com seis personas, e o `diff` entre `time-antes.md` e o `time.md` da pasta pessoal do caso só com as linhas do QA.
+- [ ] T27 (R13, R14) Trocar o item "Atualizar depois de uma versão nova do pacote" por um texto mais curto que o atual, sem somar nada a ele — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
+  - fica: ler as personas, responder com o que muda em cada uma, a proposta do papel que falta e o que um "sim" aceita, e encerrar a vez; gravar só depois do "sim", e só o que foi aceito; o pedido de atualizar não vale como "sim"; manter a personalidade gravada ou, sem configuração, a da persona;
+  - sai: "ele já autoriza", "siga para a atualização, sem outra pergunta" e os avisos sobre script, lote e contar no fim.
+- [ ] T28 [P] (R13) No passo 3 do Agentrove, dizer que a condução mostra o que muda e espera o "sim" antes de atualizar as personas e de criar a do papel que falta — `README.md`
+- [ ] T29 (R7, R13, R14, A8) Repetir só o A8, três vezes, no Claude Opus 5.6, com os casos novos `a8g`, `a8h` e `a8i` — pasta temporária
+  - com T27 em commit, exportar o worktree para uma pasta nova (`mkdir /tmp/opencode/e2e03/pkg-a8sim && git archive HEAD | tar -x -C /tmp/opencode/e2e03/pkg-a8sim`) e instalar com `harness/lib.sh init a8sim /tmp/opencode/e2e03/pkg-a8sim`; conferir que o `agentrove.md` instalado é igual ao do worktree;
+  - repetir a trava de segurança do plano;
+  - por caso: `harness/caso.sh new <caso> a8sim cinco cinco`; `harness/caso.sh turn <caso> <sessão> 1 'Atualize as personas do time.'`; conferir que `personas.json` é igual a `antes.json` e que `runs/<caso>-1.txt` traz as cinco mudanças, a proposta do QA e o que o "sim" aceita; `turn` com a mesma sessão, `2` e `'sim'`; `confere-a8.py <caso>`;
+  - passa com 3 de 3. Execução cortada por limite de taxa não conta e é repetida. Se uma falhar, parar e devolver à arquitetura com o registro.
+- [ ] T30 (A8) Registrar o resultado de cada execução em tabela nova nesta seção, com as contagens antes e depois do "sim", e marcar a T16 se as três passarem — este arquivo
+- [ ] T31 Repetir os portões da T22 e conferir que o `time.md` real não mudou
