@@ -2,8 +2,8 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: revisão da spec 01-papel-de-qa
+- Situação: esperando o usuário: três decisões levantadas pela revisão
+- Próximo passo: implementação executa T20 a T26, depois das decisões
 
 ## Tarefas
 
@@ -16,7 +16,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 3 | — | arquitetura | divisão em specs e correção de três erros de digitação no `funcionalidade.md` | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: índice com três specs (proposta), commit f264efb | 0 |
 | 4 | 01-papel-de-qa | arquitetura | spec, plano e tarefas | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: `spec.md`, `plan.md`, `tarefas.md`, commit 3119080 | 0 |
 | 5 | 01-papel-de-qa | implementação | tarefas da spec e teste em uso | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 70109c5 | 0 |
-| 6 | 01-papel-de-qa | revisão | revisão da implementação | opencode:omniroute-claude/claude/claude-opus-5-6 | em curso | 0 |
+| 6 | 01-papel-de-qa | revisão | revisão da implementação | opencode:omniroute-claude/claude/claude-opus-5-6 | precisa de ajustes: T20 a T26 em `tarefas.md` | 1 |
 
 ## Decisões do usuário
 
@@ -36,8 +36,8 @@ Recomendações do time adotadas sem resposta do usuário.
 
 - O QA não executa, no ambiente publicado, ação sem volta ou que atinja outras pessoas sem autorização do usuário — motivo: segurança do ambiente publicado; onde está: `specs/01-papel-de-qa/spec.md`
 - Se o tracker recusar o registro, o bug vai para `issues/`, com aviso — motivo: não perder o achado; onde está: `specs/01-papel-de-qa/spec.md`
-- Falha fora da spec vira observação na devolução, e não bug — motivo: o QA testa o que a spec promete; onde está: `specs/01-papel-de-qa/spec.md`
-- O arquivo em `issues/` só recebe commit quando o pedido indica a branch; a spec 02 define qual — motivo: depois do merge não há branch de spec; onde está: `specs/01-papel-de-qa/spec.md`
+- Falha fora da spec vira observação na devolução, e não bug — motivo: o QA testa o que a spec promete; onde está: `specs/01-papel-de-qa/plan.md`
+- O arquivo em `issues/` só recebe commit quando o pedido indica a branch; a spec 02 define qual — motivo: depois do merge não há branch de spec; onde está: `specs/01-papel-de-qa/plan.md`
 
 ## Não verificado
 
