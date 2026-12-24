@@ -1,0 +1,28 @@
+# Andamento: <NNN-nome>
+
+- Paradas: <a cada etapa | só nas decisões | só no fim>
+- Agentes ao mesmo tempo: <número>
+- Situação: <em andamento | esperando o usuário: motivo | concluída>
+- Próximo passo: <papel e tarefa>
+
+## Tarefas
+
+Uma linha por acionamento, na ordem. `Devoluções` conta quantas vezes a spec já voltou da revisão para a implementação.
+
+| Nº | Spec | Papel | Tarefa | Modelo | Resultado | Devoluções |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | <NN-nome ou —> | <papel> | <em poucas palavras> | <modelo, ou "da conversa"> | <em curso, ou o resultado e o arquivo> | 0 |
+
+## Decisões do usuário
+
+- <AAAA-MM-DD>: <decisão ou autorização, com o que ela cobre>
+
+## Assumidas
+
+Recomendações do time adotadas sem resposta do usuário.
+
+- <decisão> — motivo: <...>; onde está: <arquivo>
+
+## Não verificado
+
+- <o que ninguém rodou ou confirmou, e como conferir>
