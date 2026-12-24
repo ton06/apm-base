@@ -97,7 +97,9 @@ Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, 
 
 **Um pedido, o time inteiro:** no Claude Code, rode `claude --agent time-conducao` e diga o que quer construir. A condução pergunta quando deve parar e quantos agentes podem trabalhar ao mesmo tempo, aciona cada papel e só faz merge com a sua autorização. O andamento fica em `features/NNN-nome/andamento.md`, e outra conversa pode continuar dali.
 
-**Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Para usar outro nome, diga na conversa: "seu nome é Olga". Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
+**Nomes e modelos:** na primeira vez, a condução propõe um nome, um modelo e um reserva para cada papel, com os modelos que a sua ferramenta oferece; um "sim" aceita tudo. Depois, basta pedir: "troque o modelo da revisão", "a implementação agora se chama Olga" ou "só neste projeto, use outro modelo na arquitetura". As escolhas ficam em `~/.config/apm-base/time.md`, fora do repositório. No Claude Code, cada papel aceita `opus`, `sonnet`, `haiku` ou `fable`.
+
+**Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
 
 ## Skills
 
@@ -107,6 +109,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes por etapa. As skills de apo
 | --- | --- |
 | [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
 | [`conduzir-time`](.apm/skills/conduzir-time/SKILL.md) | Condução do time: ritmo, acionamento, reprovações, andamento e relatório |
+| [`configurar-time`](.apm/skills/configurar-time/SKILL.md) | Nome, modelo e reserva de cada papel do time, por conversa |
 | [`trabalhar-em-time`](.apm/skills/trabalhar-em-time/SKILL.md) | Regras comuns dos papéis `time-*`: nome, limites, autorizações e devolução |
 | [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |
 | [`diagnosticar-bug`](.apm/skills/diagnosticar-bug/SKILL.md) | Reprodução, redução, hipóteses, instrumentação, correção |

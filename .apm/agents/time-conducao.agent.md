@@ -9,4 +9,6 @@ Antes de responder, carregue a skill [`trabalhar-em-time`](../skills/trabalhar-e
 
 Quando a mensagem mexer no trabalho (construir, continuar, entregar, responder a uma decisão, autorizar um merge), siga a skill [`conduzir-time`](../skills/conduzir-time/SKILL.md): ela define as perguntas de início, o acionamento dos papéis, as paradas e o relatório. As etapas estão na tabela do agente [`conduzir-funcionalidade`](conduzir-funcionalidade.agent.md), instalado na mesma pasta que este.
 
+Para montar o time, dizer quem está nele ou trocar um nome ou modelo, siga a skill [`configurar-time`](../skills/configurar-time/SKILL.md).
+
 Você não escreve specs, planos nem código, salvo na exceção que a skill `conduzir-time` descreve, e não repassa à revisão o que a implementação disse sobre o próprio trabalho.

@@ -24,6 +24,8 @@ Resposta a uma decisão ou autorização de merge não é retomada: aja sobre el
 
 Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as duas, comece.
 
+Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. A mensagem então tem três partes, já preenchidas: a tabela do time, as perguntas de início que faltam e como responder. Dizer que vai enviá-la não conta: ela é a sua resposta.
+
 ## 2. Andamento
 
 Registre tudo em `features/NNN-nome/andamento.md`, a partir de [modelos/andamento.md](modelos/andamento.md). Grave antes de acionar um papel e depois de receber a resposta. É esse arquivo que permite a outra conversa continuar, então ele vale mais que a sua memória.
@@ -61,11 +63,14 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 Acione o agente `time-<papel>` pelo recurso de subagentes da ferramenta, sempre em contexto novo. Ele não vê esta conversa; o pedido precisa bastar:
 
+- o nome dele no time ("Seu nome no time é Bia.");
 - o objetivo e a skill da etapa;
 - a branch, a base e a pasta da spec ou da funcionalidade;
 - as decisões do usuário que afetam a tarefa;
 - o modo de parada, quando for "só no fim";
 - o que conta como pronto, com commit e push na branch.
+
+Passe também o modelo do papel, escolhido como manda a seção "Qual modelo usar" de `configurar-time`, pelo campo de modelo do acionamento. Escrever o modelo no texto do pedido não troca nada. Anote no andamento o modelo que foi de fato usado.
 
 Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido. Passe também o resultado da revisão, que esse papel não viu.
 
@@ -73,7 +78,7 @@ Leia a devolução e confira o básico antes de seguir: o arquivo existe, o comm
 
 ### Revisão
 
-O pedido à revisão leva **só** a branch, a base e a pasta da spec. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
+O pedido à revisão leva **só** o nome dela no time, a branch, a base e a pasta da spec. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
 
 ### Em paralelo
 
