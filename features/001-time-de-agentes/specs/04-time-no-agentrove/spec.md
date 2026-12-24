@@ -15,7 +15,7 @@ Sem sabatina própria: as decisões P1, P7 a P12 e P15 a P18 da funcionalidade r
 
 - **R1**: ao gravar a configuração no Agentrove, deve existir uma persona para cada papel, com o nome escolhido e as instruções do agente daquele papel.
 - **R2**: uma persona que não é do time nunca deve ser alterada nem apagada. Se o nome já estiver em uso por outra, a pessoa deve escolher outro nome.
-- **R3**: renomear deve criar a persona nova e manter a antiga. A antiga só sai com autorização, depois do aviso de que conversas que a usam seguem sem persona e de que não há como listá-las com certeza.
+- **R3**: renomear deve criar a persona nova e manter a antiga. A antiga só sai com autorização, depois do aviso de quais rotinas e canais a usam e de que as conversas seguem sem persona, sem que se possa listá-las.
 - **R4**: os modelos propostos devem vir da listagem do Agentrove, e o fornecedor deve ser deduzido do modelo, e não do agente que o executa.
 - **R5**: cada papel deve ser acionado em um sub-thread novo da conversa atual, com a persona e o modelo escolhidos e um título que diga quem é e o que faz.
 - **R6**: antes de acionar, a condução deve conferir que a persona existe, porque o Agentrove roda sem ela e sem erro quando o nome não bate.
@@ -24,7 +24,7 @@ Sem sabatina própria: as decisões P1, P7 a P12 e P15 a P18 da funcionalidade r
 - **R9**: em paralelo, cada spec deve ter um worktree na própria branch, reaproveitado por todos os papéis dela.
 - **R10**: sem as ferramentas do Agentrove, nada muda no comportamento das outras ferramentas.
 - **R11**: a memória compartilhada deve receber só preferências duráveis do usuário, qualquer que seja o papel.
-- **R12**: com o time já criado e sem configuração, a condução deve reaproveitar os nomes e as personas e perguntar só os modelos.
+- **R12**: com o time já criado e sem configuração, a condução deve reaproveitar os nomes e as personas e perguntar só os modelos. Com mais de uma persona para o mesmo papel, deve perguntar qual vale.
 - **R13**: um sub-thread interrompido não deve ser acionado de novo sem perguntar ao usuário.
 
 ## Cenários de aceite

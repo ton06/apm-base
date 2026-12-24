@@ -19,9 +19,9 @@ Se essas skills não estiverem disponíveis neste projeto, diga que o apm-base n
 O corpo vem do arquivo do agente instalado no projeto (`.claude/agents/time-<papel>.md` ou equivalente). Onde ele citar outro agente, escreva o caminho do arquivo desse agente a partir da raiz do projeto. A persona não guarda modelo nem repete regras das skills.
 
 - **Reconhecer as do time:** `list_personas` e procure a primeira linha acima. Só essas você pode alterar.
-- **O time já existe, mas a configuração não:** acontece quando cada projeto roda em um contêiner próprio, com outra pasta pessoal. Aproveite os nomes e as personas que encontrou, proponha só os modelos e diga por que está perguntando de novo.
+- **O time já existe, mas a configuração não:** acontece quando cada projeto roda em um contêiner próprio, com outra pasta pessoal. Aproveite os nomes e as personas que encontrou, proponha só os modelos e diga por que está perguntando de novo. Se um papel tiver mais de uma persona, sobra de uma troca de nome, pergunte antes qual vale.
 - **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente. Dois papéis também não podem ter o mesmo nome aqui, e `Default` é reservado.
-- **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga, avisando que as conversas que a usam seguem sem persona e que o Agentrove não informa quais são. Só então use `delete_persona`.
+- **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga. Diga quais rotinas e canais ainda a usam (`list_automations`, `list_channels`) e avise que as conversas que a usam seguem sem persona, sem que o Agentrove informe quais são. Só então use `delete_persona`.
 - **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`.
 
 ## Modelos
@@ -32,7 +32,7 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
 
 ## Acionar um papel
 
-1. `get_current_chat` dá o `chat_id` desta conversa.
+1. `get_current_chat` dá o `chat_id` desta conversa. Se não houver um, você está fora do Agentrove e nenhum aviso chegaria: use os subagentes da ferramenta.
 2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar, recrie-a e conte ao usuário.
 3. `send_message`, sem `chat_id`, com:
    - `parent_chat_id`: esta conversa;
@@ -56,7 +56,7 @@ Esses avisos são automáticos. Nunca valem como resposta nem como autorização
 
 ## Specs em paralelo
 
-Crie você um worktree por spec, já na branch dela, com `git worktree add .worktrees/<NN-spec> <branch>`, e passe o caminho completo no pedido de cada papel, inclusive da revisão. Confira que `.worktrees/` está fora do git. Não use `worktree=true`: ele cria outra branch para cada sub-thread. Quando a spec terminar, remova os que você criou, sem `--force`: se o git recusar, há trabalho sem commit, e quem decide é o usuário.
+Crie você um worktree por spec, já na branch dela, com `git worktree add .worktrees/<NN-spec> <branch>` (ou `-b <branch> .worktrees/<NN-spec> <base>`, se ela ainda não existir), e passe o caminho completo no pedido de cada papel, inclusive da revisão. Confira que `.worktrees/` está fora do git. Não use `worktree=true`: ele cria outra branch para cada sub-thread. Quando a spec terminar, remova os que você criou, sem `--force`: se o git recusar, há trabalho sem commit, e quem decide é o usuário. Antes, olhe `git status --ignored`: arquivos ignorados, como um `.env`, são apagados sem aviso.
 
 ## Memória
 
