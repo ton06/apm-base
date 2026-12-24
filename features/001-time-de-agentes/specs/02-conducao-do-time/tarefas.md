@@ -40,7 +40,7 @@ Segunda revisão, em sessão nova e também por leitura. Veredito: precisa de aj
 - [x] T13 (R6, A5) Registrar o que a implementação não verificou só depois da aprovação — `.apm/skills/conduzir-time/SKILL.md`
 - [x] T14 (R8, R9, R10) Specs em paralelo: onde fica cada autorização e o que fazer no conflito do segundo PR — `.apm/skills/conduzir-time/SKILL.md`
 - [x] T15 (R9) Esperar os checks terminarem e corrigir o andamento se o merge não acontecer — `.apm/skills/conduzir-time/SKILL.md`
-- [x] T16 (R1) Marcar como assumida a regra de não repetir a pergunta já respondida no pedido — `spec.md`
+- [x] T16 (R1) Não repetir a pergunta já respondida no pedido: confirmado pelo usuário em 2026-12-24 — `spec.md`, `sabatina.md`
 - [x] T17 Repetir A1, A2, A3 e A6 com o texto final e rodar o limite de um, o merge de dois PRs e o modo "a cada etapa"
 
 Também aceitas as sugestões: pedir commit e push, passar o resultado da revisão a quem abre o PR, procurar respostas anteriores em outras branches e avisar no modelo que `Resultado` leva só o fato.

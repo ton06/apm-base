@@ -32,7 +32,7 @@ Conferidos no código do Agentrove v0.1.104.
 - P1: personas fixas e versionadas; a condução decide quem faz o quê e pode propor uma persona nova, que só entra com aprovação.
 - P2: cinco papéis (condução, produto, arquitetura, implementação e revisão). As sugestões iniciais de nome são todas femininas: Nina, Lia, Clara, Bia e Vera. Substitui os nomes Theo e Caio, das tabelas da P2 e da P9.
 - P3: frases curtas, em primeira pessoa, com um traço próprio por papel; toda persona segue sempre as instructions de `.apm`.
-- P4: a condução pergunta, no início da conversa, quando deve parar (a cada etapa, só nas decisões ou só no fim) e segue a resposta.
+- P4: a condução pergunta, no início da conversa, quando deve parar (a cada etapa, só nas decisões ou só no fim) e segue a resposta. Se o próprio pedido já trouxer a resposta, ela não pergunta de novo (decisão de 2026-12-24).
 - P5: o time cria branch, faz commit, dá push da própria branch e abre PR; merge, tag, release e exclusões pedem autorização.
 - P6: trabalho reprovado volta no máximo duas vezes; na terceira, a condução para e apresenta o problema e as opções.
 - P7: **o fluxo não depende de uma ferramenta**. O uso principal é no Agentrove, mas ele também roda direto no Claude Code e no Copilot. De onde vêm os modelos é assunto da instância, não do pacote.

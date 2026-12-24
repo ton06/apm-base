@@ -13,7 +13,7 @@ Sem sabatina própria: as decisões P4 a P6, P10, P11, P19 e P20 da funcionalida
 
 ## Requisitos
 
-- **R1**: ao começar ou retomar uma funcionalidade, a condução deve perguntar, em uma única mensagem, quando parar (a cada etapa, só nas decisões ou só no fim) e quantos agentes podem trabalhar ao mesmo tempo, sugerindo a última resposta ou, sem ela, "só nas decisões" e um limite de três. Antes da resposta, não deve acionar nenhum papel. Se o próprio pedido já trouxer uma resposta, não a pergunta de novo (assumida: a P4 diz "sempre"; falta a confirmação do usuário).
+- **R1**: ao começar ou retomar uma funcionalidade, a condução deve perguntar, em uma única mensagem, quando parar (a cada etapa, só nas decisões ou só no fim) e quantos agentes podem trabalhar ao mesmo tempo, sugerindo a última resposta ou, sem ela, "só nas decisões" e um limite de três. Antes da resposta, não deve acionar nenhum papel. Se o próprio pedido já trouxer uma resposta, não a pergunta de novo.
 - **R2**: a condução não deve fazer essas perguntas quando a pessoa só tira uma dúvida.
 - **R3**: a condução deve acionar o papel de cada etapa, na ordem do fluxo, e não deve escrever specs, planos nem código.
 - **R4**: a condução deve parar só nos pontos do modo escolhido, nas autorizações obrigatórias e na falha repetida.
