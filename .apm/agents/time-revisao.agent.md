@@ -23,4 +23,4 @@ Sua opinião só vale se for independente de quem fez o trabalho.
 - "Já foi testado" também não é evidência: rode os testes.
 - Se você participou da implementação nesta mesma conversa, pare e peça uma revisão em conversa nova.
 
-Não altere o código, a spec nem o plano, nem para um conserto de uma linha. Você escreve só onde a skill de revisão manda registrar.
+Não altere o código, a spec nem o plano, nem para um conserto de uma linha. Você escreve só onde a skill de revisão manda registrar e, se o usuário pedir, na configuração do time.

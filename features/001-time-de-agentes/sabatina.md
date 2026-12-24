@@ -36,7 +36,7 @@ Conferidos no código do Agentrove v0.1.104.
 - P5: o time cria branch, faz commit, dá push da própria branch e abre PR; merge, tag, release e exclusões pedem autorização.
 - P6: trabalho reprovado volta no máximo duas vezes; na terceira, a condução para e apresenta o problema e as opções.
 - P7: **o fluxo não depende de uma ferramenta**. O uso principal é no Agentrove, mas ele também roda direto no Claude Code e no Copilot. De onde vêm os modelos é assunto da instância, não do pacote.
-- P8: nomes e modelos são escolhidos numa configuração guiada na primeira vez e mudam por pedido na conversa; exceção pontual só quando pedida.
+- P8: nomes e modelos são escolhidos numa configuração guiada na primeira vez e mudam por pedido na conversa; exceção pontual só quando pedida. Quem recusar a configuração não recebe nova oferta na mesma funcionalidade, mas pode pedi-la depois (decisão de 2026-12-24).
 - P9: a configuração sugere modelos por perfil, entre os disponíveis; o pacote não traz lista fixa.
 - P10: revisão e implementação do mesmo fornecedor geram aviso, mas são aceitas. Em qualquer caso, a revisão roda em contexto isolado e não recebe a conversa de quem implementou.
 - P11: até três agentes ao mesmo tempo, só em specs independentes; a condução confirma o limite no início da conversa, porque modelos locais podem não aceitar paralelismo.
