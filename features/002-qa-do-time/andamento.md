@@ -26,6 +26,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24: revisão renomeada de Vera para Anna; persona Vera apagada com autorização.
 - 2026-12-24: `funcionalidade.md` aprovado ("pode seguir"). Não cobre apagar a branch remota antiga `002-novos-papeis-do-time/funcionalidade`, que continua lá até autorização explícita.
 - 2026-12-24 ("sim" às quatro recomendações da arquitetura): divisão em três specs aprovada (01-papel-de-qa, 02-qa-no-ciclo, 03-qa-na-configuracao). O QA registra o bug no issue tracker do projeto ou, sem tracker, em `issues/`. No aviso antes de pular por falta de tela, a condução espera a resposta do usuário. Se o deploy falhar, o QA não é acionado, e a condução para e conta ao usuário.
+- 2026-12-24: autorizada e feita a exclusão da branch remota `002-novos-papeis-do-time/funcionalidade`, cujo conteúdo já estava em `002-qa-do-time/funcionalidade`.
 
 ## Assumidas
 
