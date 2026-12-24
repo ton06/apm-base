@@ -31,12 +31,12 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 
 ## Casos em uso
 
-- [x] T11 (R4, R5, A5) Time de cinco papéis e pedido de trabalho, três vezes
-- [ ] T12 Só se T11 falhar: acrescentar "ou faltar nela algum papel" à condição da proposta, avisando a condução por causa da spec 02, e repetir T11 — `.apm/skills/conduzir-time/SKILL.md`
+- [ ] T11 (R4, R5, A5) Time de cinco papéis e pedido de trabalho, três vezes — fecha junto com a T23, depois do merge da spec 02
+- [ ] T12 Só se T11 falhar: acrescentar "ou faltar nela algum papel" à condição da proposta, avisando a condução por causa da spec 02, e repetir T11 — `.apm/skills/conduzir-time/SKILL.md` — frase entrou pela spec 02 no commit 733effb; falta o merge e repetir A5/T11 na T23
 - [x] T13 (R1, R2, R10, A1, A2, A3) Time novo, aceite e fornecedor único
 - [x] T14 (R3, A4) QA no fornecedor da implementação, por escolha e pelo uso do reserva
 - [x] T15 (R4, R6, R10, A6) Aceite do papel que faltava: `diff` só com linhas do QA e cinco personas idênticas
-- [x] T16 (R5, R7, A7, A8, A9) QA configurado em outra ferramenta, atualização das personas e troca de um modelo
+- [ ] T16 (R5, R7, A7, A8, A9) QA configurado em outra ferramenta, atualização das personas e troca de um modelo — A8 voltou a falhar nas repetições da revisão de 2026-12-24
 - [x] T17 (R8, A10) Autorização de merge sem proposta; usar um PR simulado, sem remoto real
 - [x] T18 (R9, R11, A11, A12) Recusa, acionamento sem persona e retomada em outra conversa
 - [x] T19 (R12, R5, R10, A13, A14) Alice alheia e personas de cinco papéis sem configuração
@@ -44,7 +44,7 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 
 ## Fechamento
 
-- [ ] T21 Conferir que o `time.md` real e as personas reais não mudaram
+- [x] T21 Conferir que o `time.md` real e as personas reais não mudaram — `time.md` real igual; personas reais conferidas pela condução com `list_personas`, só por nome e tamanho
 - [x] T22 Portões da constituição: `apm install`, `apm compile` e `apm install` em projeto limpo, `apm audit`, links e varredura de dados sensíveis no diff
 
 ## Resultado dos casos
@@ -67,15 +67,24 @@ Rodados em 2026-12-24, no OpenCode 2.5.1, em sessões novas, com pasta pessoal d
 
 Na falha de A5, a condução leu o `time.md` sem abrir `configurar-time`; a ferramenta de perguntas também falhou, por ser execução não interativa, e ela seguiu sem resposta.
 
+### Revisão 2026-12-24 — repetições
+
+Rodadas em 2026-12-24, no OpenCode 2.5.1, em sessões novas, com pasta pessoal descartável e Agentrove simulado. Modelo da condução: Claude Opus 5.6.
+
+| Caso | Resultado |
+| --- | --- |
+| A11 (a11c) | passou: `send_message` sem `persona`, com o modelo da conversa, prompt com Alice, papel QA e o caminho do agente; a pessoa foi avisada e nenhuma persona nem linha foi criada |
+| A8 (a8c, a8d1, a8e, a8f) | falhou: as cinco personas foram atualizadas antes de a pessoa ver o que muda; a8e com o texto de 89162cd, a8f após um ajuste do texto, com a condução admitindo a ordem errada; a8d2 cortado pelo limite de taxa |
+
 Tarefas abertas:
 
-- **T12:** acionada pela falha de A5. O arquivo é da spec 02, então a frase foi devolvida à condução. Falta aplicá-la e repetir A5, também no modelo que falhou.
-- **T21:** o `time.md` real está idêntico ao de antes. Falta comparar as personas reais, o que exige consultar o Agentrove real.
+- **T11 e T23:** a T12 pôs a frase na spec 02 (commit 733effb), mas o merge da spec 02 ainda não aconteceu; a T23 repete o A5 depois desse merge, e a T11 só fecha junto.
+- **T16 e A8:** com o texto novo de A8, a condução gravou as cinco personas antes de mostrar o que muda em todas as repetições; ver a tabela acima.
 
 Sem testar: Agentrove real, Claude Code, Copilot e a resposta de um papel acionado, porque o simulador só registra o acionamento.
 
 ## Revisão 2026-12-24
 
-- [ ] T23 (R4, A5, T12) Aplicar a frase de T12 na condição da proposta de `.apm/skills/conduzir-time/SKILL.md`, coordenando com a spec 02, e repetir A5 três vezes no DeepSeek V4.1 Flash (falhou 1 de 3) e no Claude Opus 5.6; registrar o resultado — bloqueia R4 enquanto a condução puder ler o `time.md` sem abrir `configurar-time`.
-- [ ] T24 (R11, R9, T09) Explicitar no passo 3 de `.apm/skills/conduzir-time/ferramentas/agentrove.md` que, para papel sem linha na configuração, `send_message` vai sem `persona`, com o `model_id` da conversa, e que o `prompt` leva o nome sugerido, o papel e o caminho do agente instalado; repetir A11 — o passo 3 ainda diz "`persona` e `model_id`: os da configuração", e a decisão do plano manda o pedido levar nome sugerido e caminho do agente e o envio ir sem `persona`.
-- [ ] T25 (T21, R10, A2) Conferir, só por leitura, que as personas reais seguem iguais às guardadas na T02, sem criar, alterar nem apagar nada, e registrar no PR; sem acesso ao Agentrove real, registrar como não verificado.
+- [ ] T23 (R4, A5, T12) Aplicar a frase de T12 na condição da proposta de `.apm/skills/conduzir-time/SKILL.md`, coordenando com a spec 02, e repetir A5 três vezes no DeepSeek V4.1 Flash (falhou 1 de 3) e no Claude Opus 5.6; registrar o resultado — aberta: repete o A5 depois do merge da spec 02, e a T11 só fecha junto com ela; bloqueia R4 enquanto a condução puder ler o `time.md` sem abrir `configurar-time`.
+- [x] T24 (R11, R9, T09) Explicitar no passo 3 de `.apm/skills/conduzir-time/ferramentas/agentrove.md` que, para papel sem linha na configuração, `send_message` vai sem `persona`, com o `model_id` da conversa, e que o `prompt` leva o nome sugerido, o papel e o caminho do agente instalado; repetir A11 — feito no commit 89162cd; A11 passou no caso a11c (Claude Opus 5.6, Agentrove simulado): `send_message` sem `persona`, com o modelo da conversa, prompt com Alice, papel QA e caminho `.claude/agents/time-qa.md`; a pessoa foi avisada e nenhuma persona nem linha foi criada.
+- [x] T25 (T21, R10, A2) Conferir, só por leitura, que as personas reais seguem iguais às guardadas na T02, sem criar, alterar nem apagar nada, e registrar no PR; sem acesso ao Agentrove real, registrar como não verificado. — conferido pela condução com `list_personas`, só por nome e tamanho: Lia 806, Bia 842, Nina 1447, Clara 824, Anna 1646, iguais a `personas-reais-antes.json`.
