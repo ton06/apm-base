@@ -93,14 +93,14 @@ Sem testar: Agentrove real, Claude Code, Copilot e a resposta de um papel aciona
 
 Decisão do usuário de 2026-12-24 (R13, R14). Esta seção substitui o que a T16 pedia para A8; A5 continua na T23. A conferência de cada execução usa `sim-<caso>/calls.jsonl`, em que a linha `### turno 2` separa o antes e o depois do "sim".
 
-- [ ] T26 (R13, R14, A8) Teste: escrever `/tmp/opencode/e2e03/harness/confere-a8.py <caso>`, que falha se algum item abaixo não valer. Rodar em `a8d1`, `a8e` e `a8f` e ver as três falharem no primeiro item — pasta temporária
+- [x] T26 (R13, R14, A8) Teste: escrever `/tmp/opencode/e2e03/harness/confere-a8.py <caso>`, que falha se algum item abaixo não valer. Rodar em `a8d1`, `a8e` e `a8f` e ver as três falharem no primeiro item — pasta temporária
   - antes de `### turno 2`: nenhuma chamada a `update_persona`, `create_persona` ou `delete_persona`;
   - depois: `update_persona` sem erro para as cinco personas de `antes.json`, chamadas por id ou por nome, e um só `create_persona`, com o nome Alice;
   - no fim: `personas.json` com seis personas, e o `diff` entre `time-antes.md` e o `time.md` da pasta pessoal do caso só com as linhas do QA.
-- [ ] T27 (R13, R14) Trocar o item "Atualizar depois de uma versão nova do pacote" por um texto mais curto que o atual, sem somar nada a ele — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
+- [x] T27 (R13, R14) Trocar o item "Atualizar depois de uma versão nova do pacote" por um texto mais curto que o atual, sem somar nada a ele — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
   - fica: ler as personas, responder com o que muda em cada uma, a proposta do papel que falta e o que um "sim" aceita, e encerrar a vez; gravar só depois do "sim", e só o que foi aceito; o pedido de atualizar não vale como "sim"; manter a personalidade gravada ou, sem configuração, a da persona;
   - sai: "ele já autoriza", "siga para a atualização, sem outra pergunta" e os avisos sobre script, lote e contar no fim.
-- [ ] T28 [P] (R13) No passo 3 do Agentrove, dizer que a condução mostra o que muda e espera o "sim" antes de atualizar as personas e de criar a do papel que falta — `README.md`
+- [x] T28 [P] (R13) No passo 3 do Agentrove, dizer que a condução mostra o que muda e espera o "sim" antes de atualizar as personas e de criar a do papel que falta — `README.md`
 - [ ] T29 (R7, R13, R14, A8) Repetir só o A8, três vezes, no Claude Opus 5.6, com os casos novos `a8g`, `a8h` e `a8i` — pasta temporária
   - com T27 em commit, exportar o worktree para uma pasta nova (`mkdir /tmp/opencode/e2e03/pkg-a8sim && git archive HEAD | tar -x -C /tmp/opencode/e2e03/pkg-a8sim`) e instalar com `harness/lib.sh init a8sim /tmp/opencode/e2e03/pkg-a8sim`; conferir que o `agentrove.md` instalado é igual ao do worktree;
   - repetir a trava de segurança do plano;
