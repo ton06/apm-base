@@ -4,7 +4,7 @@ Leia este arquivo só quando as ferramentas do Agentrove estiverem disponíveis 
 
 ## Personas
 
-Cada papel é uma persona da conta do usuário, com o nome escolhido. Crie as cinco com `create_persona` depois que ele aceitar o time, com este conteúdo:
+Cada papel é uma persona da conta do usuário, com o nome escolhido. Crie uma persona para cada papel aceito com `create_persona`, depois que ele aceitar o time — todas as do time de uma vez, ou só a do papel que ele aceitou depois. Conteúdo:
 
 ```text
 Você é <nome>, do time de agentes do apm-base. Papel: <papel>.
@@ -19,11 +19,11 @@ Se essas skills não estiverem disponíveis neste projeto, diga que o apm-base n
 O corpo vem do arquivo do agente instalado no projeto (`.claude/agents/time-<papel>.md` ou equivalente). Onde ele citar outro agente, escreva o caminho do arquivo desse agente a partir da raiz do projeto. A persona não guarda modelo nem repete regras das skills.
 
 - **Reconhecer as do time:** `list_personas` e procure a primeira linha acima. Só essas você pode alterar.
-- **O time já existe, mas a configuração não:** acontece quando cada projeto roda em um contêiner próprio, com outra pasta pessoal. Aproveite os nomes e as personas que encontrou, proponha só os modelos e diga por que está perguntando de novo. Se a persona da condução tiver outra personalidade que não a do agente instalado, grave-a também na configuração. Se um papel tiver mais de uma persona, sobra de uma troca de nome, pergunte antes qual vale.
+- **O time já existe, mas a configuração não:** acontece quando cada projeto roda em um contêiner próprio, com outra pasta pessoal. Aproveite os nomes e as personas que encontrou, proponha só os modelos e diga por que está perguntando de novo. Papel sem persona entre as encontradas entra como novo: proponha nome, modelo e reserva dele, e no aceite crie só a persona dele, sem duplicar as existentes. Se a persona da condução tiver outra personalidade que não a do agente instalado, grave-a também na configuração. Se um papel tiver mais de uma persona, sobra de uma troca de nome, pergunte antes qual vale.
 - **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente. Dois papéis também não podem ter o mesmo nome aqui, e `Default` é reservado.
 - **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga. Diga quais rotinas e canais ainda a usam (`list_automations`, `list_channels`) e avise que as conversas que a usam seguem sem persona, sem que o Agentrove informe quais são. Só então use `delete_persona`.
 - **Personalidade da condução:** na persona dela, a escolha gravada entra no lugar do traço que vem no agente. Ao mudar, use `update_persona` só nela; vale a partir da próxima mensagem.
-- **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`, mantendo a personalidade gravada. Sem a configuração, mantenha a que está na persona.
+- **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`, mantendo a personalidade gravada. Mostre também o papel que falta na configuração, e crie a persona dele só depois do aceite. Sem a configuração, mantenha a que está na persona.
 
 ## Modelos
 
@@ -34,7 +34,7 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
 ## Acionar um papel
 
 1. `get_current_chat` dá o `chat_id` desta conversa. Se não houver um, você está fora do Agentrove e nenhum aviso chegaria: use os subagentes da ferramenta.
-2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar, recrie-a e conte ao usuário.
+2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar e o papel estiver na configuração, recrie-a e conte ao usuário. Papel que não está na configuração (recusado ou ainda não aceito) roda sem persona própria: siga sem recriar e avise o usuário.
 3. `send_message`, sem `chat_id`, com:
    - `parent_chat_id`: esta conversa;
    - `persona` e `model_id`: os da configuração;

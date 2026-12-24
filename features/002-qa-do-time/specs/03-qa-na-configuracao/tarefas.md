@@ -16,18 +16,18 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 
 ## Configuração
 
-- [ ] T05 [P] (R1) Linha do QA em `Nomes` e em `Modelos` — `.apm/skills/configurar-time/modelos/time.md`
-- [ ] T06 (R1, R2) QA na tabela da proposta e na de perfis — `.apm/skills/configurar-time/SKILL.md`
-- [ ] T07 (R4 a R9) Seção "Papel que falta", gatilho na descrição, papel sem linha em "Qual modelo usar" e "Concluído quando" — `.apm/skills/configurar-time/SKILL.md`
-- [ ] T08 (R3) Aviso de mesmo fornecedor também para o QA, na escolha e no uso do reserva — `.apm/skills/configurar-time/SKILL.md`
+- [x] T05 [P] (R1) Linha do QA em `Nomes` e em `Modelos` — `.apm/skills/configurar-time/modelos/time.md`
+- [x] T06 (R1, R2) QA na tabela da proposta e na de perfis — `.apm/skills/configurar-time/SKILL.md`
+- [x] T07 (R4 a R9) Seção "Papel que falta", gatilho na descrição, papel sem linha em "Qual modelo usar" e "Concluído quando" — `.apm/skills/configurar-time/SKILL.md`
+- [x] T08 (R3) Aviso de mesmo fornecedor também para o QA, na escolha e no uso do reserva — `.apm/skills/configurar-time/SKILL.md`
 
 ## Agentrove
 
-- [ ] T09 [P] (R10, R11, R12) Uma persona por papel aceito, papel sem persona no time sem configuração e na atualização, e acionamento sem persona do papel não aceito — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
+- [x] T09 [P] (R10, R11, R12) Uma persona por papel aceito, papel sem persona no time sem configuração e na atualização, e acionamento sem persona do papel não aceito — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
 
 ## Documentação
 
-- [ ] T10 [P] (R4, R7) Como quem já tem o time ganha o QA, em "Nomes e modelos" e no passo 3 do Agentrove — `README.md`
+- [x] T10 [P] (R4, R7) Como quem já tem o time ganha o QA, em "Nomes e modelos" e no passo 3 do Agentrove — `README.md`
 
 ## Casos em uso
 

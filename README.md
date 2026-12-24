@@ -102,13 +102,15 @@ O QA só entra depois do merge e do fim do deploy. Até a etapa dele no ciclo fi
 
 **Nomes e modelos:** na primeira vez, a condução propõe um nome, um modelo e um reserva para cada papel, com os modelos que a sua ferramenta oferece; um "sim" aceita tudo. Depois, basta pedir: "troque o modelo da revisão", "a implementação agora se chama Olga" ou "só neste projeto, use outro modelo na arquitetura". As escolhas ficam em `~/.config/apm-base/time.md`, fora do repositório. No Claude Code, a escolha por papel é da família do modelo, não da versão exata ([documentação](https://code.claude.com/docs/en/sub-agents#choose-a-model)).
 
+**Quem já tem o time:** ao começar ou retomar um trabalho, se faltar um papel na configuração (o QA, por exemplo, para quem configurou antes dele existir), a condução propõe o que falta junto das perguntas de início; um "sim" aceita. O que já estava gravado não muda. O mesmo acontece quando você pede para ver, mudar ou atualizar o time.
+
 **Personalidade de quem conduz:** peça "seja mais bem-humorada" ou "fale de um jeito mais formal", e "volte à personalidade original" para desfazer. Vale só para a condução e só muda o tom: as autorizações, a revisão e o relatório continuam iguais.
 
 **No Agentrove:** cada papel vira uma persona da sua conta e trabalha em um sub-thread próprio, com o modelo dele.
 
 1. Instale o pacote na pasta do projeto **dentro do Agentrove**. Os arquivos implantados não vão para o git, então um clone novo chega sem eles. Se o `apm` não existir lá, peça a um agente que o instale em um ambiente próprio: `python3 -m venv ~/.local/apm && ~/.local/apm/bin/pip install apm-cli`. Para agentes do OpenCode, inclua `opencode` em `targets`, no `apm.yml`.
 2. Abra uma conversa nova, para as skills serem carregadas: "quero montar o time de agentes do apm-base".
-3. Aceite ou mude a proposta. A condução cria as personas; as suas outras personas não são tocadas. Depois de atualizar o pacote, peça "atualize as personas do time".
+3. Aceite ou mude a proposta. A condução cria as personas; as suas outras personas não são tocadas. Depois de atualizar o pacote, peça "atualize as personas do time", e ela mostra o que muda e ainda o papel que falta na configuração, criando a persona dele só depois do seu aceite.
 4. Abra outra conversa, escolha a persona da condução e o modelo dela, e faça o pedido. O seletor de persona fica abaixo da caixa de mensagem; no celular, em **Persona**, ao tocar no nome do modelo. Escrever o nome dela no texto não a seleciona.
 
 Cada tarefa abre um sub-thread novo; converse só com a condução. Agentes do Claude e do Codex rodam ali com permissão total de execução. Os do OpenCode pedem autorização para parte dos comandos, e a condução libera só o que já cabe na tarefa. Em todos, merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia.
