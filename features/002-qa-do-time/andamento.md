@@ -3,7 +3,7 @@
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: revisão da spec 01
+- Próximo passo: implementação abre o PR da spec 01; depois, autorização de merge
 
 ## Tarefas
 
@@ -25,7 +25,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 12 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol | falhou sem trabalho: "Codex app-server transport is not configured" | 1 |
 | 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue, commit 0d5cff4 | 1 |
 | 14 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | parada pela condução sem veredito: leituras repetidas | 1 |
-| 15 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada, de novo | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | em curso | 1 |
+| 15 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada, de novo | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | aprovada, sem tarefas novas | 1 |
+| 16 | 01-papel-de-qa | implementação | descrição e abertura do PR, fechamento da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | em curso | 1 |
 
 ## Decisões do usuário
 
