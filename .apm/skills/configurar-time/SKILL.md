@@ -11,6 +11,8 @@ Descubra a pasta pessoal com `echo $HOME`, sem deduzi-la do nome ou do e-mail do
 
 Se a ferramenta negar a leitura ou a gravação nessa pasta, diga por que precisa dela. Negada de novo, siga só com o que foi combinado na conversa e avise que a escolha não ficou guardada.
 
+No Agentrove, leia também [as regras dele](../conduzir-time/ferramentas/agentrove.md): cada papel é uma persona, criada ou renomeada junto com este arquivo.
+
 ## Primeira vez
 
 Sem o arquivo, ou sem a seção de modelos da ferramenta em uso, proponha um time. Faça as leituras sem comentar e responda com a mensagem abaixo preenchida, começando pela primeira linha dela:
