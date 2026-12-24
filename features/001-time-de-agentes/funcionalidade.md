@@ -76,7 +76,7 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 | 03-configurar-time (H2) | apm-base | pronta | 02 | [PR #7](https://github.com/ton06/apm-base/pull/7) |
 | 04-time-no-agentrove (H1, H2, H5) | apm-base | pronta | 03 | [PR #8](https://github.com/ton06/apm-base/pull/8) |
 | 05-time-no-copilot (H5) | apm-base | pendente | 03 | |
-| 06-personalidade-da-conducao (H8) | apm-base | em andamento | 04 | |
+| 06-personalidade-da-conducao (H8) | apm-base | pronta | 04 | [PR #10](https://github.com/ton06/apm-base/pull/10) |
 
 O que cada spec entrega:
 
