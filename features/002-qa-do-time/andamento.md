@@ -2,8 +2,8 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: esperando o usuário: autorização do merge do PR #11
-- Próximo passo: merge do PR #11, pela condução, com autorização
+- Situação: em andamento: spec 01 concluída com o merge do PR #11
+- Próximo passo: arquitetura escreve e planeja as specs 02 e 03, em paralelo
 
 ## Tarefas
 
@@ -27,6 +27,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 14 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | parada pela condução sem veredito: leituras repetidas | 1 |
 | 15 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada, de novo | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | aprovada, sem tarefas novas | 1 |
 | 16 | 01-papel-de-qa | implementação | descrição e abertura do PR, fechamento da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | PR #11 aberto, índice fechado, commit 2c17d8c | 1 |
+| 17 | 01-papel-de-qa | condução | merge do PR #11 | da conversa | merge autorizado pelo usuário | 1 |
 
 ## Decisões do usuário
 
@@ -38,6 +39,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24: revisão renomeada de Vera para Anna; persona Vera apagada com autorização.
 - 2026-12-24: `funcionalidade.md` aprovado ("pode seguir"). Não cobre apagar a branch remota antiga `002-novos-papeis-do-time/funcionalidade`, que continua lá até autorização explícita.
 - 2026-12-24 ("sim" às quatro recomendações da arquitetura): divisão em três specs aprovada (01-papel-de-qa, 02-qa-no-ciclo, 03-qa-na-configuracao). O QA registra o bug no issue tracker do projeto ou, sem tracker, em `issues/`. No aviso antes de pular por falta de tela, a condução espera a resposta do usuário. Se o deploy falhar, o QA não é acionado, e a condução para e conta ao usuário.
+- 2026-12-24: merge do PR #11 (spec 01) autorizado pelo usuário ("pode fazer o merge"). Não cobre apagar a branch `002-qa-do-time/01-papel-de-qa`.
 - 2026-12-24: autorizada e feita a exclusão da branch remota `002-novos-papeis-do-time/funcionalidade`, cujo conteúdo já estava em `002-qa-do-time/funcionalidade`.
 - 2026-12-24 (perguntas da revisão da spec 01): 1 = sim: o bug leva o endereço publicado completo quando ele for público; se for interno, o bug traz uma descrição genérica e o endereço vai só na devolução. 2 = não: o usuário não confirmou as três regras assumidas (ação sem volta só com autorização, bug em `issues/` se o tracker recusar, commit em `issues/` só na branch indicada); falta saber qual delas muda e como. 3: sem resposta ainda.
 - 2026-12-24: "pode seguir com o assumido": as três regras assumidas ficam como estão. Pedido novo: os papéis cabíveis criam issues no GitHub para acompanhamento, separadas por rótulo de tipo (bug, spec...) e de estado (pronta para execução, aguardando algo...). Escopo a definir com o usuário. A condução leu "seguir com o assumido" como valendo também para a quarta regra assumida: falha fora da spec continua só observação, sem exceção para dado sensível (pergunta 3 da revisão).
