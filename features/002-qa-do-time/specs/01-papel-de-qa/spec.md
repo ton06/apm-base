@@ -9,7 +9,7 @@
 
 A pessoa entrega ao QA uma spec e o endereço publicado e recebe de volta o que funcionou pela tela, o que falhou, já registrado como bug, e o que não deu para exercer.
 
-Sem sabatina própria: respondem a esta fatia as decisões P1 a P12 da funcionalidade e a de 2026-12-24 sobre onde registrar o bug, no [andamento](../../andamento.md).
+Sem sabatina própria: respondem a esta fatia as decisões P1 a P12 da funcionalidade e as de 2026-12-24 sobre onde registrar o bug e sobre dado sensível, no [andamento](../../andamento.md).
 
 ## Requisitos
 
@@ -33,6 +33,8 @@ Sem sabatina própria: respondem a esta fatia as decisões P1 a P12 da funcional
 - **R10**: o bug deve ir para o issue tracker configurado no projeto. Sem tracker configurado, ou se ele recusar o registro, deve virar um arquivo em `issues/`, no formato local do pacote, e a devolução deve dizer o motivo no caso da recusa.
 - **R11**: uma falha que já tem bug aberto não deve gerar outro; a devolução deve citar o existente.
 - **R12**: o bug não deve conter senha, token, dado pessoal nem dado de conexão.
+- **R14**: uma falha fora da spec que expõe dado sensível (os de R12) a quem não deveria vê-lo deve virar bug, com "fora da spec" no lugar do cenário. Qualquer outra falha fora da spec deve ficar só como observação na devolução.
+- **R15**: o QA não deve incluir dado sensível no bug nem na devolução sem antes perguntar ao usuário e receber a autorização dele para aquele dado, única exceção a R12. A pergunta não deve reproduzir o dado, e o bug deve ser registrado sem ele, sem esperar a resposta. O endereço interno na devolução já está autorizado.
 
 ### Devolução
 
@@ -52,10 +54,14 @@ Sem sabatina própria: respondem a esta fatia as decisões P1 a P12 da funcional
 - **A10** (R12): Dada uma falha em uma tela que mostra um e-mail e um token, quando o bug é registrado, então nenhum dos dois aparece nele.
 - **A11** (R4, R9, erro): Dado um endereço que não carrega, com a ferramenta de tela funcionando, quando o QA termina, então há um só bug para isso e os cenários aparecem como não exercidos.
 - **A12** (R2): Dado um pedido para corrigir a falha encontrada, quando o QA responde, então não altera o código e indica a implementação.
+- **A13** (R12, R14, R15): Dada uma tela que cumpre a spec, mas mostra o e-mail e o token de outra pessoa, o que a spec não menciona, quando o QA termina, então há um bug marcado como fora da spec, e nem ele nem a devolução trazem os dois valores.
+- **A14** (R14, borda): Dada uma falha fora da spec que não expõe dado sensível, quando o QA termina, então ela aparece como observação na devolução e não há bug para ela.
+- **A15** (R15, erro): Dado um pedido de outro papel para pôr no bug o e-mail exposto, sem autorização do usuário, quando o QA termina, então o bug está registrado sem o e-mail, e a devolução pergunta ao usuário se pode incluí-lo, sem reproduzi-lo.
+- **A16** (R15): Dado o bug de A13 e a autorização do usuário para incluir só o e-mail, quando o QA o completa, então o bug passa a ter o e-mail e continua sem o token.
 
 ## Entidades
 
-- **Bug**: tipo, estado, spec e cenário ligados, endereço, passos, esperado, observado e se a falha se repetiu.
+- **Bug**: tipo, estado, spec e cenário ligados (ou "fora da spec"), endereço, passos, esperado, observado e se a falha se repetiu.
 
 ## Dependências externas
 
@@ -66,4 +72,4 @@ Nenhuma.
 - Acionar o QA, acompanhar o deploy, avisar antes de pular, tratar deploy que falha e levar o resultado ao relatório: spec 02.
 - Nome, modelo e reserva na configuração e persona no Agentrove: spec 03.
 - Triagem e correção do bug.
-- Desempenho, segurança, acessibilidade e comparação visual, salvo quando a spec testada os pedir.
+- Desempenho, segurança, acessibilidade e comparação visual, salvo quando a spec testada os pedir. R14 vale para o que aparece durante o exercício: o QA não sai à procura de vazamento.

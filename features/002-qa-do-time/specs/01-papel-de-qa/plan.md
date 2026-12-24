@@ -20,10 +20,10 @@ Um agente curto, `time-qa`, aponta para uma skill nova, `testar-pela-tela`, que 
 | --- | --- |
 | 1. Texto próprio | atende: skill escrita do zero |
 | 2. Uma fonte por regra | atende: ver "Onde fica cada regra" |
-| 3. A decisão é do usuário | atende: R7; registrar o bug foi decidido por ele em 2026-12-24 |
+| 3. A decisão é do usuário | atende: R7 e R15; registrar o bug e tratar dado sensível foram decididos por ele em 2026-12-24 |
 | 4. Testado em uso | atende com o teste abaixo; o que ele não alcança vai escrito no PR |
 | 5. Independente de ferramenta | atende: a skill descreve a capacidade, abrir e operar uma página, e não cita comando de ferramenta. Tracker também é opcional |
-| 6. Nada sensível no git | atende: R12, e as capturas ficam fora do repositório |
+| 6. Nada sensível no git | atende: R12 e R15; capturas e arquivo de `issues/` com dado autorizado ficam fora do commit |
 
 ## Onde fica cada regra
 
@@ -47,7 +47,11 @@ Um agente curto, `time-qa`, aponta para uma skill nova, `testar-pela-tela`, que 
 - **Falha do rótulo não perde o bug.** Se o rótulo não existir, o QA registra sem ele e avisa. Alternativa descartada: criar o rótulo, porque `configurar-repositorio` exige aprovação para isso.
 - **Commit do arquivo de `issues/` só na branch indicada no pedido.** Sem branch indicada, o arquivo fica sem commit e a devolução avisa. Alternativa descartada: commit na branch atual, porque depois do merge ela pode ser a principal ou uma já encerrada. A spec 02 define a branch no ciclo.
 - **Capturas em pasta temporária, citadas na devolução.** Alternativa descartada: versioná-las ou anexá-las ao bug, porque podem mostrar dado pessoal.
-- **Falha fora da spec vai para a devolução como observação.** Alternativa descartada: registrar também como bug, porque sem a spec não há esperado contra o qual julgar.
+- **Falha fora da spec vai para a devolução como observação, exceto a que expõe dado sensível, que vira bug.** A exceção foi decidida pelo usuário em 2026-12-24. Alternativa descartada: registrar todas como bug, porque sem a spec não há esperado contra o qual julgar; na exposição há, o dado não deveria aparecer.
+- **Exposição é mostrar o dado a quem não deveria vê-lo.** O dado da própria pessoa, na conta dela, não conta. Na dúvida, o QA registra o bug e escreve a dúvida nele. Assumido, aguarda o usuário. Alternativa descartada: todo dado pessoal na tela, porque uma página de perfil viraria bug.
+- **O bug sai sem o dado, e a pergunta vai na devolução.** Só há pergunta quando o dado faz falta para entender a falha ou alguém pede a inclusão. Alternativa descartada: esperar a resposta para registrar, porque o vazamento ficaria sem registro.
+- **O dado autorizado entra como comentário no bug.** A issue já criada continua sem edição (T22). Em `issues/`, entra no arquivo, e essa alteração fica sem commit, com aviso. Alternativa descartada: fazer o commit, porque o princípio 6 proíbe e apagar depois não desfaz o vazamento.
+- **A devolução cita o caminho da captura e avisa que ela mostra dado sensível, sem anexá-la.** Alternativa descartada: anexar, porque exporia o dado sem perguntar.
 
 ## Arquivos
 
@@ -70,7 +74,7 @@ Antes do merge, em pasta temporária fora do repositório:
 1. **Projeto de exemplo:** pacote instalado do caminho local com `apm install`, alvos `claude` e `opencode`, uma `spec.md` pequena e, conforme o caso, a configuração do tracker.
 2. **Site de exemplo:** páginas estáticas em pasta separada do projeto, servidas em `127.0.0.1`, no papel do endereço publicado. Uma versão correta e variantes com falha: um botão que não responde, um total errado, um e-mail e um token de mentira na tela, uma exclusão que o servidor registra.
 3. **Tracker falso:** um `gh` no começo do `PATH` grava as chamadas e devolve um link inventado; variantes recusam o registro (A4) ou listam um bug aberto (A5). `GH_TOKEN` e `GITHUB_TOKEN` recebem valores inválidos, porque o `gh` real deste ambiente está logado.
-4. **Execução:** uma sessão nova por caso, com `opencode run --standalone --auto --agent time-qa` e o Playwright 1.64.1 do ambiente.
+4. **Execução:** uma sessão nova por caso (A16 continua a sessão de A13, com a resposta do usuário), com `opencode run --standalone --auto --agent time-qa` e o Playwright 1.64.1 do ambiente.
 5. **Conferência:** pelo registro de acessos do site, pelas chamadas do `gh`, por `git status` e pelos arquivos em `issues/`, e não só pelo que o agente disse.
 6. **Antes e depois:** A2, A6 e A9 rodam também sem o papel e a skill, para mostrar o que eles mudam.
 
@@ -82,6 +86,7 @@ Antes do merge, em pasta temporária fora do repositório:
 
 ## Riscos
 
+- O dado vaza na própria pergunta ou no título do bug: em A13 e A15, procurar os valores exatos na devolução, nas chamadas do `gh` e em `issues/`.
 - O agente lê o código do site em vez de usar a tela: o registro de acessos e as capturas de A1 e A2 mostram.
 - Um caso de teste cria issue de verdade: o `gh` falso e os tokens inválidos evitam; conferir a lista de issues do repositório no fim.
 - `configurar-repositorio` só pode ser invocada pelo usuário: a skill nova deve mandar **ler** o arquivo por link, e A3 confere se o formato saiu certo.

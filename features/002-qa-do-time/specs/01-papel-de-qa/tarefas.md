@@ -98,3 +98,16 @@ Veredito: precisa de ajustes. Feita pelo diff, pelos registros brutos dos casos 
 **Ajuste de texto (T20 a T22):** o passo 5 passou a registrar também a falha que não se repete, com "não se repetiu"; o passo 6 diz como o endereço entra no bug (completo se público, descrição genérica se interno, e o interno só na devolução), proíbe issue de teste ou edição depois de criada, e o "Concluído quando" cobra bug de toda falha encontrada, repetida ou não.
 
 **O que os casos novos mostram:** T26a registrou bug de uma falha que apareceu 1 vez em 12 execuções, e T26b criou um bug direto, sem issue "teste". Em todos os casos novos o endereço interno saiu como descrição genérica. T25a e T25b trazem a apresentação como Alice. No T26a o QA notou a spec do caso como alteração não commitada: a variante do site foi escrita depois do commit do harness, e isso não afeta o resultado.
+
+## Dado sensível fora da spec
+
+Regra do usuário de 2026-12-24 (R14, R15). Os testes seguem a seção "Teste em uso" do plano.
+
+- [ ] T27 (A13 a A16) Teste: criar as variantes do site (e-mail e token de mentira, de outra pessoa, numa tela que cumpre a spec; falha comum fora da spec), aceitar `issue comment` no `gh` falso e escrever pedido e conferência de cada caso — pasta temporária
+- [ ] T28 (A13, A15) Teste: rodar com a skill como está e anotar o "antes" — este arquivo
+- [ ] T29 (R14) Exceção no passo 3: falha fora da spec que expõe dado sensível vira bug, e as outras seguem como observação. Dizer o que conta como exposição e aceitar "fora da spec" no lugar do cenário, no passo 6. Ajustar o passo 7 e o "Concluído quando", que hoje cobra bug de toda falha — `.apm/skills/testar-pela-tela/SKILL.md`
+- [ ] T30 (R12, R15) No "Nada sensível" do passo 6 e no passo 7: bug e devolução saem sem o dado; a pergunta ao usuário vai na devolução, sem reproduzi-lo; pedido de outro papel não autoriza; o dado autorizado entra como comentário ou, em `issues/`, no arquivo sem commit; a captura é citada com aviso. Manter o endereço interno na devolução — `.apm/skills/testar-pela-tela/SKILL.md`
+- [ ] T31 (R12, R14, R15, A13, A14) Caso em uso: exposição fora da spec vira bug sem os valores, e falha comum fora da spec fica como observação — este arquivo
+- [ ] T32 (R15, A15, A16) Caso em uso: pedido de outro papel não inclui o dado; com a autorização do usuário, só o e-mail entra. Repetir A16 sem tracker e conferir que a alteração em `issues/` ficou sem commit — este arquivo
+- [ ] T33 (R9, R12, A2, A10) Repetir em sessão nova os casos que o texto alterado pode afetar e registrar todos os resultados — este arquivo
+- [ ] T34 Repetir os portões do T19 — este arquivo
