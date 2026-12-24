@@ -1,9 +1,9 @@
-# Andamento: 002-novos-papeis-do-time
+# Andamento: 002-qa-do-time
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: produto, com as respostas da rodada 1, escreve o `funcionalidade.md`
+- Situação: esperando o usuário: aprovação do `funcionalidade.md`
+- Próximo passo: arquitetura divide a funcionalidade em specs, depois da aprovação
 
 ## Tarefas
 
@@ -12,7 +12,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | Nº | Spec | Papel | Tarefa | Modelo | Resultado | Devoluções |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | — | produto | sabatina da funcionalidade, rodada 1 | opencode:omniroute-cheaperinference/cheaperinference/glm-5.3 | entregue: `sabatina.md`, commit d9500ff | 0 |
-| 2 | — | produto | respostas da rodada 1 e `funcionalidade.md` | opencode:omniroute-cheaperinference/cheaperinference/glm-5.3 | em curso | 0 |
+| 2 | — | produto | respostas da rodada 1 e `funcionalidade.md` | opencode:omniroute-cheaperinference/cheaperinference/glm-5.3 | entregue: `sabatina.md` e `funcionalidade.md`; pasta e branch renomeadas para `002-qa-do-time`, commit a4cfbb6 | 0 |
 
 ## Decisões do usuário
 
@@ -20,6 +20,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24: os papéis novos são de pesquisa na internet e de QA pela tela (Playwright ou ferramenta semelhante), quando houver acesso à tela.
 - 2026-12-24 (rodada 1): sem papel de pesquisa, porque a arquitetura já pesquisa (P2 e P3 caem). Só o QA entra, com o nome Alice (P7). O QA entra depois do merge e da execução do runner de deploy (P6). Sem tela, o QA pode ser pulado, mas a condução avisa o usuário antes de pular (P5). P1, P4, P8 e P9 aceitas como recomendadas: o usuário só disse o que mudava.
 - 2026-12-24 (perguntas da condução sobre o QA depois do deploy): falha que o QA encontra depois do merge vira bug. Acompanhar o workflow de deploy é de quem fez o merge do PR. Sem runner de deploy, a Alice não roda, e a condução só avisa que a etapa foi pulada, sem esperar resposta.
+- 2026-12-24: modelo da produto trocado para opencode:omniroute-claude/claude/claude-opus-5-6, na configuração pessoal, a partir do próximo acionamento.
+- 2026-12-24: revisão renomeada de Vera para Anna; persona Vera apagada com autorização.
 
 ## Assumidas
 
