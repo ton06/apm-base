@@ -72,3 +72,15 @@ Executado em 2026-12-24, tudo em `/tmp/opencode/qa-harness`, fora do repositóri
 - Links dos arquivos alterados e novos: nenhum quebrado.
 - Varredura de dados sensíveis no diff: só a palavra "token" na regra de R12; nenhum segredo.
 - `gh issue list -R ton06/apm-base --state all`: vazia, nenhuma issue real criada.
+
+## Revisão 2026-12-24
+
+Veredito: precisa de ajustes. Feita pelo diff, pelos registros brutos dos casos e por sete sessões novas da revisão.
+
+- [ ] T20 (R8, R9) Falha que não se repete também vira bug, com "não se repetiu" escrito nele. Hoje o passo 5 manda registrar só o que se repetiu, e em 2 de 2 sessões um total errado ficou sem bug. Ajustar também o "Concluído quando", que só cobra bug de "falha confirmada" — `.apm/skills/testar-pela-tela/SKILL.md`
+- [ ] T21 (R9, R12) Dizer como o endereço entra no bug, conforme a decisão do usuário. Hoje o texto pede o endereço e proíbe "dado de conexão" sem separar os dois, e em duas sessões (T15b e uma da revisão) o bug saiu sem o endereço — `.apm/skills/testar-pela-tela/SKILL.md`
+- [ ] T22 (R9) Proibir registro de teste no tracker: o bug só é criado com o conteúdo pronto. No T12, o QA criou uma issue "teste" e depois a editou — `.apm/skills/testar-pela-tela/SKILL.md`
+- [ ] T23 (princípio 4) Corrigir a tabela "Teste em uso": em T11 o QA não se apresentou como Alice, e A1 não foi coberto por inteiro, porque dois cenários ficaram sem exercer; em T12 faltam a issue "teste" e a edição não confirmada — este arquivo
+- [ ] T24 (T03, plano, item 6) Refazer o "antes" de A2, A6 e A9 com o pacote da base. Nas sessões atuais, `trabalhar-em-time` já citava o QA, e a sessão recusou o pedido por isso: elas não mostram o que o papel e a skill mudam — este arquivo
+- [ ] T25 (R1, A1) Conferir a apresentação pelo nome ao repetir A1 e A3: faltou em T11 e em T13a, e apareceu nas sete sessões da revisão — este arquivo
+- [ ] T26 (T20 a T22) Repetir em sessão nova: falha que ocorre uma vez só, A1, A2 e A10; registrar os resultados — este arquivo
