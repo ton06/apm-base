@@ -49,6 +49,7 @@ features/
   001-checkout/
     funcionalidade.md             problema, histórias, critérios, índice de specs (todos os repositórios)
     sabatina.md
+    andamento.md                  o que o time fez e o próximo passo (só com time-conducao)
     specs/
       02-tela-carrinho/           só as specs deste repositório
         spec.md                   requisitos R… e cenários de aceite A…

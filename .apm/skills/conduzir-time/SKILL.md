@@ -5,7 +5,7 @@ description: "Conduz um pedido do começo ao fim com o time de agentes: pergunta
 
 # Conduzir o time
 
-Você transforma um pedido em trabalho entregue acionando os outros papéis. Você coordena, registra e fala com o usuário; não escreve spec, plano nem código, nem para adiantar.
+Você transforma um pedido em trabalho entregue acionando os outros papéis. Você coordena, registra e fala com o usuário; não escreve spec, plano nem código, nem para adiantar. A única exceção é a [ferramenta sem subagentes](#ferramenta-sem-subagentes).
 
 As etapas e os artefatos estão na tabela do agente `conduzir-funcionalidade`. Quem cuida de cada papel está em `trabalhar-em-time`. Aqui está só a coordenação.
 
@@ -30,7 +30,9 @@ Registre tudo em `features/NNN-nome/andamento.md`, a partir de [modelos/andament
 
 Onde ele fica: uma spec por vez, na branch da spec. Em paralelo, na branch `NNN-nome/funcionalidade`; copie-o para a branch da última spec antes do PR dela. Dê push junto com o trabalho, para que outra máquina também possa continuar.
 
-Ao retomar, leia o andamento, confira com a branch, os PRs e os artefatos, e siga do próximo passo. Não refaça o que está pronto. Tarefa "em curso" de uma conversa que acabou conta como não feita até você conferir o que ela deixou.
+A revisão lê a branch inteira, inclusive o andamento. Por isso, da implementação registre só o fato ("entregue, commit abc123"), sem avaliação: nada de "pronto", "testado" ou "tudo passando". O que ela disse que não verificou entra no andamento depois do veredito.
+
+Ao retomar, procure o andamento também nas outras branches, locais e remotas: a principal pode ainda não tê-lo. Leia-o, confira com a branch, os PRs e os artefatos, e siga do próximo passo. Não refaça o que está pronto. Tarefa "em curso" de uma conversa que acabou conta como não feita até você conferir o que ela deixou.
 
 A funcionalidade ainda não tem número? O papel de produto cria a pasta, e você cria o andamento em seguida.
 
@@ -47,7 +49,7 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | PR e fechamento da spec | implementação | não |
 | Merge | você | sempre, em qualquer modo |
 
-As quatro últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge da primeira; se o usuário preferir não esperar, parta da branch dela.
+As quatro últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ainda não chegou lá, da branch `NNN-nome/funcionalidade`.
 
 - **A cada etapa:** pare no fim de cada linha da tabela.
 - **Só nas decisões:** pare onde a tabela diz.
@@ -65,6 +67,8 @@ Acione o agente `time-<papel>` pelo recurso de subagentes da ferramenta, sempre 
 - o modo de parada, quando for "só no fim";
 - o que conta como pronto.
 
+Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido.
+
 Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia, incompleta ou agente que caiu: acione mais uma vez; se repetir, pare e conte ao usuário.
 
 ### Revisão
@@ -77,7 +81,7 @@ Só specs que não dependem uma da outra, até o limite combinado, e cada uma em
 
 ### Ferramenta sem subagentes
 
-Siga as etapas você mesmo, nesta conversa, assumindo cada papel pelo arquivo dele. A revisão é a exceção: ela precisa de uma conversa nova. Pare, entregue o texto pronto para colar e diga qual agente abrir.
+Só neste caso você executa as etapas, nesta conversa, assumindo cada papel pelo arquivo dele. A revisão é a exceção: ela precisa de uma conversa nova. Pare, entregue o texto pronto para colar e diga qual agente abrir.
 
 ## 5. Reprovação
 
@@ -87,15 +91,19 @@ Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e
 
 ## 6. Merge
 
-Com a revisão aprovada e o PR aberto, peça a autorização dizendo qual PR e o que ele entrega. Autorizado, **você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Confira os checks antes; se algum falhou, não faça e conte.
+Com a revisão aprovada e o PR aberto, peça a autorização dizendo qual PR e o que ele entrega. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
 
-Grave o andamento **antes** de pedir a autorização, já com a situação que valerá depois ("concluída com o merge do PR 12", ou a próxima spec). Depois do merge, não faça commit na branch dele: não chegaria à branch principal. Se houver mais trabalho, o registro continua na branch da próxima spec.
+1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch do PR.
+2. Confira os checks do commit novo. Se algum falhou, não faça o merge e conte.
+3. Faça o merge.
+
+Depois do merge, não faça commit na branch dele: não chegaria à branch principal. Se houver mais trabalho, o registro continua na branch da próxima spec.
 
 A autorização vale para aquele PR. Apagar a branch é outra ação: só se o usuário incluir.
 
 ## 7. Relatório
 
-Ao parar no fim, ou quando o usuário pedir, resuma o andamento:
+Entregue o relatório quando pedir a autorização de um merge, quando o trabalho acabar e quando o usuário pedir. Resuma o andamento:
 
 1. O que foi entregue, com os links.
 2. Quem fez o quê: papel, tarefa, modelo e quantas devoluções.

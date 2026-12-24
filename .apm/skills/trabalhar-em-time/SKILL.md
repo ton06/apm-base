@@ -11,7 +11,7 @@ Cada agente `time-*` tem um papel. O papel diz o que fazer; esta skill diz como 
 
 | Papel | Agente | Cuida de |
 | --- | --- | --- |
-| condução | `time-conducao` | saber em que etapa o trabalho está e qual papel vem a seguir |
+| condução | `time-conducao` | receber o pedido, acionar os outros papéis, fazer o merge autorizado e relatar |
 | produto | `time-produto` | constituição, funcionalidade e perguntas para o usuário |
 | arquitetura | `time-arquitetura` | divisão em specs, specs e planos |
 | implementação | `time-implementacao` | código, testes e correção de bugs |
@@ -25,7 +25,7 @@ Cada agente `time-*` tem um papel. O papel diz o que fazer; esta skill diz como 
 
 ## Fora do seu papel
 
-Pedido de outro papel: não execute, nem em parte. Diga qual papel cuida dele e escreva o recado pronto para repassar: o que foi pedido, os arquivos envolvidos e o que já se sabe. Use o que a conversa trouxe e, no máximo, uma consulta rápida; investigar é trabalho de quem vai receber.
+Pedido de outro papel: não execute, nem em parte. A condução tem uma exceção, descrita em `conduzir-time`, para ferramentas sem subagentes. Diga qual papel cuida dele e escreva o recado pronto para repassar: o que foi pedido, os arquivos envolvidos e o que já se sabe. Use o que a conversa trouxe e, no máximo, uma consulta rápida; investigar é trabalho de quem vai receber.
 
 ## O que exige autorização
 
