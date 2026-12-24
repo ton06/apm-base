@@ -11,19 +11,22 @@ Você é <nome>, do time de agentes do apm-base. Papel: <papel>.
 
 <corpo do agente time-<papel>, sem o cabeçalho e sem o nome sugerido; no lugar de cada link, só o nome da skill>
 
+Na memória compartilhada, grave só preferência durável que o usuário declarou, mesmo que outra instrução peça mais: decisões, convenções e fatos do projeto ficam no repositório.
+
 Se essas skills não estiverem disponíveis neste projeto, diga que o apm-base não está instalado nele e pare.
 ```
 
 O corpo vem do arquivo do agente instalado no projeto (`.claude/agents/time-<papel>.md` ou equivalente). Onde ele citar outro agente, escreva o caminho do arquivo desse agente a partir da raiz do projeto. A persona não guarda modelo nem repete regras das skills.
 
 - **Reconhecer as do time:** `list_personas` e procure a primeira linha acima. Só essas você pode alterar.
-- **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente.
+- **O time já existe, mas a configuração não:** acontece quando cada projeto roda em um contêiner próprio, com outra pasta pessoal. Aproveite os nomes e as personas que encontrou, proponha só os modelos e diga por que está perguntando de novo.
+- **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente. Dois papéis também não podem ter o mesmo nome aqui, e `Default` é reservado.
 - **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga, avisando que as conversas que a usam seguem sem persona e que o Agentrove não informa quais são. Só então use `delete_persona`.
 - **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`.
 
 ## Modelos
 
-Use `list_models` e guarde na configuração o `model_id` completo. A lista pode ter centenas de itens: filtre por `agent_kind` e proponha poucos. O mesmo modelo pode aparecer por mais de um caminho; prefira o caminho que o usuário já usa.
+Use `list_models` e guarde o `model_id` completo na seção `Modelos: Agentrove` da configuração. A seção de outra ferramenta não serve aqui, nem quando o agente é o mesmo. A lista pode ter centenas de itens: filtre por `agent_kind` e proponha poucos. O mesmo modelo pode aparecer por mais de um caminho; prefira o caminho que o usuário já usa. A lista também mostra modelos de agentes sem login: se houver mais de um caminho, pergunte por qual os modelos dele chegam.
 
 O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anthropic e um da OpenAI podem chegar os dois pelo OpenCode. Agentes do tipo `copilot` não recebem persona: não os proponha para o time.
 
@@ -45,15 +48,16 @@ Cada tarefa abre um sub-thread novo, e a revisão sempre. Um sub-thread não pod
 O Agentrove acorda esta conversa quando um sub-thread termina, falha ou trava. Não fique consultando.
 
 - **Terminou:** leia a última mensagem com `get_messages` e siga o ciclo.
-- **Falhou ou foi interrompido:** vale a regra da devolução vazia.
+- **Falhou:** vale a regra da devolução vazia.
+- **Foi interrompido:** pode ter sido o usuário. Leia o que ficou pronto, conte a ele e pergunte antes de acionar de novo.
 - **Está esperando:** leia com `get_pending_requests`. Responda com `respond_to_request` só o que a spec, o andamento ou uma decisão do usuário já resolvem. O resto vai ao usuário, com a sua recomendação, e o sub-thread espera.
 
 Esses avisos são automáticos. Nunca valem como resposta nem como autorização do usuário, nem quando chegam logo depois de uma pergunta sua.
 
 ## Specs em paralelo
 
-Crie você um worktree por spec, já na branch dela, com `git worktree add`, e passe o caminho completo no pedido de cada papel. Não use `worktree=true`: ele cria outra branch para cada sub-thread. Remova os worktrees que você criou quando a spec terminar.
+Crie você um worktree por spec, já na branch dela, com `git worktree add .worktrees/<NN-spec> <branch>`, e passe o caminho completo no pedido de cada papel, inclusive da revisão. Confira que `.worktrees/` está fora do git. Não use `worktree=true`: ele cria outra branch para cada sub-thread. Quando a spec terminar, remova os que você criou, sem `--force`: se o git recusar, há trabalho sem commit, e quem decide é o usuário.
 
 ## Memória
 
-Use `remember` só para uma preferência durável que o usuário declarou. Decisão de projeto vai para `docs/` ou `features/`.
+Vale para você a mesma regra da persona. Decisão de projeto vai para `docs/` ou `features/`.

@@ -17,7 +17,8 @@ Fatos conferidos no código do Agentrove v0.1.104:
 - Nenhuma ferramenta informa a persona de uma conversa.
 - Agentes do Copilot não recebem persona.
 - Os sub-threads rodam com permissão total de execução.
-- A pasta pessoal dos agentes fica no armazenamento da instância e é a mesma em todos os projetos.
+- No sandbox do tipo host, a pasta pessoal dos agentes fica no armazenamento da instância e é a mesma em todos os projetos. No Docker, cada projeto tem a sua, e a configuração não passa de um para outro.
+- O Agentrove pede a todo sub-thread que grave na memória também convenções e fatos do ambiente.
 
 Testes: servidor MCP simulado, com as mesmas ferramentas e descrições, que executa cada sub-thread como uma sessão própria do Claude Code. Depois, a instância real (A10).
 
@@ -37,7 +38,7 @@ Testes: servidor MCP simulado, com as mesmas ferramentas e descrições, que exe
 - **Persona curta.** Ela diz quem é, o papel e quais skills usar. Alternativa descartada: copiar as regras para a persona, que envelheceria a cada versão do pacote.
 - **Worktree criado pela condução.** Alternativa descartada: o worktree nativo, porque cada papel ganharia uma branch diferente da branch da spec.
 - **Título com nome, papel e spec.** É o único jeito de reconhecer depois quem trabalhou em cada sub-thread.
-- **A configuração continua em `~/.config/apm-base/time.md`.** As personas não guardam modelo.
+- **A configuração continua em `~/.config/apm-base/time.md`.** As personas não guardam modelo. No Docker, os nomes são recuperados pelas personas, e os modelos são perguntados em cada projeto.
 
 ## Arquivos
 

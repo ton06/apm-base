@@ -102,7 +102,7 @@ Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, 
 **No Agentrove:** cada papel vira uma persona da sua conta e trabalha em um sub-thread próprio, com o modelo dele.
 
 1. Instale o pacote no projeto e abra uma conversa comum: "quero montar o time de agentes do apm-base".
-2. Aceite ou mude a proposta. A condução cria as personas; as suas outras personas não são tocadas.
+2. Aceite ou mude a proposta. A condução cria as personas; as suas outras personas não são tocadas. Depois de atualizar o pacote, peça "atualize as personas do time".
 3. Abra uma conversa com a persona da condução, no modelo escolhido para ela, e faça o pedido.
 
 Os sub-threads rodam ali com permissão total de execução. Merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia. Até agora, o time só foi testado em um Agentrove simulado (v0.1.104).

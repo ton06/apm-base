@@ -44,7 +44,7 @@ Conferidos no código do Agentrove v0.1.104.
 - P13: ficam de fora canais, rotinas agendadas, iniciativa própria e avatares. O último item da lista (personas só no Agentrove) foi derrubado pela P7.
 - P14: critérios C1 a C5 aceitos; C3 é ajustado pela P17.
 - P15: nomes valem para a instância inteira; modelos têm um padrão da instância, que um projeto pode trocar.
-- P16: renomear cria a persona nova e mantém a antiga até a remoção ser autorizada.
+- P16: renomear cria a persona nova e mantém a antiga até a remoção ser autorizada. No Agentrove, nenhuma ferramenta informa quem usa a persona antiga; o aviso passa a ser geral (a confirmar com o usuário).
 - P17: sem o modelo escolhido, usa-se o reserva ou o melhor disponível do mesmo perfil, com aviso no início e registro no relatório. O C3 cobra dois fornecedores só onde eles existem.
 - P18: fluxo completo provado no Agentrove e no Claude Code; no Copilot, instalação e ensaio curto. Até lá, o README diz "não testado".
 - P19: as perguntas de início vão numa mensagem só, com a última resposta como sugestão, ao começar ou retomar uma funcionalidade.

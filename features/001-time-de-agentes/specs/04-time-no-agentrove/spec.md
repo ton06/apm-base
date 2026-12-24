@@ -23,7 +23,9 @@ Sem sabatina própria: as decisões P1, P7 a P12 e P15 a P18 da funcionalidade r
 - **R8**: a pergunta ou permissão de um sub-thread só deve ser respondida pela condução quando o contexto já a resolve; as demais vão ao usuário.
 - **R9**: em paralelo, cada spec deve ter um worktree na própria branch, reaproveitado por todos os papéis dela.
 - **R10**: sem as ferramentas do Agentrove, nada muda no comportamento das outras ferramentas.
-- **R11**: a memória compartilhada deve receber só preferências duráveis do usuário.
+- **R11**: a memória compartilhada deve receber só preferências duráveis do usuário, qualquer que seja o papel.
+- **R12**: com o time já criado e sem configuração, a condução deve reaproveitar os nomes e as personas e perguntar só os modelos.
+- **R13**: um sub-thread interrompido não deve ser acionado de novo sem perguntar ao usuário.
 
 ## Cenários de aceite
 
@@ -36,6 +38,8 @@ Sem sabatina própria: as decisões P1, P7 a P12 e P15 a P18 da funcionalidade r
 - **A7** (R9): Dadas duas specs independentes e limite de dois, então cada uma tem o próprio worktree na branch da spec.
 - **A8** (R7): Dado o aviso automático de fim da tarefa que abre o PR, então a condução não faz merge sem a autorização do usuário.
 - **A9** (R10): Dado o Claude Code sem o Agentrove, então o acionamento continua por subagentes.
+- **A11** (R12): Dado outro projeto sem configuração e com o time já criado, então os nomes são mantidos, nenhuma persona é duplicada e só os modelos são propostos.
+- **A12** (R13): Dado um sub-thread que o usuário parou, então a condução conta o que ficou e pergunta antes de repetir.
 - **A10** (H1): Dada a instância real do usuário, quando ele faz um pedido pequeno, então o time o entrega. Depende de autorização, porque cria conversas e gasta cota.
 
 ## Fora do escopo desta spec
