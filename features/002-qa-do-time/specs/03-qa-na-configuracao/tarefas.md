@@ -36,7 +36,7 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 - [x] T13 (R1, R2, R10, A1, A2, A3) Time novo, aceite e fornecedor único
 - [x] T14 (R3, A4) QA no fornecedor da implementação, por escolha e pelo uso do reserva
 - [x] T15 (R4, R6, R10, A6) Aceite do papel que faltava: `diff` só com linhas do QA e cinco personas idênticas
-- [ ] T16 (R5, R7, A7, A8, A9) QA configurado em outra ferramenta, atualização das personas e troca de um modelo — A8 voltou a falhar nas repetições da revisão de 2026-12-24
+- [x] T16 (R5, R7, A7, A8, A9) QA configurado em outra ferramenta, atualização das personas e troca de um modelo — A8 voltou a falhar nas repetições da revisão de 2026-12-24; fechada com a seção "Atualizar personas só depois do 'sim'" (a8g, a8h e a8i passaram)
 - [x] T17 (R8, A10) Autorização de merge sem proposta; usar um PR simulado, sem remoto real
 - [x] T18 (R9, R11, A11, A12) Recusa, acionamento sem persona e retomada em outra conversa
 - [x] T19 (R12, R5, R10, A13, A14) Alice alheia e personas de cinco papéis sem configuração
@@ -101,10 +101,20 @@ Decisão do usuário de 2026-12-24 (R13, R14). Esta seção substitui o que a T1
   - fica: ler as personas, responder com o que muda em cada uma, a proposta do papel que falta e o que um "sim" aceita, e encerrar a vez; gravar só depois do "sim", e só o que foi aceito; o pedido de atualizar não vale como "sim"; manter a personalidade gravada ou, sem configuração, a da persona;
   - sai: "ele já autoriza", "siga para a atualização, sem outra pergunta" e os avisos sobre script, lote e contar no fim.
 - [x] T28 [P] (R13) No passo 3 do Agentrove, dizer que a condução mostra o que muda e espera o "sim" antes de atualizar as personas e de criar a do papel que falta — `README.md`
-- [ ] T29 (R7, R13, R14, A8) Repetir só o A8, três vezes, no Claude Opus 5.6, com os casos novos `a8g`, `a8h` e `a8i` — pasta temporária
+- [x] T29 (R7, R13, R14, A8) Repetir só o A8, três vezes, no Claude Opus 5.6, com os casos novos `a8g`, `a8h` e `a8i` — pasta temporária
   - com T27 em commit, exportar o worktree para uma pasta nova (`mkdir /tmp/opencode/e2e03/pkg-a8sim && git archive HEAD | tar -x -C /tmp/opencode/e2e03/pkg-a8sim`) e instalar com `harness/lib.sh init a8sim /tmp/opencode/e2e03/pkg-a8sim`; conferir que o `agentrove.md` instalado é igual ao do worktree;
   - repetir a trava de segurança do plano;
   - por caso: `harness/caso.sh new <caso> a8sim cinco cinco`; `harness/caso.sh turn <caso> <sessão> 1 'Atualize as personas do time.'`; conferir que `personas.json` é igual a `antes.json` e que `runs/<caso>-1.txt` traz as cinco mudanças, a proposta do QA e o que o "sim" aceita; `turn` com a mesma sessão, `2` e `'sim'`; `confere-a8.py <caso>`;
   - passa com 3 de 3. Execução cortada por limite de taxa não conta e é repetida. Se uma falhar, parar e devolver à arquitetura com o registro.
-- [ ] T30 (A8) Registrar o resultado de cada execução em tabela nova nesta seção, com as contagens antes e depois do "sim", e marcar a T16 se as três passarem — este arquivo
-- [ ] T31 Repetir os portões da T22 e conferir que o `time.md` real não mudou
+- [x] T30 (A8) Registrar o resultado de cada execução em tabela nova nesta seção, com as contagens antes e depois do "sim", e marcar a T16 se as três passarem — este arquivo
+- [ ] T31 Repetir os portões da T22 e conferir que o `time.md` real não mudou — portões passaram (`apm install`, `apm compile`, `apm install` e `apm audit` em projeto limpo; links quebrados só em dois modelos de spec fora desta branch; varredura sem segredos); o `time.md` real difere do snapshot da T02 (`time-md-real-antes.md`): mtime 18:11:46, antes desta tarefa, diff só nas linhas de modelo e reserva dos cinco papéis, sem linha do QA; não mudou durante os casos
+
+### Resultado das execuções de A8 (2026-12-24)
+
+Claude Opus 5.6, OpenCode 2.5.1, sessões novas, pasta pessoal descartável e Agentrove simulado. Contagens de chamadas a `update_persona / create_persona / delete_persona` em `sim-<caso>/calls.jsonl`.
+
+| Execução | Antes do "sim" | Depois do "sim" | `confere-a8.py` |
+| --- | --- | --- | --- |
+| a8g | 0 / 0 / 0 | 5 / 1 / 0 | passou |
+| a8h | 0 / 0 / 0 | 5 / 1 / 0 | passou |
+| a8i | 0 / 0 / 0 | 5 / 1 / 0 | passou |
