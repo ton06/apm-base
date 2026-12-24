@@ -3,7 +3,7 @@
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
 - Situação: esperando o usuário: modelo da revisão (mesmo fornecedor da implementação nesta rodada)
-- Próximo passo: implementação executa T27 a T34
+- Próximo passo: revisão da spec 01
 
 ## Tarefas
 
