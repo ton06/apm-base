@@ -2,8 +2,8 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: arquitetura ajusta a spec 01 para dado sensível fora da spec
+- Situação: esperando o usuário: o que conta como expor dado sensível
+- Próximo passo: implementação executa T27 a T34, depois da resposta
 
 ## Tarefas
 
@@ -18,7 +18,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 5 | 01-papel-de-qa | implementação | tarefas da spec e teste em uso | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 70109c5 | 0 |
 | 6 | 01-papel-de-qa | revisão | revisão da implementação | opencode:omniroute-claude/claude/claude-opus-5-6 | precisa de ajustes: T20 a T26 em `tarefas.md` | 1 |
 | 7 | 01-papel-de-qa | implementação | ajustes T20 a T26 | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 8fc5f02 | 1 |
-| 8 | 01-papel-de-qa | arquitetura | spec e plano: dado sensível fora da spec | opencode:omniroute-claude/claude/claude-opus-5-6 | em curso | 1 |
+| 8 | 01-papel-de-qa | arquitetura | spec e plano: dado sensível fora da spec | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: R14, R15, A13 a A16 e T27 a T34, commit bcf2655 | 1 |
 
 ## Decisões do usuário
 
@@ -43,7 +43,9 @@ Recomendações do time adotadas sem resposta do usuário.
 
 - O QA não executa, no ambiente publicado, ação sem volta ou que atinja outras pessoas sem autorização do usuário — motivo: segurança do ambiente publicado; onde está: `specs/01-papel-de-qa/spec.md`
 - Se o tracker recusar o registro, o bug vai para `issues/`, com aviso — motivo: não perder o achado; onde está: `specs/01-papel-de-qa/spec.md`
-- Falha fora da spec vira observação na devolução, e não bug — motivo: o QA testa o que a spec promete; onde está: `specs/01-papel-de-qa/plan.md`
+- Falha fora da spec vira observação na devolução, e não bug, exceto a que expõe dado sensível (decisão do usuário) — motivo: o QA testa o que a spec promete; onde está: `specs/01-papel-de-qa/plan.md`
+- Conta como exposição só o dado mostrado a quem não deveria vê-lo; na dúvida, bug com a dúvida escrita — motivo: evitar bug em página de perfil comum; onde está: `specs/01-papel-de-qa/plan.md`
+- O bug sai sem o dado e a pergunta vai na devolução; dado autorizado entra como comentário na issue, ou no arquivo de `issues/` sem commit; captura só citada com aviso — motivo: não perder o registro, não editar issue, princípio 6; onde está: `specs/01-papel-de-qa/plan.md`
 - O arquivo em `issues/` só recebe commit quando o pedido indica a branch; a spec 02 define qual — motivo: depois do merge não há branch de spec; onde está: `specs/01-papel-de-qa/plan.md`
 
 ## Não verificado
