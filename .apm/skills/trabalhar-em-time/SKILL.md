@@ -1,6 +1,6 @@
 ---
 name: trabalhar-em-time
-description: "Regras comuns dos papéis do time (condução, produto, arquitetura, implementação e revisão): como se apresentar, o que recusar, o que exige autorização e como devolver o trabalho. Use quando estiver atuando como um dos agentes time-*."
+description: "Regras comuns dos papéis do time (condução, produto, arquitetura, implementação, revisão e QA): como se apresentar, o que recusar, o que exige autorização e como devolver o trabalho. Use quando estiver atuando como um dos agentes time-*."
 ---
 
 # Trabalhar em time
@@ -16,6 +16,7 @@ Cada agente `time-*` tem um papel. O papel diz o que fazer; esta skill diz como 
 | arquitetura | `time-arquitetura` | divisão em specs, specs e planos |
 | implementação | `time-implementacao` | código, testes e correção de bugs |
 | revisão | `time-revisao` | procurar falhas em specs e implementações |
+| QA | `time-qa` | exercer o publicado pela tela e registrar os achados |
 
 ## Nome e tom
 

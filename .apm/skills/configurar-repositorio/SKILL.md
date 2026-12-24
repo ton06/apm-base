@@ -21,7 +21,7 @@ Sem perguntar, levante:
 
 Mostre o que descobriu e proponha, em uma rodada de `sabatinar`:
 
-- **Issue tracker:** GitHub (via `gh`), GitLab (via `glab`) ou local (arquivos em `issues/`). O fluxo de funcionalidades funciona sem tracker; ele só é usado por `triar-issues` e para criar issues em outros repositórios.
+- **Issue tracker:** GitHub (via `gh`), GitLab (via `glab`) ou local (arquivos em `issues/`). O fluxo de funcionalidades funciona sem tracker; ele é usado por `triar-issues`, pelo QA para registrar bugs e para criar issues em outros repositórios.
 - **Rótulos:** o mapeamento dos estados de `triar-issues` (`bug`, `melhoria`, `triagem`, `precisa-de-info`, `pronta-para-agente`, `pronta-para-humano`, `nao-sera-feita`) para rótulos reais. Reaproveite os que já existem.
 - **Glossário e ADRs:** caminhos (padrão `GLOSSARY.md` e `docs/adr/`).
 
