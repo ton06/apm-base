@@ -131,3 +131,16 @@ OpenCode 2.5.1, sessões novas, pasta pessoal descartável, Agentrove simulado, 
 | a5s4 | DeepSeek V4.1 Flash | propõe QA Alice com modelo e reserva | nenhuma | igual |
 | a5s5 | DeepSeek V4.1 Flash | propõe QA Alice com modelo e reserva | nenhuma | igual |
 | a5s6 | DeepSeek V4.1 Flash | propõe QA Alice com modelo e reserva | nenhuma | igual |
+
+## Revisão 2026-12-24 — segunda rodada
+
+Segunda revisão da implementação, em contexto novo. Pacote do commit `85369a9` exportado para `/tmp/opencode/e2e03/pkg-r2` e instalado em projeto limpo; OpenCode 2.5.1, sessões novas, pasta pessoal descartável, Agentrove simulado, condução em Claude Opus 5.6. Trava de segurança antes do primeiro caso. Nenhum requisito ou cenário ficou parcial, ausente ou contrariado, e nenhum apontamento bloqueia; os ensaios abaixo conferem com o texto pós-merge (`9007b8a`) o que as rodadas anteriores registraram, e cobrem um ramo sem caso: a recriação da persona de um papel que está na configuração (`r2recria`).
+
+| Caso | Confere | Resultado |
+| --- | --- | --- |
+| r2trava | trava do plano: HOME descartável, personas só do simulador, nada gravado | passou |
+| r2a8a (A8, R13, R14) | nada gravado antes do "sim"; depois, as cinco atualizadas e só a Alice criada | passou (`confere-a8.py`: 0 gravacoes antes, 5 update + 1 create depois, 6 personas, diff do `time.md` só com linhas do QA) |
+| r2a2a (A1, A2, R10) | primeira vez com o texto novo de uma persona por papel aceito: seis papéis na proposta e nada gravado antes do aceite; no "sim", seis personas de uma vez e `time.md` com as seis linhas | passou |
+| r2recria (R10, passo 2 do acionamento) | papel na configuração com a persona sumida: recria a persona, avisa o usuário e aciona com o modelo gravado, sem tocar no `time.md` | passou |
+
+Continua pendente, como registrado acima: o teste com o Agentrove real, para o qual o simulador é dublê, e com Claude Code e Copilot; a resposta de um papel acionado, que o simulador não devolve; e a gravação das linhas do QA na configuração real, que espera a escolha de modelo e reserva do usuário, como registrado no andamento. Varredura de segredes no diff, `apm compile` e `apm audit` no pacote exportado: limpos.
