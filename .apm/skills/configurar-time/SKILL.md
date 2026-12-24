@@ -49,11 +49,13 @@ Escolha por perfil:
 
 Diga que as sugestões vêm do perfil, e não de uma comparação de qualidade ou de custo. Escreva de modo que "sim" aceite tudo e que uma mudança caiba em uma frase. Grave só depois da resposta e mostre onde gravou.
 
-O usuário não quer configurar agora? Siga com os nomes sugeridos e o modelo da conversa, sem criar o arquivo. Anote a recusa em `Decisões do usuário`, no `andamento.md` da funcionalidade, e não ofereça de novo enquanto ela durar.
+O usuário não quer configurar agora? Siga com os nomes sugeridos e o modelo da conversa, sem criar o arquivo. Anote a recusa em `Decisões do usuário`, no `andamento.md` da funcionalidade, e não ofereça de novo nesta funcionalidade.
 
 ## Mudar depois
 
-Faça o que foi pedido e altere só o campo citado. Confirme em uma linha, com o antes e o depois. Vale a partir do próximo acionamento; agente que já está trabalhando termina com o modelo atual.
+Ainda não há arquivo, ou falta a seção da ferramenta em uso? Proponha o time inteiro, como na primeira vez, já com a mudança pedida.
+
+Com o arquivo, faça o que foi pedido e altere só o campo citado. Confirme em uma linha, com o antes e o depois. Vale a partir do próximo acionamento; agente que já está trabalhando termina com o modelo atual.
 
 - **Nome:** vale em todo lugar. Dois papéis com o mesmo nome confundem: avise.
 - **Modelo ou reserva:** confira se a ferramenta o oferece. Se não oferecer, diga e mostre os parecidos em vez de gravar. Vale para a ferramenta em uso, em todos os projetos.
@@ -72,6 +74,12 @@ Para cada papel, vale o primeiro que existir:
 2. a exceção do projeto;
 3. o modelo da ferramenta em uso.
 
-Exceção sem reserva usa o reserva da ferramenta. Se a ferramenta não oferecer o escolhido, use o reserva. Sem reserva disponível, use o melhor disponível do mesmo perfil. Avise o usuário na primeira vez que isso acontecer, com o papel, o modelo escolhido e o usado. Fora desses casos, não troque modelo.
+Exceção sem reserva usa o reserva da ferramenta. Se a ferramenta não oferecer o escolhido, use o reserva. Sem reserva disponível, use o melhor disponível do mesmo perfil. Avise o usuário na primeira vez que isso acontecer, com o papel, o modelo escolhido e o usado. Se a troca deixar implementação e revisão no mesmo fornecedor, havendo outro, diga também isso e qual modelo evitaria; siga sem esperar a resposta. Fora desses casos, não troque modelo.
 
 O modelo da condução é o da própria conversa, que um agente não consegue trocar. Se a escolha for outra, diga uma vez como abrir a conversa com ela.
+
+## Concluído quando
+
+- [ ] O usuário viu o time inteiro ou o antes e o depois do que mudou.
+- [ ] O arquivo na pasta pessoal tem só o que ele aceitou, ou ele sabe que nada foi gravado.
+- [ ] Nada disso foi para o repositório.

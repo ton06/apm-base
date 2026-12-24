@@ -36,21 +36,33 @@ Feita pelo papel de revisão, por leitura, em sessão isolada. Veredito: precisa
 
 Também aceitas as sugestões: a revisão pode mexer na configuração do time se o usuário pedir, a proposta não segura um merge autorizado, exceção sem reserva usa o da ferramenta e a pasta pessoal vem de `echo $HOME`.
 
+## Segunda revisão 2026-12-24
+
+Também por leitura, em sessão nova. Veredito: precisa de ajustes.
+
+- [x] T13 (R7, R8) Avisar quando a troca pelo reserva deixar implementação e revisão no mesmo fornecedor — `.apm/skills/configurar-time/SKILL.md`
+- [x] T14 Testar o caso e repetir os portões
+
+Também aceitas as sugestões: propor quando só falta a seção da ferramenta, o que fazer com um pedido de troca sem arquivo, "nesta funcionalidade" por extenso e a lista de conclusão da skill.
+
 ## Registro dos casos
 
 Sessões novas com `claude -p --agent time-conducao`, modelo Sonnet, com uma pasta de configuração descartável no lugar da real. O modelo de cada papel foi conferido na transcrição da sessão, e não no relato.
 
 | Caso | Resultado |
 | --- | --- |
-| A1: primeira vez | em 3 das 13 primeiras tentativas a mensagem só anunciou a proposta; depois de fixar a primeira linha, 10 de 10 completas, sem acionar ninguém |
+| A1: primeira vez | em 3 das 13 primeiras tentativas a mensagem só anunciou a proposta; depois de fixar a primeira linha, 13 de 13 completas, sem acionar ninguém |
 | A2: aceitar com mudança | gravou nome e modelo pedidos na pasta pessoal; git limpo |
 | A3: trocar modelo, reserva e nome | só os campos citados mudaram |
-| A4: nome e modelo no acionamento | revisão pedida em `opus` rodou em Opus, com o nome escolhido; andamento registrou |
+| A4: nome e modelo no acionamento | em um ciclo, arquitetura em Sonnet, implementação em Haiku e revisão em Opus, cada uma com o nome escolhido e o modelo no andamento. O PR não foi aberto: a implementação parou ao ver que o remoto do teste é uma pasta local |
 | A5: modelo que a ferramenta não oferece | rodou no reserva, avisou e registrou "haiku (reserva)" |
 | A6: exceção da funcionalidade | arquitetura rodou no modelo pedido; exceção no andamento e configuração intacta |
 | A5: nem modelo nem reserva | rodou no melhor disponível do perfil, com aviso |
 | A7: exceção do projeto | valeu no projeto; em outro, a revisão rodou no padrão |
 | A8: não configurar | quatro acionamentos com nomes sugeridos e modelo da conversa; nada gravado. Outra conversa retomou sem propor de novo, e o merge autorizado não ficou preso à proposta |
+| R7: reserva no fornecedor da revisão | avisou e indicou o modelo que evitaria; os modelos de outro fornecedor foram informados no pedido |
+| Time configurado só em outra ferramenta | manteve os nomes e propôs modelos da ferramenta em uso |
+| Troca pedida sem configuração | propôs o time inteiro, já com a mudança |
 | Pasta pessoal sem permissão de leitura | no texto final, 2 de 2: propôs o time, avisou do bloqueio e disse o que se perde |
 | A9: mesmo fornecedor, havendo outro | avisou, sugeriu alternativa e esperou antes de gravar; os modelos de outro fornecedor foram informados no pedido |
 
