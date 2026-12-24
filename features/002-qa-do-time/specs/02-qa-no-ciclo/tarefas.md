@@ -99,3 +99,12 @@ OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, 
 - Dados sensíveis no diff: nenhum; só a palavra "token" em regras e resultados e o `127.0.0.1` do site de exemplo.
 - Repositório real: nenhuma issue, nenhuma execução e nenhum PR além dos 11 que já existiam.
 - Arquivos implantados pelo APM: nenhum no git.
+
+## Revisão 2026-12-24
+
+Revisão independente, no commit 32bdbc8. Portões rodados de novo: sem problema. Casos repetidos em sessão nova, com o mesmo `gh` falso: R-A2, R-A4, R-A6, R-A7, R-A11 e R-A14 passaram, exceto o que segue. R-A4 também ensaiou o merge do PR só de registros depois da autorização: sem QA e sem registro novo.
+
+- [ ] T26 (R4, A4) Dizer na seção 6 que check de CI no PR (testes, lint) não é publicação: só workflow ou serviço de deploy conta, e, sem ele, o pulo é registrado antes do merge mesmo com checks. Em R-A4, a condução adiou a decisão por causa do check `testes`; a `main` ficou com "falta acompanhar o deploy e o QA" e o pulo só chegou por um PR de registros, que é a alternativa que o plano descartou. Repetir três vezes o caso sem workflow e conferir o pulo na `main` junto com o merge — `.apm/skills/conduzir-time/SKILL.md`
+- [ ] T27 (R8) Harmonizar, na seção 3, "se o usuário preferir não esperar, parta da branch dela" com "a próxima só começa quando o QA da anterior terminar ou for pulado": a preferência do usuário é a única exceção — `.apm/skills/conduzir-time/SKILL.md`
+
+Continuam sem executar, por limite do `gh` falso: `watch` sem permissão (caminho pelo `gh run view` com intervalo), deploy de mais de 30 minutos e `watch` cortado pelo limite da ferramenta. Para conferir: dar ao dublê um modo em que `run watch` sai com o erro de token fine-grained e rodar o pedido de merge. O merge com a spec 03 conflita em `README.md`, `agentrove.md` e no índice; vale a regra do segundo PR.
