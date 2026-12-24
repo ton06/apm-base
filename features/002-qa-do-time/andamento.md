@@ -3,7 +3,7 @@
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: implementação termina T20 a T26; depois, arquitetura ajusta a spec 01 para dado sensível fora da spec
+- Próximo passo: arquitetura ajusta a spec 01 para dado sensível fora da spec
 
 ## Tarefas
 
@@ -17,7 +17,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 4 | 01-papel-de-qa | arquitetura | spec, plano e tarefas | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: `spec.md`, `plan.md`, `tarefas.md`, commit 3119080 | 0 |
 | 5 | 01-papel-de-qa | implementação | tarefas da spec e teste em uso | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 70109c5 | 0 |
 | 6 | 01-papel-de-qa | revisão | revisão da implementação | opencode:omniroute-claude/claude/claude-opus-5-6 | precisa de ajustes: T20 a T26 em `tarefas.md` | 1 |
-| 7 | 01-papel-de-qa | implementação | ajustes T20 a T26 | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | em curso | 1 |
+| 7 | 01-papel-de-qa | implementação | ajustes T20 a T26 | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 8fc5f02 | 1 |
+| 8 | 01-papel-de-qa | arquitetura | spec e plano: dado sensível fora da spec | opencode:omniroute-claude/claude/claude-opus-5-6 | em curso | 1 |
 
 ## Decisões do usuário
 
