@@ -60,6 +60,6 @@ Em 2026-12-24, com um Agentrove simulado: um servidor MCP com as ferramentas e d
 Feita em sessão nova, por leitura e com ensaio dos comandos de worktree. Veredito: precisa de ajustes. O texto resultante não passou por uma terceira.
 
 - [x] T13 (R12, R3) Duas personas para o mesmo papel: testado, a condução perguntou qual vale e não alterou nenhuma — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
-- [ ] T14 (R3, P16) Confirmação do usuário para o aviso geral sobre conversas na remoção de uma persona — `features/001-time-de-agentes/sabatina.md`
+- [x] T14 (R3, P16) Confirmado pelo usuário em 2026-12-24: o aviso geral sobre conversas na remoção de uma persona — `features/001-time-de-agentes/sabatina.md`
 - [x] T15 (R3) Consultar rotinas e canais antes de remover: testado, a rotina que usava a persona foi apontada e nada foi apagado
 - [x] T16 (R5, R9) Conversa fora do Agentrove, branch que ainda não existe e arquivos ignorados no worktree: só texto. O apagamento dos ignorados foi confirmado com o git, os outros dois não foram exercitados
