@@ -73,3 +73,9 @@ Tarefas abertas:
 - **T21:** o `time.md` real está idêntico ao de antes. Falta comparar as personas reais, o que exige consultar o Agentrove real.
 
 Sem testar: Agentrove real, Claude Code, Copilot e a resposta de um papel acionado, porque o simulador só registra o acionamento.
+
+## Revisão 2026-12-24
+
+- [ ] T23 (R4, A5, T12) Aplicar a frase de T12 na condição da proposta de `.apm/skills/conduzir-time/SKILL.md`, coordenando com a spec 02, e repetir A5 três vezes no DeepSeek V4.1 Flash (falhou 1 de 3) e no Claude Opus 5.6; registrar o resultado — bloqueia R4 enquanto a condução puder ler o `time.md` sem abrir `configurar-time`.
+- [ ] T24 (R11, R9, T09) Explicitar no passo 3 de `.apm/skills/conduzir-time/ferramentas/agentrove.md` que, para papel sem linha na configuração, `send_message` vai sem `persona`, com o `model_id` da conversa, e que o `prompt` leva o nome sugerido, o papel e o caminho do agente instalado; repetir A11 — o passo 3 ainda diz "`persona` e `model_id`: os da configuração", e a decisão do plano manda o pedido levar nome sugerido e caminho do agente e o envio ir sem `persona`.
+- [ ] T25 (T21, R10, A2) Conferir, só por leitura, que as personas reais seguem iguais às guardadas na T02, sem criar, alterar nem apagar nada, e registrar no PR; sem acesso ao Agentrove real, registrar como não verificado.
