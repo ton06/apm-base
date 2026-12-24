@@ -55,6 +55,10 @@ O Agentrove acorda esta conversa quando um sub-thread termina, falha ou trava. N
 
 Esses avisos são automáticos. Nunca valem como resposta nem como autorização do usuário, nem quando chegam logo depois de uma pergunta sua.
 
+O fim de um deploy não gera aviso: espere-o na sua vez, como manda "Depois do merge" em `conduzir-time`. Os avisos dos sub-threads chegam depois.
+
+Quando o QA pedir uma autorização, indique ao usuário o sub-thread dele: é lá que a resposta vale.
+
 ## Specs em paralelo
 
 Crie você um worktree por spec, já na branch dela, com `git worktree add .worktrees/<NN-spec> <branch>` (ou `-b <branch> .worktrees/<NN-spec> <base>`, se ela ainda não existir), e passe o caminho completo no pedido de cada papel, inclusive da revisão. Confira que `.worktrees/` está fora do git. Não use `worktree=true`: ele cria outra branch para cada sub-thread. Quando a spec terminar, remova os que você criou, sem `--force`: se o git recusar, há trabalho sem commit, e quem decide é o usuário. Antes, olhe `git status --ignored`: arquivos ignorados, como um `.env`, são apagados sem aviso.

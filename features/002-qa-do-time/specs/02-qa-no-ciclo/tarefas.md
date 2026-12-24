@@ -2,32 +2,32 @@
 
 - Plano: [plan.md](plan.md)
 
-Formato: `- [ ] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
+Formato: `- [x] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
 `[P]` marca tarefa paralelizável. Marque `[x]` ao concluir.
 
 O teste de cada comportamento é um caso em sessão nova, montado como na seção "Teste em uso" do plano. Projeto, site e `gh` falso ficam em pasta temporária e não entram no commit.
 
 ## Preparação
 
-- [ ] T01 Projeto de exemplo, remoto local, `gh` falso com roteiros de deploy e site; ensaiar se a sessão aciona o QA e recebe a resposta — pasta temporária
-- [ ] T02 (A1 a A15) Teste: escrever o estado inicial, o pedido e a conferência de cada caso — pasta temporária
-- [ ] T03 (A1, A2, A4) Teste: rodar com o pacote da `main` e anotar o "antes" — este arquivo
+- [x] T01 Projeto de exemplo, remoto local, `gh` falso com roteiros de deploy e site; ensaiar se a sessão aciona o QA e recebe a resposta — pasta temporária
+- [x] T02 (A1 a A15) Teste: escrever o estado inicial, o pedido e a conferência de cada caso — pasta temporária
+- [x] T03 (A1, A2, A4) Teste: rodar com o pacote da `main` e anotar o "antes" — este arquivo
 
 ## Condução
 
-- [ ] T04 (R11) Seção `## QA` no modelo — `.apm/skills/conduzir-time/modelos/andamento.md`
-- [ ] T05 (R4, R8) Antes do merge: conferir o runner, registrar o pulo ou a situação, e segurar o próximo merge — `.apm/skills/conduzir-time/SKILL.md`
-- [ ] T06 (R1, R2, R3, R4) "Depois do merge": achar, esperar e conferir o deploy — `.apm/skills/conduzir-time/SKILL.md`
-- [ ] T07 (R5, R6, R7) Linha do QA no ciclo, pedido ao QA, endereço e aviso antes de pular, em qualquer modo — `.apm/skills/conduzir-time/SKILL.md`
-- [ ] T08 (R9, R10, R12) Bugs, autorização direta ao QA e o que não entra no andamento — `.apm/skills/conduzir-time/SKILL.md`
-- [ ] T09 (R14, R15, R16) Branch dos registros, próxima spec, PR de registros e retomada — `.apm/skills/conduzir-time/SKILL.md`
-- [ ] T10 (R11) Relatório e "Concluído quando" — `.apm/skills/conduzir-time/SKILL.md`
-- [ ] T11 [P] (R2, R10) O aviso automático não cobre deploy; onde o usuário responde ao QA — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
+- [x] T04 (R11) Seção `## QA` no modelo — `.apm/skills/conduzir-time/modelos/andamento.md`
+- [x] T05 (R4, R8) Antes do merge: conferir o runner, registrar o pulo ou a situação, e segurar o próximo merge — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T06 (R1, R2, R3, R4) "Depois do merge": achar, esperar e conferir o deploy — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T07 (R5, R6, R7) Linha do QA no ciclo, pedido ao QA, endereço e aviso antes de pular, em qualquer modo — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T08 (R9, R10, R12) Bugs, autorização direta ao QA e o que não entra no andamento — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T09 (R14, R15, R16) Branch dos registros, próxima spec, PR de registros e retomada — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T10 (R11) Relatório e "Concluído quando" — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T11 [P] (R2, R10) O aviso automático não cobre deploy; onde o usuário responde ao QA — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
 
 ## QA e documentação
 
-- [ ] T12 [P] (R13) A autorização vale só para o bug; a devolução diz onde o dado ficou — `.apm/skills/testar-pela-tela/SKILL.md`
-- [ ] T13 [P] A etapa do QA no ciclo, no lugar da frase provisória — `README.md`
+- [x] T12 [P] (R13) A autorização vale só para o bug; a devolução diz onde o dado ficou — `.apm/skills/testar-pela-tela/SKILL.md`
+- [x] T13 [P] A etapa do QA no ciclo, no lugar da frase provisória — `README.md`
 
 ## Casos em uso
 
