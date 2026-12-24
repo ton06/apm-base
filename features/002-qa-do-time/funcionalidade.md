@@ -71,7 +71,7 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-papel-de-qa (H1, H4) | apm-base | em andamento | | |
+| 01-papel-de-qa (H1, H4) | apm-base | pronta | | |
 | 02-qa-no-ciclo (H2, H3, H5) | apm-base | pendente | 01 | |
 | 03-qa-na-configuracao (H6) | apm-base | pendente | 01 | |
 
