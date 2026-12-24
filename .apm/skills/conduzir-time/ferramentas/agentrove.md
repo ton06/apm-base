@@ -23,7 +23,7 @@ O corpo vem do arquivo do agente instalado no projeto (`.claude/agents/time-<pap
 - **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente. Dois papéis também não podem ter o mesmo nome aqui, e `Default` é reservado.
 - **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga. Diga quais rotinas e canais ainda a usam (`list_automations`, `list_channels`) e avise que as conversas que a usam seguem sem persona, sem que o Agentrove informe quais são. Só então use `delete_persona`.
 - **Personalidade da condução:** na persona dela, a escolha gravada entra no lugar do traço que vem no agente. Ao mudar, use `update_persona` só nela; vale a partir da próxima mensagem.
-- **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`, mantendo a personalidade gravada. Mostre também o papel que falta na configuração, e crie a persona dele só depois do aceite. Sem a configuração, mantenha a que está na persona.
+- **Atualizar depois de uma versão nova do pacote:** a ordem é mostrar e depois atualizar. Escreva na conversa o que muda em cada persona, antes da primeira chamada de `update_persona`; contar no fim não substitui isso. Se o próprio pedido foi atualizar, ele já autoriza: siga para a atualização na mesma vez, sem outra pergunta. Mantenha a personalidade gravada. Mostre também o papel que falta na configuração, e crie a persona dele só depois do aceite. Sem a configuração, mantenha a que está na persona.
 
 ## Modelos
 
@@ -37,9 +37,9 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
 2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar e o papel estiver na configuração, recrie-a e conte ao usuário. Papel que não está na configuração (recusado ou ainda não aceito) roda sem persona própria: siga sem recriar e avise o usuário.
 3. `send_message`, sem `chat_id`, com:
    - `parent_chat_id`: esta conversa;
-   - `persona` e `model_id`: os da configuração;
+   - `persona` e `model_id`: os da configuração. Papel sem linha nela: não envie `persona`, e use em `model_id` o modelo desta conversa;
    - `title`: `<Nome> (<papel>): <spec ou etapa>`;
-   - `prompt`: o pedido, como `conduzir-time` descreve.
+   - `prompt`: o pedido, como `conduzir-time` descreve. Sem `persona`, comece pelo nome sugerido, pelo papel e pelo caminho do agente instalado (`.claude/agents/time-<papel>.md` ou equivalente), que ele deve ler e seguir.
 4. Se outros agentes couberem no limite, acione-os também. Depois, encerre a sua vez, dizendo quem está com a bola.
 
 Cada tarefa abre um sub-thread novo, e a revisão sempre. Um sub-thread não pode abrir outro: se esta conversa já for um, siga o caminho da ferramenta sem subagentes.
