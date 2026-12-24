@@ -7,7 +7,7 @@ Pacote [APM](https://github.com/microsoft/apm) com um fluxo de **desenvolvimento
 Em um repositório que já tenha `apm.yml` (crie com `apm init`):
 
 ```bash
-apm install ton06/apm-base#v0.2.0
+apm install ton06/apm-base#v0.3.0
 apm compile   # gera AGENTS.md e CLAUDE.md com as instructions sempre ativas
 apm install   # retira as cópias de .claude/rules/ que o AGENTS.md passou a carregar
 ```
