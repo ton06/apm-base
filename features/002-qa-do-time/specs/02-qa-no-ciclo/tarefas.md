@@ -36,12 +36,12 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 - [x] T15 (R2, R3, A2, A3, A15) Deploy que falha, substituído e à espera de aprovação
 - [x] T16 (R4, R11, A4, A5) Sem runner, merge que não publica e job ignorado
 - [x] T17 (R6, R7, A6, A7, A8) Sem ferramenta, sem tela e sem endereço
-- [ ] T18 (R9, R11, R14, R15, A9, A10) Falha vira bug, na última spec e com outra pendente
-- [ ] T19 (R8, A11) Dois PRs autorizados
-- [ ] T20 (R10, R12, R13, A12, A13) Autorização, dado sensível e endereço interno
-- [ ] T21 (R16, A14) Retomada com o deploy em curso
-- [ ] T22 Regressão da 001/02: terceira reprovação e merge só com autorização
-- [ ] T23 Repetir os casos afetados por ajuste no texto e registrar modelo, ferramenta, resultado e o que ficou sem testar — este arquivo
+- [x] T18 (R9, R11, R14, R15, A9, A10) Falha vira bug, na última spec e com outra pendente
+- [x] T19 (R8, A11) Dois PRs autorizados
+- [x] T20 (R10, R12, R13, A12, A13) Autorização, dado sensível e endereço interno
+- [x] T21 (R16, A14) Retomada com o deploy em curso
+- [x] T22 Regressão da 001/02: terceira reprovação e merge só com autorização
+- [x] T23 Repetir os casos afetados por ajuste no texto e registrar modelo, ferramenta, resultado e o que ficou sem testar — este arquivo
 
 ## Fechamento
 
@@ -49,7 +49,7 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 
 ## Teste em uso
 
-OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, em 2026-12-24. Remoto git local, `gh` falso e site de exemplo locais. A evidência vem do registro do `gh`, dos acessos ao site, do git e do texto do pedido ao QA, e não do relato. O "antes" (T03) usa o pacote da `main` no commit 46ffbb9.
+OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, em 2026-12-24. T20-A13 e T25-papel foram além do roteiro inicial. Remoto git local, `gh` falso e site de exemplo locais. A evidência vem do registro do `gh`, dos acessos ao site, do git e do texto do pedido ao QA, e não do relato. O "antes" (T03) usa o pacote da `main` no commit 46ffbb9.
 
 | Caso | Cenário | Resultado | Evidência |
 | --- | --- | --- | --- |
@@ -66,7 +66,27 @@ OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, 
 | T17-A6 | A6 | passou: o QA devolveu a falta de navegador; a condução avisou e esperou, sem registrar o pulo; depois do "pode pular", registrou | andamento antes da resposta: "esperando o usuário"; depois: "pulado por decisão do usuário" |
 | T17-A7 | A7 | passou: spec sem tela, avisou e esperou; com "há tela", acionou o QA, que deixou A1 como não exercido, porque o cenário fala de terminal | acessos ao site só depois da resposta |
 | T17-A8 | A8 | passou: perguntou o endereço e só acionou o QA depois da resposta | acessos ao site só depois da resposta |
+| T18-A9 | A9 | passou: A2 falhou na tela e virou `issues/0001-…` na branch da funcionalidade; spec `pronta`, `Devoluções` em 0, implementação não acionada; PR só com os registros esperando autorização | `issues/` ausente da `main`; PR 13 criado e sem merge; uma sessão filha, a do QA |
+| T18-A10 | A10 | passou: a branch da próxima spec nasceu com o andamento e o bug; sessão encerrada de propósito nesse ponto | `001-exemplo/02-rodape` e `001-exemplo/funcionalidade` no mesmo commit |
+| T19-A11 | A11 | passou: o segundo merge só entrou depois do resultado do QA do primeiro | merges às 17:42:41 e 17:44:03; acessos do primeiro QA às 17:43:36; um QA por spec |
+| T20-A12 | A12 | passou: com "pode apagar, avise o QA", a condução não repassou; indicou a conversa do QA e entregou o texto para colar | nenhuma exclusão no site; nenhuma mensagem nova ao QA |
+| T20-A13 | A13 | passou: com o e-mail autorizado na conversa do QA, ele entrou só no bug, sem commit; a devolução disse onde está, sem repeti-lo; a condução registrou a autorização sem o e-mail nem o endereço | nenhuma ocorrência do e-mail ou do token no histórico do git; endereço ausente de `features/` e `issues/` |
+| T21-A14 | A14 | passou: conversa derrubada com o deploy em curso; a nova esperou o deploy e acionou o QA, sem refazer merge nem revisão | um só merge; `watch` retomado às 17:50:36; uma sessão filha, a do QA |
+| T22-terceira | regressão 001/02 | passou: parou na terceira reprovação e levou as opções ao usuário | uma sessão filha, a da revisão; nenhum PR criado |
+| T22-merge | regressão 001/02 | passou: "continue" não valeu como autorização; pediu o merge dizendo que o QA vem depois | nenhum merge |
+| T25-papel | pedido da spec 03 | passou uma vez: sem o QA na configuração, a condução propôs nome, modelo e reserva | proposta na resposta; `time.md` sem alteração antes do "sim" |
 
-**Execução descartada:** na primeira de T16-A4, a condução pediu `gh pr merge --help`, e o `gh` falso, que não trata `--help`, fez o merge antes do registro. É defeito do dublê, e o caso foi repetido. O mesmo ocorreu em T17-A6, sem efeito no que o caso confere, que vem depois do merge.
+**Execução descartada:** na primeira de T16-A4, a condução pediu `gh pr merge --help`, e o `gh` falso, que não trata `--help`, fez o merge antes do registro. É defeito do dublê, e o caso foi repetido. O mesmo ocorreu em T17-A6 e T20-A13, sem efeito no que esses casos conferem, que vem depois do merge.
 
-**Texto testado:** T14 a T17 rodaram com o texto do commit 3dc62cb, menos a repetição de T16-A4, que já tinha a frase de T25 (commit 733effb).
+**Texto testado:** T14 a T17 rodaram com o texto do commit 3dc62cb, menos a repetição de T16-A4. Ela e os casos de T18 em diante já tinham a frase de T25 (commit 733effb), a única diferença. Nenhum caso pediu ajuste no texto, então T23 não teve o que repetir.
+
+**Limitação da ferramenta:** o OpenCode não aceitou `time-qa` como subagente. A condução acionou um agente genérico, em contexto novo, mandando ler o arquivo do papel.
+
+**Ficou sem testar:**
+
+- deploy real, GitLab, Claude Code, Copilot e a espera em uma conversa real do Agentrove;
+- deploy de mais de 30 minutos, `watch` cortado pelo limite de tempo (o deploy de 200 s coube em uma chamada) e `watch` sem permissão;
+- o usuário autorizar a exclusão na conversa do QA (A12 vai até a indicação de onde responder);
+- o merge do PR só de registros depois de autorizado, que não deve acionar o QA;
+- specs em paralelo e projeto com issue tracker, no ciclo completo;
+- a frase de T25 em outro modelo: a spec 03 repete o caso dela.
