@@ -18,7 +18,7 @@ Formato: `- [x] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
 
 - [x] T04 Documentar — `README.md`
 - [x] T05 (A1 a A9) Rodar os casos simulados e registrar os resultados
-- [ ] T06 Portões da constituição
+- [x] T06 Portões da constituição
 - [ ] T07 (A10) Rodar na instância real, com autorização do usuário
 
 ## Revisão 2026-12-24
@@ -51,4 +51,6 @@ Em 2026-12-24, com um Agentrove simulado: um servidor MCP com as ferramentas e d
 | A10 | pendente: instância real |
 
 - A4 e A7 foram cortados pelo limite de uso e retomados. A condução percebeu que os papéis caíram, embora o aviso dissesse que tinham concluído, e os acionou de novo aproveitando o que havia.
+- O começo de A7 foi repetido com o texto final: os worktrees ficaram em `.worktrees/`, fora do git, cada um na branch da spec.
+- Portões: instalação limpa, `apm audit` com 119 arquivos sem problemas, 132 links sem quebra e varredura de dados sensíveis limpa.
 - A1 a A8 rodaram com o texto anterior à revisão. Os ajustes foram testados em A11, A12, R11 e na atualização das personas.
