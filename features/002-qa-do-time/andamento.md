@@ -24,7 +24,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 11 | 01-papel-de-qa | implementação | T27 a T34, com o modelo reserva | opencode:omniroute-kimi-coding/kimi-coding/kimi-for-coding | falhou sem trabalho: "provider authentication required" | 1 |
 | 12 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol | falhou sem trabalho: "Codex app-server transport is not configured" | 1 |
 | 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue, commit 0d5cff4 | 1 |
-| 14 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | em curso | 1 |
+| 14 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | parada pela condução sem veredito: leituras repetidas | 1 |
+| 15 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada, de novo | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | em curso | 1 |
 
 ## Decisões do usuário
 
