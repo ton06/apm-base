@@ -32,7 +32,7 @@ O que um PR precisa ter para ser aceito:
 | <api> | <back-end> | <https://...> |
 | <web> | <front-end> | <https://...> |
 
-O nome curto é o identificador usado na coluna Repositório dos índices de specs.
+O nome curto é o identificador usado na coluna Repositório dos índices de specs. A lista é informativa: um repositório fora dela não bloqueia nenhuma etapa.
 
 ## Governança
 

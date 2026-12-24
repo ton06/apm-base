@@ -14,7 +14,7 @@ A constituição é o contrato do time com os agentes. Ela fica em `docs/constit
 2. **Sabatine o que falta.** Chame a skill `sabatinar` e cubra, nesta ordem:
    - os princípios (de três a sete), cada um uma regra verificável, não um desejo;
    - os portões de qualidade: o que precisa existir para um PR ser aceito (testes, revisão, documentação, desempenho, acessibilidade);
-   - os **repositórios do sistema**: todo repositório que pode receber parte de uma funcionalidade, com nome curto, papel e URL;
+   - os **repositórios do sistema**: todo repositório que pode receber parte de uma funcionalidade, com nome curto, papel e URL. A lista orienta, não limita: basta o repositório atual, que você preenche sozinho, e outros entram quando aparecerem;
    - quem pode emendar a constituição e como.
 
 3. **Escreva** a partir de [modelos/constituicao.md](modelos/constituicao.md). Cada princípio leva um nome curto, a regra no imperativo e uma linha de motivo. Não deixe marcadores do modelo sem preencher; se algo ficou sem resposta, pergunte.
