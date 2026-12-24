@@ -2,7 +2,7 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
+- Situação: esperando o usuário: modelo da revisão (mesmo fornecedor da implementação nesta rodada)
 - Próximo passo: implementação executa T27 a T34
 
 ## Tarefas
@@ -23,7 +23,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 10 | 01-papel-de-qa | implementação | T27 a T34, de novo, com o harness descrito no pedido | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | parada pela condução sem entrega: quatro leituras do harness, nenhuma edição | 1 |
 | 11 | 01-papel-de-qa | implementação | T27 a T34, com o modelo reserva | opencode:omniroute-kimi-coding/kimi-coding/kimi-for-coding | falhou sem trabalho: "provider authentication required" | 1 |
 | 12 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol | falhou sem trabalho: "Codex app-server transport is not configured" | 1 |
-| 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | em curso | 1 |
+| 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue, commit 0d5cff4 | 1 |
 
 ## Decisões do usuário
 
