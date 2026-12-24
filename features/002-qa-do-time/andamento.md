@@ -3,7 +3,7 @@
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
 - Situação: em andamento
-- Próximo passo: implementação executa T20 a T26
+- Próximo passo: implementação termina T20 a T26; depois, arquitetura ajusta a spec 01 para dado sensível fora da spec
 
 ## Tarefas
 
@@ -32,6 +32,9 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24: autorizada e feita a exclusão da branch remota `002-novos-papeis-do-time/funcionalidade`, cujo conteúdo já estava em `002-qa-do-time/funcionalidade`.
 - 2026-12-24 (perguntas da revisão da spec 01): 1 = sim: o bug leva o endereço publicado completo quando ele for público; se for interno, o bug traz uma descrição genérica e o endereço vai só na devolução. 2 = não: o usuário não confirmou as três regras assumidas (ação sem volta só com autorização, bug em `issues/` se o tracker recusar, commit em `issues/` só na branch indicada); falta saber qual delas muda e como. 3: sem resposta ainda.
 - 2026-12-24: "pode seguir com o assumido": as três regras assumidas ficam como estão. Pedido novo: os papéis cabíveis criam issues no GitHub para acompanhamento, separadas por rótulo de tipo (bug, spec...) e de estado (pronta para execução, aguardando algo...). Escopo a definir com o usuário. A condução leu "seguir com o assumido" como valendo também para a quarta regra assumida: falha fora da spec continua só observação, sem exceção para dado sensível (pergunta 3 da revisão).
+- 2026-12-24 (correção da leitura acima): falha fora da spec que expõe dado sensível vira bug. O bug não traz o dado por padrão; antes de incluir qualquer dado sensível, o QA pergunta ao usuário. Muda a spec 01: arquitetura ajusta spec e plano depois da entrega atual da implementação.
+- 2026-12-24: a condução pode liberar sempre as leituras de arquivos dos sub-threads dentro de `/tmp/opencode`.
+- 2026-12-24: issues no GitHub para acompanhamento: uma por spec e uma por bug, com rótulo de tipo e de estado, fechadas quando a tarefa termina. Vai para uma funcionalidade própria, a 003 (recomendação da condução; o usuário não escolheu entre 003 e spec 04).
 
 ## Assumidas
 
