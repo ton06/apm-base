@@ -19,7 +19,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 6 | 01-papel-de-qa | revisão | revisão da implementação | opencode:omniroute-claude/claude/claude-opus-5-6 | precisa de ajustes: T20 a T26 em `tarefas.md` | 1 |
 | 7 | 01-papel-de-qa | implementação | ajustes T20 a T26 | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 8fc5f02 | 1 |
 | 8 | 01-papel-de-qa | arquitetura | spec e plano: dado sensível fora da spec | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: R14, R15, A13 a A16 e T27 a T34, commit bcf2655 | 1 |
-| 9 | 01-papel-de-qa | implementação | T27 a T34: dado sensível fora da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | em curso | 1 |
+| 9 | 01-papel-de-qa | implementação | T27 a T34: dado sensível fora da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | parada pela condução sem entrega: só leitura do harness, nenhuma edição | 1 |
+| 10 | 01-papel-de-qa | implementação | T27 a T34, de novo, com o harness descrito no pedido | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | em curso | 1 |
 
 ## Decisões do usuário
 
