@@ -18,7 +18,7 @@ Ao começar ou retomar uma funcionalidade, faça as duas perguntas em **uma** me
 1. **Quando devo parar?** a cada etapa; só nas decisões; ou só no fim.
 2. **Quantos agentes podem trabalhar ao mesmo tempo?** Modelo local costuma aguentar um por vez.
 
-Sugira as respostas do `andamento.md` mais recente em `features/`. Se não houver nenhum, sugira "só nas decisões" e "até três". Escreva de modo que "sim" aceite tudo.
+Sugira as respostas do `andamento.md` mais recente em `features/`, procurando também nas outras branches. Se não houver nenhum, sugira "só nas decisões" e "até três". Escreva de modo que "sim" aceite tudo.
 
 Resposta a uma decisão ou autorização de merge não é retomada: aja sobre ela com o ritmo já registrado, sem perguntar de novo.
 
@@ -28,9 +28,9 @@ Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as dua
 
 Registre tudo em `features/NNN-nome/andamento.md`, a partir de [modelos/andamento.md](modelos/andamento.md). Grave antes de acionar um papel e depois de receber a resposta. É esse arquivo que permite a outra conversa continuar, então ele vale mais que a sua memória.
 
-Onde ele fica: uma spec por vez, na branch da spec. Em paralelo, na branch `NNN-nome/funcionalidade`; copie-o para a branch da última spec antes do PR dela. Dê push junto com o trabalho, para que outra máquina também possa continuar.
+Onde ele fica: uma spec por vez, na branch da spec. Em paralelo, só na branch `NNN-nome/funcionalidade`, inclusive as autorizações; a cópia vai para a branch do último PR logo antes do merge dele. Dê push junto com o trabalho, para que outra máquina também possa continuar.
 
-A revisão lê a branch inteira, inclusive o andamento. Por isso, da implementação registre só o fato ("entregue, commit abc123"), sem avaliação: nada de "pronto", "testado" ou "tudo passando". O que ela disse que não verificou entra no andamento depois do veredito.
+A revisão lê a branch inteira, inclusive o andamento. Por isso, da implementação registre só o fato ("entregue, commit abc123"), sem avaliação: nada de "pronto", "testado" ou "tudo passando". O que ela disse que não verificou entra no andamento só depois da aprovação: em uma reprovação, a próxima revisão leria o recado.
 
 Ao retomar, procure o andamento também nas outras branches, locais e remotas: a principal pode ainda não tê-lo. Leia-o, confira com a branch, os PRs e os artefatos, e siga do próximo passo. Não refaça o que está pronto. Tarefa "em curso" de uma conversa que acabou conta como não feita até você conferir o que ela deixou.
 
@@ -65,9 +65,9 @@ Acione o agente `time-<papel>` pelo recurso de subagentes da ferramenta, sempre 
 - a branch, a base e a pasta da spec ou da funcionalidade;
 - as decisões do usuário que afetam a tarefa;
 - o modo de parada, quando for "só no fim";
-- o que conta como pronto.
+- o que conta como pronto, com commit e push na branch.
 
-Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido.
+Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido. Passe também o resultado da revisão, que esse papel não viu.
 
 Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia, incompleta ou agente que caiu: acione mais uma vez; se repetir, pare e conte ao usuário.
 
@@ -93,9 +93,11 @@ Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e
 
 Com a revisão aprovada e o PR aberto, peça a autorização dizendo qual PR e o que ele entrega. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
 
-1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch do PR.
-2. Confira os checks do commit novo. Se algum falhou, não faça o merge e conte.
-3. Faça o merge.
+1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch em que o andamento está.
+2. Espere os checks do último commit do PR terminarem. Se algum falhou, não faça o merge e conte.
+3. Faça o merge. Se ele não aconteceu, corrija a situação no andamento.
+
+Com mais de um PR aberto, faça um merge por vez. O seguinte costuma conflitar no índice de `funcionalidade.md`: peça à implementação que traga a branch principal para a branch dele e mantenha a linha mais nova de cada spec. Se o conflito foi só no índice ou no andamento, siga; se atingiu código ou spec, a revisão volta antes do merge. O último PR leva a cópia do andamento.
 
 Depois do merge, não faça commit na branch dele: não chegaria à branch principal. Se houver mais trabalho, o registro continua na branch da próxima spec.
 

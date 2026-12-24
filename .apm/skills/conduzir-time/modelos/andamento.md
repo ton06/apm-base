@@ -7,7 +7,7 @@
 
 ## Tarefas
 
-Uma linha por acionamento, na ordem. `Devoluções` conta quantas vezes a spec já voltou da revisão para a implementação.
+Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porque a revisão lê este arquivo. `Devoluções` conta quantas vezes a spec já voltou da revisão para a implementação.
 
 | Nº | Spec | Papel | Tarefa | Modelo | Resultado | Devoluções |
 | --- | --- | --- | --- | --- | --- | --- |

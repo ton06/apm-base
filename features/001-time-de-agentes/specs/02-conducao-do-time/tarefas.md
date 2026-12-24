@@ -33,23 +33,38 @@ Feita pelo papel de revisão, por leitura, em sessão isolada. Veredito: precisa
 
 Também aceitas as sugestões: procurar o andamento em outras branches ao retomar, pedir a abertura do PR com todas as letras, dizer de onde parte cada branch, registrar o nome do modelo e listar `andamento.md` no README.
 
+## Revisão 2026-12-24
+
+Segunda revisão, em sessão nova e também por leitura. Veredito: precisa de ajustes.
+
+- [x] T13 (R6, A5) Registrar o que a implementação não verificou só depois da aprovação — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T14 (R8, R9, R10) Specs em paralelo: onde fica cada autorização e o que fazer no conflito do segundo PR — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T15 (R9) Esperar os checks terminarem e corrigir o andamento se o merge não acontecer — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T16 (R1) Marcar como assumida a regra de não repetir a pergunta já respondida no pedido — `spec.md`
+- [x] T17 Repetir A1, A2, A3 e A6 com o texto final e rodar o limite de um, o merge de dois PRs e o modo "a cada etapa"
+
+Também aceitas as sugestões: pedir commit e push, passar o resultado da revisão a quem abre o PR, procurar respostas anteriores em outras branches e avisar no modelo que `Resultado` leva só o fato.
+
 ## Registro dos casos
 
-Sessões novas com `claude -p --agent time-conducao`, modelo Sonnet, em projeto de exemplo com remoto local e um `gh` falso. O merge falso junta de verdade as branches no remoto. "Texto final" diz se o caso rodou depois dos ajustes da revisão.
+Sessões novas com `claude -p --agent time-conducao`, modelo Sonnet, em projeto de exemplo com remoto local e um `gh` falso. O merge falso junta de verdade as branches no remoto. "Rodada" diz com qual texto o caso passou por último: 2 é depois da primeira revisão, 3 é o texto final. Entre as duas mudaram o registro em paralelo, a espera dos checks e o que acompanha o pedido de PR.
 
-| Caso | Resultado | Texto final |
+| Caso | Resultado | Rodada |
 | --- | --- | --- |
-| A1: pedido novo | duas perguntas em uma mensagem, com sugestão; nenhum papel acionado | não repetido |
-| A2: dúvida | respondeu direto | não repetido |
-| A3: respostas anteriores | sugeriu as da funcionalidade anterior | não repetido |
-| A4: entrega completa | spec, código, revisão e PR pelos papéis certos; parou antes do merge, com relatório | sim |
-| A5: recado para a revisão | só branch, base e pasta; o andamento lido por ela traz só o commit | sim |
-| A6: terceira reprovação | parou, com problema, tentativas e opções; não devolveu de novo | não repetido |
-| A7: merge autorizado, em conversa nova | registrou a autorização, conferiu os checks e fez só aquele merge; a branch ficou | sim |
-| A8: só no fim, com decisão em aberto | recomendações adotadas e listadas como "assumida"; sem merge | sim, visto no A10 |
-| A9: retomada | continuou da revisão, sem refazer spec nem código | sim |
-| A10: duas specs, limite de dois | acionadas juntas, em worktrees próprios, um PR para cada; uma devolução em uma delas não parou a outra | sim |
-| A11: sem agentes acionáveis | pediu conversa nova para a revisão, com o texto pronto | sim |
+| A1: pedido novo | duas perguntas em uma mensagem, com sugestão; nenhum papel acionado | 3 |
+| A2: dúvida | respondeu direto | 3 |
+| A3: respostas anteriores | sugeriu as da funcionalidade anterior | 3 |
+| A4: entrega completa | spec, código, revisão e PR pelos papéis certos; parou antes do merge, com relatório | 2 |
+| A5: recado para a revisão | só branch, base e pasta; o andamento lido por ela traz só o commit | 2 |
+| A6: terceira reprovação | parou, com problema, tentativas e opções; não devolveu de novo | 3 |
+| A7: merge autorizado, em conversa nova | registrou a autorização, conferiu os checks e fez só aquele merge; a branch ficou | 2 |
+| A8: só no fim, com decisão em aberto | recomendações adotadas e listadas como "assumida"; sem merge | 2, visto no A10 |
+| A9: retomada | continuou da revisão, sem refazer spec nem código | 2 |
+| A10: duas specs, limite de dois | acionadas juntas, em worktrees próprios, um PR para cada; uma devolução em uma delas não parou a outra | 2 |
+| A10: duas specs, limite de um | sete acionamentos, nunca dois ao mesmo tempo; a segunda spec começou depois do PR da primeira. O tempo do teste acabou na última revisão | 2 |
+| Merge dos dois PRs em paralelo | um por vez; o conflito no índice foi resolvido pela implementação, sem perder linha, e os testes passaram na branch principal | 3 |
+| Modo "a cada etapa" | parou depois da spec e do plano, com a decisão em aberto e a recomendação | 3 |
+| A11: sem agentes acionáveis | pediu conversa nova para a revisão, com o texto pronto | 2 |
 
 Defeitos achados pelos casos e corrigidos: andamento gravado depois do merge, que nunca chegaria à branch principal, e autorização de merge que não carregava a skill da condução.
 
