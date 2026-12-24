@@ -41,27 +41,31 @@ Para cada cenário observável, opere a tela e registre o resultado: **passou**,
 
 ## 5. Confirme a falha antes de registrá-la
 
-Achou uma falha? Repita o cenário do início. Só registre o que se repetiu, e escreva no bug se a falha se repetiu.
+Achou uma falha? Repita o cenário do início. Se ela se repetir, isso vai escrito no bug. Se não se repetir, o bug é registrado do mesmo jeito, com "não se repetiu" escrito nele. Falha que não se repete continua sendo falha: nunca a descarte por não ter se repetido.
 
 ## 6. Registre o bug
 
 Cada falha **distinta** vira um bug. Antes de registrar, procure um bug aberto para a mesma falha: se já houver, não crie outro e cite o existente na devolução.
 
+O conteúdo do bug fica pronto antes de qualquer chamada ao tracker: nunca crie issue de teste, vazia ou de rascunho, para descobrir se o tracker aceita o registro, nem edite depois uma issue já criada. O bug só é criado com o conteúdo pronto, numa chamada só.
+
 O bug tem, no mínimo:
 
 - a spec e o cenário (`A…`);
-- o endereço;
+- o endereço, conforme a regra abaixo;
 - os passos para chegar à falha;
 - o esperado (o que a spec promete);
 - o observado (o que a tela mostrou);
-- se a falha se repetiu (passo 5);
+- se a falha se repetiu (passo 5): "sim" ou "não se repetiu";
 - tipo `bug` e estado inicial `triagem`.
+
+**O endereço no bug:** se o endereço publicado for público, o bug leva o endereço completo. Se for interno — host ou domínio interno, endereço de IP privado ou rede privada, como um `127.0.0.1` de ambiente local — o bug traz só uma descrição genérica ("endereço publicado de teste informado no pedido de QA, página inicial"), e o endereço completo vai só na devolução ao usuário.
 
 **Onde registrar:** no issue tracker configurado no projeto. Sem tracker configurado, ou se ele recusar o registro, o bug vira um arquivo em `issues/`, no formato local, e a devolução diz o motivo no caso da recusa. Só faça commit desse arquivo se o pedido indicar a branch; sem branch indicada, deixe-o sem commit e avise na devolução.
 
 **Rótulo:** aplique o rótulo de tipo e o de estado. Se o rótulo não existir, registre o bug sem ele e avise — criar rótulo depende de aprovação do usuário e é de `configurar-repositorio`.
 
-**Nada sensível:** o bug não leva senha, token, dado pessoal nem dado de conexão. Se a tela mostrou um dado assim, descreva-o sem reproduzi-lo ("o e-mail do usuário aparece no lugar do nome").
+**Nada sensível:** o bug não leva senha, token, dado pessoal, nem host, domínio, IP ou porta internos. Se a tela mostrou um dado assim, descreva-o sem reproduzi-lo ("o e-mail do usuário aparece no lugar do nome").
 
 ## 7. Devolva o resultado
 
@@ -77,7 +81,7 @@ Não corrija, nem para um conserto de uma linha. Pedido para corrigir: recuse e 
 ## Concluído quando
 
 - [ ] Todo cenário de aceite da spec tem um resultado: passou, falhou ou não exercido, com motivo.
-- [ ] Cada falha confirmada tem um bug registrado, ou está ligada a um bug já aberto.
+- [ ] Cada falha encontrada, repetida ou não, tem um bug registrado, ou está ligada a um bug já aberto.
 - [ ] Nenhum cenário foi dado como passou sem ter sido visto na tela.
 - [ ] Nenhum arquivo do projeto foi alterado, além do que `issues/` recebeu.
 - [ ] A devolução traz os resultados, os links dos bugs e a indicação da implementação.
