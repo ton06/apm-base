@@ -22,7 +22,8 @@ O corpo vem do arquivo do agente instalado no projeto (`.claude/agents/time-<pap
 - **O time já existe, mas a configuração não:** acontece quando cada projeto roda em um contêiner próprio, com outra pasta pessoal. Aproveite os nomes e as personas que encontrou, proponha só os modelos e diga por que está perguntando de novo. Se um papel tiver mais de uma persona, sobra de uma troca de nome, pergunte antes qual vale.
 - **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente. Dois papéis também não podem ter o mesmo nome aqui, e `Default` é reservado.
 - **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga. Diga quais rotinas e canais ainda a usam (`list_automations`, `list_channels`) e avise que as conversas que a usam seguem sem persona, sem que o Agentrove informe quais são. Só então use `delete_persona`.
-- **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`.
+- **Personalidade da condução:** na persona dela, a escolha gravada entra no lugar do traço que vem no agente. Ao mudar, use `update_persona` só nela; vale a partir da próxima mensagem.
+- **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`, mantendo a personalidade gravada. Sem a configuração, mantenha a que está na persona.
 
 ## Modelos
 

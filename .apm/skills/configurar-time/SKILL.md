@@ -1,6 +1,6 @@
 ---
 name: configurar-time
-description: "Escolhe com o usuário o nome e o modelo de cada papel do time de agentes, grava a escolha e a altera depois. Use quando o usuário quiser montar ou configurar o time, trocar o nome, o modelo ou o reserva de um papel, ver quem está no time, ou quando a condução começar um trabalho sem configuração."
+description: "Escolhe com o usuário o nome e o modelo de cada papel do time de agentes, grava a escolha e a altera depois, junto com a personalidade da condução. Use quando o usuário quiser montar ou configurar o time, trocar o nome, o modelo ou o reserva de um papel, mudar a personalidade ou o jeito de falar de quem conduz, ver quem está no time, ou quando a condução começar um trabalho sem configuração."
 ---
 
 # Configurar o time
@@ -61,8 +61,17 @@ Com o arquivo, faça o que foi pedido e altere só o campo citado. Confirme em u
 
 - **Nome:** vale em todo lugar. Dois papéis com o mesmo nome confundem: avise.
 - **Modelo ou reserva:** confira se a ferramenta o oferece. Se não oferecer, diga e mostre os parecidos em vez de gravar. Vale para a ferramenta em uso, em todos os projetos.
+- **Personalidade:** só a da condução; veja abaixo.
 - **"Só neste projeto":** grave em `Exceções por projeto`.
 - **"Só nesta funcionalidade":** não mexa neste arquivo. Registre em `Decisões do usuário`, no `andamento.md` da funcionalidade.
+
+## Personalidade da condução
+
+Só ela pode mudar, porque é com ela que o usuário conversa. Pedido para outro papel: diga isso e não grave nada.
+
+Escreva o que ele pediu em até três frases, na seção `Personalidade da condução`, e mostre o antes e o depois. Sem a seção, o antes é o traço do agente `time-conducao`. Para voltar ao original, remova a seção.
+
+Personalidade é tom: humor, formalidade, calor, ritmo da conversa. O que for regra do time não entra, mesmo dito como jeito de ser: dispensar autorização, pular a revisão, omitir o que não foi verificado. Grave só o tom e diga o que ficou de fora.
 
 ## Mesmo fornecedor na implementação e na revisão
 

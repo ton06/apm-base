@@ -99,6 +99,8 @@ Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, 
 
 **Nomes e modelos:** na primeira vez, a condução propõe um nome, um modelo e um reserva para cada papel, com os modelos que a sua ferramenta oferece; um "sim" aceita tudo. Depois, basta pedir: "troque o modelo da revisão", "a implementação agora se chama Olga" ou "só neste projeto, use outro modelo na arquitetura". As escolhas ficam em `~/.config/apm-base/time.md`, fora do repositório. No Claude Code, a escolha por papel é da família do modelo, não da versão exata ([documentação](https://code.claude.com/docs/en/sub-agents#choose-a-model)).
 
+**Personalidade de quem conduz:** peça "seja mais bem-humorada" ou "fale de um jeito mais formal", e "volte à personalidade original" para desfazer. Vale só para a condução e só muda o tom: as autorizações, a revisão e o relatório continuam iguais.
+
 **No Agentrove:** cada papel vira uma persona da sua conta e trabalha em um sub-thread próprio, com o modelo dele.
 
 1. Instale o pacote na pasta do projeto **dentro do Agentrove**. Os arquivos implantados não vão para o git, então um clone novo chega sem eles. Se o `apm` não existir lá, peça a um agente que o instale em um ambiente próprio: `python3 -m venv ~/.local/apm && ~/.local/apm/bin/pip install apm-cli`. Para agentes do OpenCode, inclua `opencode` em `targets`, no `apm.yml`.

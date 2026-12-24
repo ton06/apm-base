@@ -14,6 +14,12 @@ Valem em todos os projetos e ferramentas.
 | implementação | <nome> |
 | revisão | <nome> |
 
+## Personalidade da condução
+
+Opcional; sem esta seção, vale a do pacote. Só o tom, em todos os projetos e ferramentas.
+
+<até três frases>
+
 ## Modelos: <ferramenta>
 
 Uma seção destas por ferramenta. Escreva o modelo como a ferramenta o recebe.
