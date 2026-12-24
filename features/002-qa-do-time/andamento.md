@@ -2,7 +2,7 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: esperando o usuário: modelo da revisão (mesmo fornecedor da implementação nesta rodada)
+- Situação: em andamento
 - Próximo passo: revisão da spec 01
 
 ## Tarefas
@@ -24,6 +24,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 11 | 01-papel-de-qa | implementação | T27 a T34, com o modelo reserva | opencode:omniroute-kimi-coding/kimi-coding/kimi-for-coding | falhou sem trabalho: "provider authentication required" | 1 |
 | 12 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol | falhou sem trabalho: "Codex app-server transport is not configured" | 1 |
 | 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue, commit 0d5cff4 | 1 |
+| 14 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | em curso | 1 |
 
 ## Decisões do usuário
 
@@ -43,6 +44,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24 (decisão da condução em nome do usuário): implementação trocada pelo reserva só para T27 a T34, depois de duas conversas com o modelo principal que só leram o harness. A configuração do time não mudou.
 - 2026-12-24 (decisão da condução em nome do usuário): o reserva da implementação falhou por falta de autenticação do provedor Kimi; T27 a T34 seguem com opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol, de fornecedor diferente da revisão.
 - 2026-12-24 (decisão da condução em nome do usuário): o gpt-6.2-sol também falhou, por falta de configuração do provedor Codex. T27 a T34 seguem com opencode:omniroute-claude/claude/claude-opus-5-6, o melhor disponível do perfil. Implementação e revisão ficam no mesmo fornecedor (Anthropic) nesta rodada; o que evitaria isso é uma revisão com glm-5.3 ou deepseek-v4.1-flash, ou um provedor reautenticado.
+- 2026-12-24: revisão desta rodada da spec 01 com opencode:omniroute-deepseek/deepseek/deepseek-flash-high, do DeepSeek direto, sem cheaperinference. Vale só para esta revisão; a configuração do time não muda.
 - 2026-12-24: issues no GitHub para acompanhamento: uma por spec e uma por bug, com rótulo de tipo e de estado, fechadas quando a tarefa termina. Vai para uma funcionalidade própria, a 003 (recomendação da condução; o usuário não escolheu entre 003 e spec 04).
 - 2026-12-24 ("sim"): conta como exposição só o dado sensível mostrado a quem não deveria vê-lo; na dúvida, bug com a dúvida escrita. As duas recomendações da implementação seguem sem objeção do usuário: o `.gitignore` dos implantados fica fora da spec 01, e a apresentação pelo nome não ganha reforço.
 
