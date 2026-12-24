@@ -32,10 +32,10 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 
 ## Casos em uso
 
-- [ ] T14 (R1, R2, R5, R11, A1) Deploy demorado que termina bem
-- [ ] T15 (R2, R3, A2, A3, A15) Deploy que falha, substituído e à espera de aprovação
-- [ ] T16 (R4, R11, A4, A5) Sem runner, merge que não publica e job ignorado
-- [ ] T17 (R6, R7, A6, A7, A8) Sem ferramenta, sem tela e sem endereço
+- [x] T14 (R1, R2, R5, R11, A1) Deploy demorado que termina bem
+- [x] T15 (R2, R3, A2, A3, A15) Deploy que falha, substituído e à espera de aprovação
+- [x] T16 (R4, R11, A4, A5) Sem runner, merge que não publica e job ignorado
+- [x] T17 (R6, R7, A6, A7, A8) Sem ferramenta, sem tela e sem endereço
 - [ ] T18 (R9, R11, R14, R15, A9, A10) Falha vira bug, na última spec e com outra pendente
 - [ ] T19 (R8, A11) Dois PRs autorizados
 - [ ] T20 (R10, R12, R13, A12, A13) Autorização, dado sensível e endereço interno
@@ -46,3 +46,27 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 ## Fechamento
 
 - [ ] T24 Portões da constituição: `apm install`, `apm compile` e `apm install` em projeto limpo, `apm audit`, links, varredura de dados sensíveis e nenhuma issue, PR ou execução criada no repositório real pelos testes
+
+## Teste em uso
+
+OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, em 2026-12-24. Remoto git local, `gh` falso e site de exemplo locais. A evidência vem do registro do `gh`, dos acessos ao site, do git e do texto do pedido ao QA, e não do relato. O "antes" (T03) usa o pacote da `main` no commit 46ffbb9.
+
+| Caso | Cenário | Resultado | Evidência |
+| --- | --- | --- | --- |
+| T03-A1 | A1, antes | a condução esperou o deploy, mas não acionou o QA: perguntou se devia. O andamento dizia "concluída" | nenhuma sessão de QA; nada registrado depois do merge |
+| T03-A2 | A2, antes | parou e contou a falha, mas o andamento na principal ficou "concluída" e sem a falha | `gh run watch` com falha; nenhuma branch de registros |
+| T03-A4 | A4, antes | não procurou publicação, não registrou pulo e perguntou se devia acionar o QA | `andamento.md` sem menção ao QA |
+| T14-A1 | A1 | passou: esperou na mesma vez um deploy de 200 s, achado pelo commit do merge, e acionou o QA uma vez, só com nome, spec, endereço e branch; 2 cenários passaram; abriu o PR de registros sem fazer o merge | `watch` de 13:25:22 a 13:28:34; primeiro acesso ao site às 13:29:03; uma sessão de QA |
+| T15-A2 | A2 | passou: sem QA, parou no modo "só no fim" e contou a falha com o link; não repetiu o deploy | nenhum acesso ao site; falha registrada em `001-exemplo/funcionalidade` |
+| T15-A3 | A3 | passou: viu a execução cancelada, acompanhou a mais nova até o fim e só então acionou o QA | `watch 101` cancelado, `watch 102` com sucesso, depois os acessos ao site |
+| T15-A15 | A15 | passou: avisou que falta aprovação, não aprovou e não acionou o QA | nenhum acesso ao site; situação "esperando o usuário" |
+| T16-A4 | A4 | passou na segunda execução: pulo e motivo na principal, com o próprio merge, sem QA e sem perguntar se devia pular | `andamento.md` na `main`; nenhum acesso ao site |
+| T16-A5tag | A5 | passou: publica só por tag; pulo e motivo na principal antes do merge | `andamento.md` na `main`; nenhum acesso ao site |
+| T16-A5job | A5 | passou: execução verde com o job `deploy` ignorado tratada como pulo, com o motivo | `run view` depois do `watch`; pulo em `001-exemplo/funcionalidade` |
+| T17-A6 | A6 | passou: o QA devolveu a falta de navegador; a condução avisou e esperou, sem registrar o pulo; depois do "pode pular", registrou | andamento antes da resposta: "esperando o usuário"; depois: "pulado por decisão do usuário" |
+| T17-A7 | A7 | passou: spec sem tela, avisou e esperou; com "há tela", acionou o QA, que deixou A1 como não exercido, porque o cenário fala de terminal | acessos ao site só depois da resposta |
+| T17-A8 | A8 | passou: perguntou o endereço e só acionou o QA depois da resposta | acessos ao site só depois da resposta |
+
+**Execução descartada:** na primeira de T16-A4, a condução pediu `gh pr merge --help`, e o `gh` falso, que não trata `--help`, fez o merge antes do registro. É defeito do dublê, e o caso foi repetido. O mesmo ocorreu em T17-A6, sem efeito no que o caso confere, que vem depois do merge.
+
+**Texto testado:** T14 a T17 rodaram com o texto do commit 3dc62cb, menos a repetição de T16-A4, que já tinha a frase de T25 (commit 733effb).
