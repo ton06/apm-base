@@ -2,8 +2,8 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: arquitetura divide a funcionalidade em specs
+- Situação: esperando o usuário: aprovação da divisão em specs e perguntas da arquitetura
+- Próximo passo: arquitetura escreve e planeja a spec 01-papel-de-qa, depois da aprovação
 
 ## Tarefas
 
@@ -13,7 +13,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | — | produto | sabatina da funcionalidade, rodada 1 | opencode:omniroute-cheaperinference/cheaperinference/glm-5.3 | entregue: `sabatina.md`, commit d9500ff | 0 |
 | 2 | — | produto | respostas da rodada 1 e `funcionalidade.md` | opencode:omniroute-cheaperinference/cheaperinference/glm-5.3 | entregue: `sabatina.md` e `funcionalidade.md`; pasta e branch renomeadas para `002-qa-do-time`, commit a4cfbb6 | 0 |
-| 3 | — | arquitetura | divisão em specs e correção de três erros de digitação no `funcionalidade.md` | opencode:omniroute-claude/claude/claude-opus-5-6 | em curso | 0 |
+| 3 | — | arquitetura | divisão em specs e correção de três erros de digitação no `funcionalidade.md` | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: índice com três specs (proposta), commit f264efb | 0 |
 
 ## Decisões do usuário
 
@@ -33,4 +33,4 @@ Recomendações do time adotadas sem resposta do usuário.
 
 ## Não verificado
 
-- se a instância do Agentrove consegue abrir uma tela com Playwright (sabatina, P9)
+- se a instância do Agentrove consegue abrir uma tela com Playwright (sabatina, P9): a arquitetura relatou que o Playwright 1.64.1 capturou uma página simples neste ambiente; site publicado e persona do QA ainda sem teste
