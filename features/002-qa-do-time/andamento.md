@@ -20,7 +20,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 7 | 01-papel-de-qa | implementação | ajustes T20 a T26 | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | entregue, commit 8fc5f02 | 1 |
 | 8 | 01-papel-de-qa | arquitetura | spec e plano: dado sensível fora da spec | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue: R14, R15, A13 a A16 e T27 a T34, commit bcf2655 | 1 |
 | 9 | 01-papel-de-qa | implementação | T27 a T34: dado sensível fora da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | parada pela condução sem entrega: só leitura do harness, nenhuma edição | 1 |
-| 10 | 01-papel-de-qa | implementação | T27 a T34, de novo, com o harness descrito no pedido | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | em curso | 1 |
+| 10 | 01-papel-de-qa | implementação | T27 a T34, de novo, com o harness descrito no pedido | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | parada pela condução sem entrega: quatro leituras do harness, nenhuma edição | 1 |
+| 11 | 01-papel-de-qa | implementação | T27 a T34, com o modelo reserva | opencode:omniroute-kimi-coding/kimi-coding/kimi-for-coding | em curso | 1 |
 
 ## Decisões do usuário
 
@@ -37,6 +38,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24: "pode seguir com o assumido": as três regras assumidas ficam como estão. Pedido novo: os papéis cabíveis criam issues no GitHub para acompanhamento, separadas por rótulo de tipo (bug, spec...) e de estado (pronta para execução, aguardando algo...). Escopo a definir com o usuário. A condução leu "seguir com o assumido" como valendo também para a quarta regra assumida: falha fora da spec continua só observação, sem exceção para dado sensível (pergunta 3 da revisão).
 - 2026-12-24 (correção da leitura acima): falha fora da spec que expõe dado sensível vira bug. O bug não traz o dado por padrão; antes de incluir qualquer dado sensível, o QA pergunta ao usuário. Muda a spec 01: arquitetura ajusta spec e plano depois da entrega atual da implementação.
 - 2026-12-24: a condução pode liberar sempre as leituras de arquivos dos sub-threads dentro de `/tmp/opencode`.
+- 2026-12-24 (decisão da condução em nome do usuário): implementação trocada pelo reserva só para T27 a T34, depois de duas conversas com o modelo principal que só leram o harness. A configuração do time não mudou.
 - 2026-12-24: issues no GitHub para acompanhamento: uma por spec e uma por bug, com rótulo de tipo e de estado, fechadas quando a tarefa termina. Vai para uma funcionalidade própria, a 003 (recomendação da condução; o usuário não escolheu entre 003 e spec 04).
 - 2026-12-24 ("sim"): conta como exposição só o dado sensível mostrado a quem não deveria vê-lo; na dúvida, bug com a dúvida escrita. As duas recomendações da implementação seguem sem objeção do usuário: o `.gitignore` dos implantados fica fora da spec 01, e a apresentação pelo nome não ganha reforço.
 
