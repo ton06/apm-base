@@ -13,6 +13,14 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | <NN-nome ou —> | <papel> | <em poucas palavras> | <nome do modelo; "da conversa" só se não souber> | <em curso, ou o resultado e o arquivo> | 0 |
 
+## QA
+
+Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falharam e não foram exercidos, ou "pulado" e o motivo. Sem endereço interno nem dado sensível.
+
+| Spec | Deploy | Resultado | Bugs |
+| --- | --- | --- | --- |
+| <NN-nome> | <em curso, sucesso, falhou ou não há, com o link> | <resultado> | <links, ou nenhum> |
+
 ## Decisões do usuário
 
 - <AAAA-MM-DD>: <decisão ou autorização, com o que ela cobre>

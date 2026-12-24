@@ -24,13 +24,13 @@ Resposta a uma decisão ou autorização de merge não é retomada: aja sobre el
 
 Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as duas, comece.
 
-Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, ou não tiver a seção de modelos da ferramenta em uso, e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
+Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, não tiver a seção de modelos da ferramenta em uso ou faltar nela algum papel, e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
 
 ## 2. Andamento
 
 Registre tudo em `features/NNN-nome/andamento.md`, a partir de [modelos/andamento.md](modelos/andamento.md). Grave antes de acionar um papel e depois de receber a resposta. É esse arquivo que permite a outra conversa continuar, então ele vale mais que a sua memória.
 
-Onde ele fica: uma spec por vez, na branch da spec. Em paralelo, só na branch `NNN-nome/funcionalidade`, inclusive as autorizações; a cópia vai para a branch do último PR logo antes do merge dele. Dê push junto com o trabalho, para que outra máquina também possa continuar.
+Onde ele fica: uma spec por vez, na branch da spec. Em paralelo, só na branch `NNN-nome/funcionalidade`, inclusive as autorizações; a cópia vai para a branch do último PR logo antes do merge dele. Depois de um merge, siga [Onde registrar](#onde-registrar). Dê push junto com o trabalho, para que outra máquina também possa continuar.
 
 A revisão lê a branch inteira, inclusive o andamento. Por isso, da implementação registre só o fato ("entregue, commit abc123"), sem avaliação: nada de "pronto", "testado" ou "tudo passando". O que ela disse que não verificou entra no andamento só depois da aprovação: em uma reprovação, a próxima revisão leria o recado.
 
@@ -50,12 +50,13 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | Revisão | revisão | não, enquanto não for a terceira reprovação |
 | PR e fechamento da spec | implementação | não |
 | Merge | você | sempre, em qualquer modo |
+| QA do que foi publicado | QA | só se o deploy falhar ou depender do usuário, ou se faltar endereço, tela ou ferramenta |
 
-As quatro últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ainda não chegou lá, da branch `NNN-nome/funcionalidade`.
+As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
 
 - **A cada etapa:** pare no fim de cada linha da tabela.
 - **Só nas decisões:** pare onde a tabela diz.
-- **Só no fim:** não pare. Mande o papel adotar as próprias recomendações, marcar cada uma como "assumida" no arquivo da etapa e listá-las na devolução; copie-as para o andamento. Pare no merge ou na falha repetida.
+- **Só no fim:** não pare. Mande o papel adotar as próprias recomendações, marcar cada uma como "assumida" no arquivo da etapa e listá-las na devolução; copie-as para o andamento. Pare no merge, na falha repetida e onde a linha do QA diz.
 
 Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma pergunta que muda o resultado? Nos dois primeiros modos, leve-a ao usuário com a recomendação e repasse a resposta como está.
 
@@ -82,6 +83,10 @@ Leia a devolução e confira o básico antes de seguir: o arquivo existe, o comm
 
 O pedido à revisão leva **só** o nome dela no time, a branch, a base e a pasta da spec. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
 
+### QA
+
+O pedido ao QA leva **só** o nome dele no time, a pasta da spec, o endereço publicado e a branch `NNN-nome/funcionalidade`, onde ele faz commit e push do que criar em `issues/`. Não escreva que algo funciona, foi testado ou foi aprovado: ele julga pela tela.
+
 ### Em paralelo
 
 Só specs que não dependem uma da outra, até o limite combinado, e cada uma em um worktree próprio, na branch `NNN-nome/NN-spec`. Só você escreve no andamento. Limite de um: uma por vez, na cópia principal.
@@ -98,30 +103,78 @@ Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e
 
 ## 6. Merge
 
-Com a revisão aprovada e o PR aberto, peça a autorização dizendo qual PR e o que ele entrega. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
+Com a revisão aprovada e o PR aberto, confira se o merge vai publicar algo: procure o workflow ou serviço de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Check de CI no PR, como testes ou lint, não é publicação. Sem runner ou serviço de deploy, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado, e o pulo é registrado antes do merge mesmo que o PR tenha checks.
 
-1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch em que o andamento está.
+Peça a autorização dizendo qual PR, o que ele entrega e se o QA vem depois ou será pulado, e por quê. O pulo por falta de publicação é só um aviso, não uma pergunta. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
+
+1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("PR 12 com merge; falta acompanhar o deploy e o QA"). Se não haverá publicação, registre já o pulo e o motivo na seção `QA`, e a situação é a seguinte ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch em que o andamento está.
 2. Espere os checks do último commit do PR terminarem. Se algum falhou, não faça o merge e conte.
 3. Faça o merge. Se ele não aconteceu, corrija a situação no andamento.
 
-Com mais de um PR aberto, faça um merge por vez. O seguinte costuma conflitar no índice de `funcionalidade.md`: peça à implementação que traga a branch principal para a branch dele e mantenha a linha mais nova de cada spec. Se o conflito foi só no índice ou no andamento, siga; se atingiu código ou spec, a revisão volta antes do merge. O último PR leva a cópia do andamento.
+Com mais de um PR aberto, faça um merge por vez, mesmo com todos autorizados: o seguinte só entra depois que o QA do anterior terminar ou for pulado, para a publicação não mudar durante o teste. Ele costuma conflitar no índice de `funcionalidade.md`: peça à implementação que traga a branch principal para a branch dele e mantenha a linha mais nova de cada spec. Se o conflito foi só no índice ou no andamento, siga; se atingiu código ou spec, a revisão volta antes do merge. O último PR leva a cópia do andamento e de `issues/`.
 
-Depois do merge, não faça commit na branch dele: não chegaria à branch principal. Se houver mais trabalho, o registro continua na branch da próxima spec.
+Depois do merge, não faça commit na branch dele: não chegaria à branch principal.
 
 A autorização vale para aquele PR. Apagar a branch é outra ação: só se o usuário incluir.
 
-## 7. Relatório
+## 7. Depois do merge
 
-Entregue o relatório quando pedir a autorização de um merge, quando o trabalho acabar e quando o usuário pedir. Resuma o andamento:
+O merge não encerra o trabalho: na mesma vez, siga até o resultado do QA ou o motivo do pulo. Se o pulo já foi registrado antes do merge, vá direto para a próxima spec ou para o relatório.
+
+### Acompanhe o deploy
+
+1. **Ache a execução pelo commit do merge**, e não pela mais recente da principal. No GitHub, `gh run list --commit <sha>`; ela pode levar alguns segundos para aparecer, então repita por cerca de um minuto antes de concluir que não houve.
+2. **Espere o fim com um comando que bloqueia**, como `gh run watch <id> --exit-status`, com o limite de tempo da ferramenta ampliado; se o limite acabar antes, rode de novo. Se o `watch` não tiver permissão, consulte `gh run view` com um intervalo no próprio comando. Não encerre a vez com o deploy em curso nem o deixe em segundo plano: nenhum aviso acorda você quando ele termina.
+3. **Confira a conclusão do job que publica** (`gh run view <id> --json status,conclusion,jobs`), e não só o código de saída.
+
+| O deploy | O que fazer |
+| --- | --- |
+| terminou com sucesso | acione o QA |
+| falhou ou foi cancelado | pare em qualquer modo, sem QA, e conte o que falhou, com o link; não o repita nem desfaça |
+| foi cancelado porque um mais novo, que contém o merge, o substituiu | acompanhe o mais novo |
+| espera aprovação, ou passou de 30 minutos | pare e conte o que falta, com o link; você não aprova deploy |
+| não aconteceu, ou o job que publica foi ignorado | registre o pulo e o motivo, sem perguntar, e siga |
+
+### Acione o QA
+
+- **Endereço:** use o da configuração do projeto ou o que o usuário informou. Sem nenhum, pergunte e espere; não deduza de outro lugar.
+- **Spec sem tela:** quando nenhum cenário de aceite pode ser visto em uma tela, avise o usuário que o QA seria pulado e espere a resposta.
+- **Sem ferramenta:** quem constata é o QA. Se ele devolver que não consegue abrir uma tela, avise o usuário e espere a resposta.
+
+Nos três casos, a espera vale em qualquer modo, inclusive "só no fim". Só a resposta do usuário autoriza o pulo, e ela vale para aquela spec, salvo se ele disser outra coisa. Até lá, a situação é "esperando o usuário", e não "pulado". Se ele disser que há tela, ou resolver o que faltava, acione o QA.
+
+Antes de acionar, prepare a branch [onde registrar](#onde-registrar), com commit e push.
+
+### Trate o resultado
+
+- **Falha vira bug, e não devolução.** A spec continua `pronta` e `Devoluções` não muda. Leve os bugs ao usuário; só acione a implementação se ele pedir.
+- **O QA precisa de autorização** (ação sem volta ou dado sensível): só o usuário a dá, e direto ao QA. Não autorize nem repasse a resposta dele. Diga onde responder: na conversa do QA ou, se a ferramenta não deixar, em uma conversa nova com `time-qa`, com o texto que você entrega pronto para ele colar.
+- **No andamento**, na seção `QA`: quantos cenários passaram, falharam e não foram exercidos, e os bugs. Endereço interno e dado sensível da devolução não entram, nem em parte.
+
+### Onde registrar
+
+Tudo o que vem depois do merge, no andamento e em `issues/`, vai para a branch `NNN-nome/funcionalidade`, nunca direto para a principal. Se ela não existir, crie-a da principal; se existir, traga a principal para ela.
+
+Esses registros chegam à principal com o PR da próxima spec, que parte dessa branch. Se não houver outra spec, abra você um PR só com eles e peça a autorização do merge. Esse merge não aciona o QA nem gera registro novo. Sem autorização, os registros ficam na branch, e o relatório diz isso.
+
+### Ao retomar
+
+Para cada spec com merge e sem resultado na seção `QA`, confira o deploy do commit do merge e continue dali. Não refaça o merge, a revisão nem o QA que já tem resultado.
+
+## 8. Relatório
+
+Entregue o relatório quando pedir a autorização de um merge, quando o trabalho acabar e quando o usuário pedir. O final só sai depois do QA de cada spec com merge, ou do pulo dele. Resuma o andamento:
 
 1. O que foi entregue, com os links.
 2. Quem fez o quê: papel, tarefa, modelo e quantas devoluções.
 3. O que foi assumido e onde mudar.
-4. O que não foi verificado e como conferir.
-5. O que falta e o que você precisa do usuário.
+4. O resultado do QA de cada spec com merge, com os bugs, ou por que a etapa foi pulada.
+5. O que não foi verificado e como conferir.
+6. O que falta e o que você precisa do usuário.
 
 ## Concluído quando
 
 - [ ] Todas as specs deste repositório estão `pronta`, ou o usuário sabe qual falta e por quê.
+- [ ] Cada spec com merge tem o resultado do QA ou o motivo do pulo.
 - [ ] `andamento.md` bate com a realidade e está na branch.
 - [ ] O relatório foi entregue.
