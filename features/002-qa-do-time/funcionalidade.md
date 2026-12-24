@@ -1,7 +1,7 @@
 # Funcionalidade 002: QA do time
 
 - Repositório canônico: apm-base
-- Status: em definição
+- Status: em andamento
 - Criada em: 2026-12-24
 
 ## Problema
@@ -69,7 +69,16 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 
 ## Specs
 
-| Spec | Repositório | Status | Depende de | Link |
-| --- | --- | --- | --- | |
+_Divisão proposta em 2026-12-24, aguardando a aprovação do usuário._
 
-_A preencher com `dividir-en-specs`._
+| Spec | Repositório | Status | Depende de | Link |
+| --- | --- | --- | --- | --- |
+| 01-papel-de-qa (H1, H4) | apm-base | pendente | | |
+| 02-qa-no-ciclo (H2, H3, H5) | apm-base | pendente | 01 | |
+| 03-qa-na-configuracao (H6) | apm-base | pendente | 01 | |
+
+O que cada spec entrega:
+
+- **01**: o agente `time-qa` e a skill que ele segue, utilizáveis sozinhos: a partir de uma spec e do endereço publicado, exerce a tela, registra cada falha como bug e não corrige. Inclui o papel nas regras comuns do time.
+- **02**: a etapa do QA na condução: acompanhar o deploy depois do merge, acionar o QA quando ele termina, avisar antes de pular por falta de tela ou ferramenta, só registrar o pulo sem runner de deploy e levar o resultado ao relatório.
+- **03**: o QA na configuração guiada, com nome, modelo e reserva, e a persona no Agentrove. Inclui quem já tem o time configurado com cinco papéis.
