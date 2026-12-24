@@ -22,7 +22,8 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 9 | 01-papel-de-qa | implementação | T27 a T34: dado sensível fora da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | parada pela condução sem entrega: só leitura do harness, nenhuma edição | 1 |
 | 10 | 01-papel-de-qa | implementação | T27 a T34, de novo, com o harness descrito no pedido | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | parada pela condução sem entrega: quatro leituras do harness, nenhuma edição | 1 |
 | 11 | 01-papel-de-qa | implementação | T27 a T34, com o modelo reserva | opencode:omniroute-kimi-coding/kimi-coding/kimi-for-coding | falhou sem trabalho: "provider authentication required" | 1 |
-| 12 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol | em curso | 1 |
+| 12 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol | falhou sem trabalho: "Codex app-server transport is not configured" | 1 |
+| 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | em curso | 1 |
 
 ## Decisões do usuário
 
@@ -41,6 +42,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 - 2026-12-24: a condução pode liberar sempre as leituras de arquivos dos sub-threads dentro de `/tmp/opencode`.
 - 2026-12-24 (decisão da condução em nome do usuário): implementação trocada pelo reserva só para T27 a T34, depois de duas conversas com o modelo principal que só leram o harness. A configuração do time não mudou.
 - 2026-12-24 (decisão da condução em nome do usuário): o reserva da implementação falhou por falta de autenticação do provedor Kimi; T27 a T34 seguem com opencode:omniroute-codex-app-server/cxa/gpt-6.2-sol, de fornecedor diferente da revisão.
+- 2026-12-24 (decisão da condução em nome do usuário): o gpt-6.2-sol também falhou, por falta de configuração do provedor Codex. T27 a T34 seguem com opencode:omniroute-claude/claude/claude-opus-5-6, o melhor disponível do perfil. Implementação e revisão ficam no mesmo fornecedor (Anthropic) nesta rodada; o que evitaria isso é uma revisão com glm-5.3 ou deepseek-v4.1-flash, ou um provedor reautenticado.
 - 2026-12-24: issues no GitHub para acompanhamento: uma por spec e uma por bug, com rótulo de tipo e de estado, fechadas quando a tarefa termina. Vai para uma funcionalidade própria, a 003 (recomendação da condução; o usuário não escolheu entre 003 e spec 04).
 - 2026-12-24 ("sim"): conta como exposição só o dado sensível mostrado a quem não deveria vê-lo; na dúvida, bug com a dúvida escrita. As duas recomendações da implementação seguem sem objeção do usuário: o `.gitignore` dos implantados fica fora da spec 01, e a apresentação pelo nome não ganha reforço.
 
@@ -58,5 +60,6 @@ Recomendações do time adotadas sem resposta do usuário.
 ## Não verificado
 
 - provedor Kimi sem autenticação no Agentrove: o reserva da implementação (kimi-for-coding) e o da revisão (k3.1-pro) podem não funcionar
+- provedor Codex sem configuração no Agentrove: os reservas da condução, da produto e da arquitetura (gpt-6.2-sol e gpt-6.1-terra) podem não funcionar
 
 - se a instância do Agentrove consegue abrir uma tela com Playwright (sabatina, P9): a arquitetura relatou que o Playwright 1.64.1 capturou uma página simples neste ambiente; site publicado e persona do QA ainda sem teste
