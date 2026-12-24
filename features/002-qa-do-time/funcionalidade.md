@@ -69,11 +69,9 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 
 ## Specs
 
-_Divisão proposta em 2026-12-24, aguardando a aprovação do usuário._
-
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-papel-de-qa (H1, H4) | apm-base | pendente | | |
+| 01-papel-de-qa (H1, H4) | apm-base | em andamento | | |
 | 02-qa-no-ciclo (H2, H3, H5) | apm-base | pendente | 01 | |
 | 03-qa-na-configuracao (H6) | apm-base | pendente | 01 | |
 
