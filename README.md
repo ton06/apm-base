@@ -49,6 +49,7 @@ features/
   001-checkout/
     funcionalidade.md             problema, histórias, critérios, índice de specs (todos os repositórios)
     sabatina.md
+    andamento.md                  o que o time fez e o próximo passo (só com time-conducao)
     specs/
       02-tela-carrinho/           só as specs deste repositório
         spec.md                   requisitos R… e cenários de aceite A…
@@ -88,13 +89,15 @@ Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, 
 
 | Papel | Agente | Nome sugerido | Cuida de |
 | --- | --- | --- | --- |
-| Condução | [`time-conducao`](.apm/agents/time-conducao.agent.md) | Nina | Etapa atual e próximo papel |
+| Condução | [`time-conducao`](.apm/agents/time-conducao.agent.md) | Nina | Recebe o pedido, aciona os outros papéis e entrega o relatório |
 | Produto | [`time-produto`](.apm/agents/time-produto.agent.md) | Lia | Constituição, funcionalidade e perguntas |
 | Arquitetura | [`time-arquitetura`](.apm/agents/time-arquitetura.agent.md) | Clara | Divisão, specs e planos |
 | Implementação | [`time-implementacao`](.apm/agents/time-implementacao.agent.md) | Bia | Código, testes e bugs |
 | Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
 
-No Claude Code, abra uma conversa com um papel com `claude --agent time-revisao`. Para usar outro nome, diga na conversa: "seu nome é Olga". Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
+**Um pedido, o time inteiro:** no Claude Code, rode `claude --agent time-conducao` e diga o que quer construir. A condução pergunta quando deve parar e quantos agentes podem trabalhar ao mesmo tempo, aciona cada papel e só faz merge com a sua autorização. O andamento fica em `features/NNN-nome/andamento.md`, e outra conversa pode continuar dali.
+
+**Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Para usar outro nome, diga na conversa: "seu nome é Olga". Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
 
 ## Skills
 
@@ -103,6 +106,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes por etapa. As skills de apo
 | Skill | Propósito |
 | --- | --- |
 | [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
+| [`conduzir-time`](.apm/skills/conduzir-time/SKILL.md) | Condução do time: ritmo, acionamento, reprovações, andamento e relatório |
 | [`trabalhar-em-time`](.apm/skills/trabalhar-em-time/SKILL.md) | Regras comuns dos papéis `time-*`: nome, limites, autorizações e devolução |
 | [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |
 | [`diagnosticar-bug`](.apm/skills/diagnosticar-bug/SKILL.md) | Reprodução, redução, hipóteses, instrumentação, correção |
