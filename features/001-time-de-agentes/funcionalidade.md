@@ -70,7 +70,7 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-papeis-do-time (H4) | apm-base | em andamento | | |
+| 01-papeis-do-time (H4) | apm-base | pronta | | |
 | 02-conducao-do-time (H1, H3, H6, H7) | apm-base | pendente | 01 | |
 | 03-configurar-time (H2) | apm-base | pendente | 02 | |
 | 04-time-no-agentrove (H1, H2, H5) | apm-base | pendente | 03 | |

@@ -1,6 +1,6 @@
 ---
 name: definir-constituicao
-description: "Cria ou atualiza a constituição do projeto: os princípios inegociáveis, as regras de qualidade e a lista dos repositórios do sistema que todas as funcionalidades e specs precisam respeitar. Use no setup do repositório ou quando o usuário quiser mudar um princípio, uma regra de governança ou a lista de repositórios."
+description: "Cria ou atualiza a constituição do projeto: os princípios inegociáveis e as regras de qualidade que todas as funcionalidades e specs precisam respeitar, mais a lista dos repositórios do sistema, que só orienta. Use no setup do repositório ou quando o usuário quiser mudar um princípio, uma regra de governança ou a lista de repositórios."
 ---
 
 # Definir a constituição

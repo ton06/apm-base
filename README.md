@@ -80,6 +80,8 @@ features/
 | [`melhorar-arquitetura`](.apm/agents/melhorar-arquitetura.agent.md) | Oportunidades de aprofundar módulos |
 | [`triar-issues`](.apm/agents/triar-issues.agent.md) | Triagem de issues e PRs |
 
+Os agentes do fluxo declaram `handoffs` para a etapa seguinte. No Copilot eles aparecem como botões; nos outros harnesses, peça a próxima etapa pelo nome.
+
 ### Papéis do time
 
 Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, recusa o que é de outro papel e segue as regras comuns da skill `trabalhar-em-time`.
@@ -93,8 +95,6 @@ Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, 
 | Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
 
 No Claude Code, abra uma conversa com um papel com `claude --agent time-revisao`. Para usar outro nome, diga na conversa: "seu nome é Olga". Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
-
-Os agentes do fluxo declaram `handoffs` para a etapa seguinte. No Copilot eles aparecem como botões; nos outros harnesses, peça a próxima etapa pelo nome.
 
 ## Skills
 

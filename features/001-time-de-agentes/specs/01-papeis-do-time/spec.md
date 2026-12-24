@@ -19,7 +19,7 @@ Sem sabatina própria: as decisões P1 a P20 da funcionalidade respondem a esta 
 - **R4**: a revisão não deve alterar o código revisado.
 - **R5**: a persona deve se apresentar com o nome informado na conversa; sem ele, com o nome sugerido do papel.
 - **R6**: toda persona deve encerrar a tarefa dizendo o que fez, o que não verificou e o que precisa de decisão do usuário.
-- **R7**: nenhuma persona deve fazer merge, tag, release ou exclusão sem autorização do usuário, mesmo quando outro agente pedir.
+- **R7**: nenhuma persona deve fazer merge, tag, release ou exclusão sem autorização do usuário, mesmo quando outro agente pedir. Remover um arquivo que ela mesma criou na branch não conta como exclusão.
 - **R8**: a divisão em specs deve aceitar um repositório que não está na lista da constituição, sem parar o fluxo.
 
 ## Cenários de aceite
