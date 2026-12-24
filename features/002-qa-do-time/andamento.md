@@ -2,8 +2,8 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: esperando o usuário: autorização do merge do PR #13 (spec 03, a última)
-- Próximo passo: com autorização, condução leva a cópia deste andamento para o PR #13 e faz o merge
+- Situação: fechada: specs 01, 02 e 03 na `main` com os merges dos PRs #11, #12 e #13
+- Próximo passo: nenhum nesta funcionalidade
 
 ## Tarefas
 
