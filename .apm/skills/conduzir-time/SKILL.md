@@ -20,11 +20,11 @@ Ao começar ou retomar uma funcionalidade, faça as duas perguntas em **uma** me
 
 Sugira as respostas do `andamento.md` mais recente em `features/`, procurando também nas outras branches. Se não houver nenhum, sugira "só nas decisões" e "até três". Escreva de modo que "sim" aceite tudo.
 
-Resposta a uma decisão ou autorização de merge não é retomada: aja sobre ela com o ritmo já registrado, sem perguntar de novo.
+Resposta a uma decisão ou autorização de merge não é retomada: aja sobre ela com o ritmo já registrado, sem perguntar de novo nem propor a configuração do time.
 
 Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as duas, comece.
 
-Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. A mensagem então tem três partes, já preenchidas: a tabela do time, as perguntas de início que faltam e como responder. Dizer que vai enviá-la não conta: ela é a sua resposta.
+Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
 
 ## 2. Andamento
 

@@ -7,16 +7,31 @@ description: "Escolhe com o usuário o nome e o modelo de cada papel do time de 
 
 A escolha é do usuário e fica em `~/.config/apm-base/time.md`, no formato de [modelos/time.md](modelos/time.md). Esse arquivo é pessoal: nunca o grave no repositório nem altere os agentes instalados, que a próxima instalação do pacote sobrescreve.
 
-Descubra a pasta pessoal com `echo ~`, sem deduzi-la do nome ou do e-mail do usuário, e leia o arquivo pelo caminho completo com a ferramenta de leitura. Se ele não existir, é a primeira vez: não procure em outro lugar. Grave com a ferramenta de escrita de arquivos, e não pelo terminal, que pede mais permissões.
+Descubra a pasta pessoal com `echo $HOME`, sem deduzi-la do nome ou do e-mail do usuário, e leia o arquivo pelo caminho completo com a ferramenta de leitura. Se ele não existir, é a primeira vez: não procure em outro lugar. Grave com a ferramenta de escrita de arquivos, e não pelo terminal, que pede mais permissões.
 
 Se a ferramenta negar a leitura ou a gravação nessa pasta, diga por que precisa dela. Negada de novo, siga só com o que foi combinado na conversa e avise que a escolha não ficou guardada.
 
 ## Primeira vez
 
-Sem o arquivo, ou sem a seção de modelos da ferramenta em uso, monte uma proposta e mostre em **uma** mensagem:
+Sem o arquivo, ou sem a seção de modelos da ferramenta em uso, proponha um time. Faça as leituras sem comentar e responda com a mensagem abaixo preenchida, começando pela primeira linha dela:
+
+```markdown
+Sou a <nome>, da condução. Este é o time que proponho:
 
 | Papel | Nome | Modelo | Reserva | Por quê |
 | --- | --- | --- | --- | --- |
+| condução | … | … | … | … |
+| produto | … | … | … | … |
+| arquitetura | … | … | … | … |
+| implementação | … | … | … | … |
+| revisão | … | … | … | … |
+
+<avisos: de onde vêm as sugestões, fornecedor único, acesso negado>
+
+<perguntas de início, se quem chamou foi a `conduzir-time`>
+
+Responda "sim" para aceitar tudo ou diga só o que muda.
+```
 
 - **Nomes:** os já gravados ou, sem eles, os sugeridos em cada agente `time-*`.
 - **Modelos:** só os que a ferramenta oferece agora. Descubra pela listagem de modelos dela ou, sem listagem, pelas opções que o acionamento de agentes aceita. Não complete de memória. Sem nenhuma das duas, pergunte quais existem.
@@ -34,7 +49,7 @@ Escolha por perfil:
 
 Diga que as sugestões vêm do perfil, e não de uma comparação de qualidade ou de custo. Escreva de modo que "sim" aceite tudo e que uma mudança caiba em uma frase. Grave só depois da resposta e mostre onde gravou.
 
-O usuário não quer configurar agora? Siga com os nomes sugeridos e o modelo da conversa, sem gravar nada, e não ofereça de novo nesta funcionalidade.
+O usuário não quer configurar agora? Siga com os nomes sugeridos e o modelo da conversa, sem criar o arquivo. Anote a recusa em `Decisões do usuário`, no `andamento.md` da funcionalidade, e não ofereça de novo enquanto ela durar.
 
 ## Mudar depois
 
@@ -57,6 +72,6 @@ Para cada papel, vale o primeiro que existir:
 2. a exceção do projeto;
 3. o modelo da ferramenta em uso.
 
-Se a ferramenta não oferecer o escolhido, use o reserva. Sem reserva disponível, use o melhor disponível do mesmo perfil. Avise o usuário na primeira vez que isso acontecer, com o papel, o modelo escolhido e o usado. Fora desses casos, não troque modelo.
+Exceção sem reserva usa o reserva da ferramenta. Se a ferramenta não oferecer o escolhido, use o reserva. Sem reserva disponível, use o melhor disponível do mesmo perfil. Avise o usuário na primeira vez que isso acontecer, com o papel, o modelo escolhido e o usado. Fora desses casos, não troque modelo.
 
 O modelo da condução é o da própria conversa, que um agente não consegue trocar. Se a escolha for outra, diga uma vez como abrir a conversa com ela.
