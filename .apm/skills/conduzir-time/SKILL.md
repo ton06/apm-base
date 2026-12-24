@@ -24,7 +24,7 @@ Resposta a uma decisão ou autorização de merge não é retomada: aja sobre el
 
 Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as duas, comece.
 
-Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, ou não tiver a seção de modelos da ferramenta em uso, e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
+Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, não tiver a seção de modelos da ferramenta em uso ou faltar nela algum papel, e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
 
 ## 2. Andamento
 

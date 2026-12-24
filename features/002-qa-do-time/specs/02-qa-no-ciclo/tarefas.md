@@ -23,6 +23,7 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 - [x] T09 (R14, R15, R16) Branch dos registros, próxima spec, PR de registros e retomada — `.apm/skills/conduzir-time/SKILL.md`
 - [x] T10 (R11) Relatório e "Concluído quando" — `.apm/skills/conduzir-time/SKILL.md`
 - [x] T11 [P] (R2, R10) O aviso automático não cobre deploy; onde o usuário responde ao QA — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
+- [x] T25 (pedido da spec 03, T12 dela) A condução também aciona a configuração quando falta algum papel na seção de modelos — `.apm/skills/conduzir-time/SKILL.md`, seção 1
 
 ## QA e documentação
 
