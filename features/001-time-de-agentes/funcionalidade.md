@@ -37,6 +37,7 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 - **H5** (prioridade 2): como usuário, quero usar o mesmo time no Agentrove, no Claude Code e no Copilot, para não depender de uma ferramenta.
 - **H6** (prioridade 2): como usuário, quero um relatório do que cada papel fez, com qual modelo e o que não foi verificado, para confiar no resultado.
 - **H7** (prioridade 2): como usuário, quero que uma falha repetida chegue a mim com as opções, para o time não ficar girando em falso.
+- **H8** (prioridade 3): como usuário, quero mudar a personalidade de quem conduz, para conversar com alguém do meu jeito.
 
 ## Regras do time
 
@@ -75,6 +76,7 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 | 03-configurar-time (H2) | apm-base | pronta | 02 | [PR #7](https://github.com/ton06/apm-base/pull/7) |
 | 04-time-no-agentrove (H1, H2, H5) | apm-base | pronta | 03 | [PR #8](https://github.com/ton06/apm-base/pull/8) |
 | 05-time-no-copilot (H5) | apm-base | pendente | 03 | |
+| 06-personalidade-da-conducao (H8) | apm-base | pronta | 04 | [PR #10](https://github.com/ton06/apm-base/pull/10) |
 
 O que cada spec entrega:
 
@@ -83,3 +85,4 @@ O que cada spec entrega:
 - **03**: a configuração guiada de nomes e modelos e a troca por pedido.
 - **04**: a criação das personas no Agentrove e o disparo de cada agente com o seu modelo.
 - **05**: os ajustes para o Copilot. Nenhum agente é executado no Copilot por enquanto, por decisão de 2026-12-23; a spec espera a liberação do teste.
+- **06**: a personalidade da condução, mudada por pedido, sem mexer nos outros papéis.

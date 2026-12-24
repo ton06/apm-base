@@ -49,6 +49,7 @@ Conferidos no código do Agentrove v0.1.104.
 - P18: fluxo completo provado no Agentrove e no Claude Code; no Copilot, instalação e ensaio curto. Até lá, o README diz "não testado".
 - P19: as perguntas de início vão numa mensagem só, com a última resposta como sugestão, ao começar ou retomar uma funcionalidade.
 - P20: no modo "só no fim", o time adota as próprias recomendações, marca como "assumida" e lista no relatório; as autorizações obrigatórias continuam.
+- P21 (pedido de 2026-12-24): a personalidade da condução, e só a dela, pode ser alterada pelo usuário. Assumido, sem resposta dele: ela muda o tom, não as regras.
 
 ## Rodada 1
 

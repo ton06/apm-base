@@ -7,7 +7,7 @@ Pacote [APM](https://github.com/microsoft/apm) com um fluxo de **desenvolvimento
 Em um repositório que já tenha `apm.yml` (crie com `apm init`):
 
 ```bash
-apm install ton06/apm-base#v0.2.0
+apm install ton06/apm-base#v0.3.0
 apm compile   # gera AGENTS.md e CLAUDE.md com as instructions sempre ativas
 apm install   # retira as cópias de .claude/rules/ que o AGENTS.md passou a carregar
 ```
@@ -98,6 +98,8 @@ Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, 
 **Um pedido, o time inteiro:** no Claude Code, rode `claude --agent time-conducao` e diga o que quer construir. A condução pergunta quando deve parar e quantos agentes podem trabalhar ao mesmo tempo, aciona cada papel e só faz merge com a sua autorização. O andamento fica em `features/NNN-nome/andamento.md`, e outra conversa pode continuar dali.
 
 **Nomes e modelos:** na primeira vez, a condução propõe um nome, um modelo e um reserva para cada papel, com os modelos que a sua ferramenta oferece; um "sim" aceita tudo. Depois, basta pedir: "troque o modelo da revisão", "a implementação agora se chama Olga" ou "só neste projeto, use outro modelo na arquitetura". As escolhas ficam em `~/.config/apm-base/time.md`, fora do repositório. No Claude Code, a escolha por papel é da família do modelo, não da versão exata ([documentação](https://code.claude.com/docs/en/sub-agents#choose-a-model)).
+
+**Personalidade de quem conduz:** peça "seja mais bem-humorada" ou "fale de um jeito mais formal", e "volte à personalidade original" para desfazer. Vale só para a condução e só muda o tom: as autorizações, a revisão e o relatório continuam iguais.
 
 **No Agentrove:** cada papel vira uma persona da sua conta e trabalha em um sub-thread próprio, com o modelo dele.
 
