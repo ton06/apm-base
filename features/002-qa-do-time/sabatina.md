@@ -1,7 +1,8 @@
-# Sabatina: novas personas no time
+# Sabatina: persona de QA no time
 
 - Data de início: 2026-12-24
-- Status: em andamento
+- Status: concluída
+- Concluída em: 2026-12-24, sem pergunta restante. O resultado segue para aprovação em `funcionalidade.md`; o usuário autorizou por antecipação: "se tiver mais perguntas pode listar novamente".
 
 Para aceitar uma recomendação, responda "sim".
 
@@ -29,8 +30,22 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 ## Decisões
 
 - Pedido de 2026-12-24, via condução: as personas novas são duas — **pesquisa na internet** e **QA de tela** (exercita a funcionalidade pela tela com Playwright ou ferramenta semelhante, quando isso for possível).
+- P1: o QA entra como papel do time, acionável pela condução, com linha na configuração guiada, virando persona no Agentrove como os cinco atuais — não agente avulso.
+- P2/P3 (2026-12-24, substituem o pedido de duas personas registrado acima): sem papel de pesquisa; a skill `pesquisar` segue existindo para quem pede o fato, e produto e arquitetura continuam pesquisando sozinhos, como hoje.
+- P4: o QA exerce pela tela o que a spec promete, com a ferramenta de automação que houver no ambiente; registra o que achou; não corrige; não substitui a revisão; roda em contexto novo; skill escrita do zero.
+- P5 (revista em 2026-12-24): sem tela ou sem ferramenta de automação, a etapa do QA pode ser pulada, mas a condução avisa o usuário antes de pular; o QA não instala ferramenta por conta própria.
+- P6 (revista em 2026-12-24): o QA entra só depois do merge do PR e de o runner de deploy terminar — exerce o publicado, não a branch; nunca antes da revisão.
+- P7 (revista em 2026-12-24): o papel de QA se chama Alice; o perfil segue o recomendado — raciocínio forte e bom em código e, onde houver mais de um fornecedor, um diferente da implementação.
+- P8: fora do escopo confirmado; a linha "a pesquisa não decide o que descobrir" ficou sem objeto com a queda do papel de pesquisa.
+- P9: todo o trabalho fica no apm-base; o que faltar de ferramenta de tela numa instância é assunto do ambiente de quem usa.
+- P10: falha encontrada depois do merge vira bug; a spec não é reaberta nem substituída.
+- P11: acompanhar o workflow de deploy até o fim é de quem fez o merge do PR — no ciclo atual, sempre a condução — e o QA só é acionado quando a publicação termina.
+- P12: sem runner de deploy, o QA não é executado e a condução só avisa que a etapa foi pulada, sem esperar resposta. Com publicação no ar, vale a P5, com aviso antes.
+- Pasta e branch renomeadas em 2026-12-24 de `002-novos-papeis-do-time` para `002-qa-do-time`, porque só o papel de QA entrou.
 
 ## Rodada 1
+
+Respostas dadas à condução em 2026-12-24. O usuário respondeu às recomendações aceitando-as, com as mudanças nas suas palavras, citadas entre aspas.
 
 ### Natureza
 
@@ -38,7 +53,7 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 
 ➡ Recomendação: sim. É o que "persona" significa neste pacote; avulsos já existem como outra categoria, e o time perde pouco com a segunda cópia do mesmo trabalho.
 
-**Resposta:**
+**Resposta:** Aceita como recomendada; o usuário só disse o que mudava.
 
 ---
 
@@ -48,7 +63,7 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 
 ➡ Recomendação: sim. A skill continua uma só (princípio 2 da constituição) e ganha dono; arquitetura e produto deixam de pesquisar sozinhos e passam a acionar o papel.
 
-**Resposta:**
+**Resposta:** "Como arquitetura já pesquisa, pode remover essa." — o papel de pesquisa cai, e esta pergunta e a P3 são retiradas juntas.
 
 ---
 
@@ -60,7 +75,7 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 
 ➡ Recomendação: (a). A pesquisa é meio, não fim: não há etapa em que ela sempre caiba, e o ciclo dos cinco continua o mesmo.
 
-**Resposta:**
+**Resposta:** Caiu com a P2: sem papel de pesquisa, não há quando-entra a combinar.
 
 ---
 
@@ -70,7 +85,7 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 
 ➡ Recomendação: sim, com uma skill nova escrita do zero para essa parte (princípio 1). Assim o QA dá à revisão um par que cobre comportamento, e o revisor continua cuidando da leitura.
 
-**Resposta:**
+**Resposta:** Aceita como recomendada.
 
 ---
 
@@ -78,7 +93,7 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 
 ➡ Recomendação: sim. É o seu "quando isso for possível" levado a sério: sem tela não há teste honesto, e a pendência fica escrita para quem ler o resultado.
 
-**Resposta:**
+**Resposta:** "Se não tiver tela pode pular mas me avise antes." — a etapa do QA pode ser pulada sem tela ou ferramenta, e a condução avisa o usuário antes de pular.
 
 ---
 
@@ -86,7 +101,7 @@ Conferidos no repositório, versão 0.3.0, em 2026-12-24.
 
 ➡ Recomendação: sim. Com tela, o QA virá etapa do ciclo sempre que possível; sem tela, o ciclo fica como está.
 
-**Resposta:**
+**Resposta:** "Entra após merge realizado e runner de deploy executado." — o QA entra depois do merge do PR e do fim do deploy, nunca antes da revisão, e passa a exercitar o publicado, não a branch.
 
 ---
 
@@ -103,7 +118,7 @@ O QA, onde houver mais de um fornecedor, de um diferente da implementação — 
 
 ➡ Recomendação: sim, aceitar a tabela; os nomes são sugestão, troque os que quiser — o papel é fixo, o nome é seu. No Agentrove, as duas personas são criadas junto com as demais na configuração.
 
-**Resposta:**
+**Resposta:** "O nome da QA pode ser Alice." — troca Tessa por Alice; o perfil recomendado vale; a linha de pesquisa (Íris) cai junto com o papel.
 
 ---
 
@@ -120,7 +135,7 @@ O QA, onde houver mais de um fornecedor, de um diferente da implementação — 
 
 ➡ Recomendação: confirmar. Cada item excluído pode virar funcionalidade própria depois, sem voltar aqui.
 
-**Resposta:**
+**Resposta:** Aceita como recomendada; a linha "a pesquisa não decide o que descobrir" ficou sem objeto com a queda do papel de pesquisa.
 
 ---
 
@@ -128,4 +143,34 @@ O QA, onde houver mais de um fornecedor, de um diferente da implementação — 
 
 ➡ Recomendação: sim. Se a sua instância do Agentrove não tiver como abrir a tela, a infraestrutura pode entrar depois, como exceção — mas isso se descobre quando o QA for testado lá, e é outra conversa.
 
-**Resposta:**
+**Resposta:** Aceita como recomendada.
+
+---
+
+## Rodada 2
+
+Aberta em 2026-12-24 a partir do que a P6 revista abriu: o QA agora mora depois do merge. As perguntas foram feitas pela condução e são reconstruídas aqui para o registro, com as respostas do usuário nas palavras dele: "1. Vira bug. 2. É responsabilidade de quem fez o merge do PR acompanhar o workflow. 3. Alice não executa, e você só avisa que pulou."
+
+❓ **P10** - **Falha encontrada depois do merge**: quando o QA, já sobre o publicado, encontrar uma falha — reabrir a spec, criar spec nova ou registrar como bug?
+
+➡ Recomendação: registrar como bug. A spec guarda o que de fato passou; reabri-la minte o histórico, e spec nova duplica o rastreio.
+
+**Resposta:** Vira bug. A spec não é reaberta nem substituída.
+
+---
+
+❓ **P11** - **Quem acompanha o deploy**: por quem e como o fim da publicação é confirmado antes de o QA ser acionado?
+
+➡ Recomendação: quem fez o merge do PR acompanha o workflow de deploy até o fim e só então aciona o QA, já com o que está publicado. No ciclo atual, o merge é sempre da condução, então é ela quem acompanha.
+
+**Resposta:** É responsabilidade de quem fez o merge do PR acompanhar o workflow. No ciclo atual, o merge é sempre da condução.
+
+---
+
+❓ **P12** - **Projeto sem runner de deploy**: quando não há runner de publicação, a etapa do QA segue a P5 (aviso antes de pular) ou ganha outra regra?
+
+➡ Recomendação: outra regra. Sem publicação não há o que exercitar pela tela: o QA não é executado e a condução só registra que a etapa foi pulada, sem esperar resposta. A P5 vale para o caso em que a publicação aconteceu e falta tela ou ferramenta para exercitá-la.
+
+**Resposta:** Alice não executa, e a condução só avisa que pulou — sem esperar resposta.
+
+Nota: a P5 e a P12 não se contradizem. A P5 vale com a publicação no ar: a etapa existe e não pôde ser exercida, e o aviso vem antes para o usuário poder corrigir a premissa ("tem tela sim"). A P12 vale sem publicação: não há o que exercitar, e o pulo é só registrado.
