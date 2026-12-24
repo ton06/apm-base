@@ -96,9 +96,9 @@ Além dos agentes por etapa, há seis por papel. Cada um cobre várias etapas, r
 | Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
 | QA | [`time-qa`](.apm/agents/time-qa.agent.md) | Alice | Exerce o publicado pela tela e registra os achados |
 
-O QA só entra depois do merge e do fim do deploy. Até a etapa dele no ciclo ficar pronta (funcionalidade 002, spec 02), chame-o diretamente, como um papel só.
+O QA só entra depois do merge e do fim do deploy. A condução o aciona; para conferir algo já publicado, chame-o diretamente.
 
-**Um pedido, o time inteiro:** no Claude Code, rode `claude --agent time-conducao` e diga o que quer construir. A condução pergunta quando deve parar e quantos agentes podem trabalhar ao mesmo tempo, aciona cada papel e só faz merge com a sua autorização. O andamento fica em `features/NNN-nome/andamento.md`, e outra conversa pode continuar dali.
+**Um pedido, o time inteiro:** no Claude Code, rode `claude --agent time-conducao` e diga o que quer construir. A condução pergunta quando deve parar e quantos agentes podem trabalhar ao mesmo tempo, aciona cada papel e só faz merge com a sua autorização. Depois do merge, ela acompanha o deploy e aciona o QA; sem deploy, registra que a etapa foi pulada, e sem tela ou ferramenta, avisa e espera a sua resposta. O andamento fica em `features/NNN-nome/andamento.md`, e outra conversa pode continuar dali.
 
 **Nomes e modelos:** na primeira vez, a condução propõe um nome, um modelo e um reserva para cada papel, com os modelos que a sua ferramenta oferece; um "sim" aceita tudo. Depois, basta pedir: "troque o modelo da revisão", "a implementação agora se chama Olga" ou "só neste projeto, use outro modelo na arquitetura". As escolhas ficam em `~/.config/apm-base/time.md`, fora do repositório. No Claude Code, a escolha por papel é da família do modelo, não da versão exata ([documentação](https://code.claude.com/docs/en/sub-agents#choose-a-model)).
 
