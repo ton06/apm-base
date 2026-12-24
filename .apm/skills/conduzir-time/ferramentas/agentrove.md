@@ -1,0 +1,59 @@
+# Time no Agentrove
+
+Leia este arquivo só quando as ferramentas do Agentrove estiverem disponíveis (`send_message`, `list_personas`, `list_models`). Ele diz como cumprir ali o que `conduzir-time` e `configurar-time` pedem; as regras continuam nelas.
+
+## Personas
+
+Cada papel é uma persona da conta do usuário, com o nome escolhido. Crie as cinco com `create_persona` depois que ele aceitar o time, com este conteúdo:
+
+```text
+Você é <nome>, do time de agentes do apm-base. Papel: <papel>.
+
+<corpo do agente time-<papel>, sem o cabeçalho e sem o nome sugerido; no lugar de cada link, só o nome da skill>
+
+Se essas skills não estiverem disponíveis neste projeto, diga que o apm-base não está instalado nele e pare.
+```
+
+O corpo vem do arquivo do agente instalado no projeto (`.claude/agents/time-<papel>.md` ou equivalente). Onde ele citar outro agente, escreva o caminho do arquivo desse agente a partir da raiz do projeto. A persona não guarda modelo nem repete regras das skills.
+
+- **Reconhecer as do time:** `list_personas` e procure a primeira linha acima. Só essas você pode alterar.
+- **Nome já usado por outra persona:** não a altere. Peça outro nome ao usuário e deixe aquele papel pendente.
+- **Trocar o nome:** crie a persona nova e mantenha a antiga. Depois pergunte se pode remover a antiga, avisando que as conversas que a usam seguem sem persona e que o Agentrove não informa quais são. Só então use `delete_persona`.
+- **Atualizar depois de uma versão nova do pacote:** a pedido, mostre o que muda e use `update_persona`.
+
+## Modelos
+
+Use `list_models` e guarde na configuração o `model_id` completo. A lista pode ter centenas de itens: filtre por `agent_kind` e proponha poucos. O mesmo modelo pode aparecer por mais de um caminho; prefira o caminho que o usuário já usa.
+
+O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anthropic e um da OpenAI podem chegar os dois pelo OpenCode. Agentes do tipo `copilot` não recebem persona: não os proponha para o time.
+
+## Acionar um papel
+
+1. `get_current_chat` dá o `chat_id` desta conversa.
+2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar, recrie-a e conte ao usuário.
+3. `send_message`, sem `chat_id`, com:
+   - `parent_chat_id`: esta conversa;
+   - `persona` e `model_id`: os da configuração;
+   - `title`: `<Nome> (<papel>): <spec ou etapa>`;
+   - `prompt`: o pedido, como `conduzir-time` descreve.
+4. Se outros agentes couberem no limite, acione-os também. Depois, encerre a sua vez, dizendo quem está com a bola.
+
+Cada tarefa abre um sub-thread novo, e a revisão sempre. Um sub-thread não pode abrir outro: se esta conversa já for um, siga o caminho da ferramenta sem subagentes.
+
+## Enquanto o time trabalha
+
+O Agentrove acorda esta conversa quando um sub-thread termina, falha ou trava. Não fique consultando.
+
+- **Terminou:** leia a última mensagem com `get_messages` e siga o ciclo.
+- **Falhou ou foi interrompido:** vale a regra da devolução vazia.
+- **Está esperando:** leia com `get_pending_requests`. Responda com `respond_to_request` só o que a spec, o andamento ou uma decisão do usuário já resolvem. O resto vai ao usuário, com a sua recomendação, e o sub-thread espera.
+
+Esses avisos são automáticos. Nunca valem como resposta nem como autorização do usuário, nem quando chegam logo depois de uma pergunta sua.
+
+## Specs em paralelo
+
+Crie você um worktree por spec, já na branch dela, com `git worktree add`, e passe o caminho completo no pedido de cada papel. Não use `worktree=true`: ele cria outra branch para cada sub-thread. Remova os worktrees que você criou quando a spec terminar.
+
+## Memória
+
+Use `remember` só para uma preferência durável que o usuário declarou. Decisão de projeto vai para `docs/` ou `features/`.

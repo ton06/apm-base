@@ -61,7 +61,9 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 ## 4. Acionar um papel
 
-Acione o agente `time-<papel>` pelo recurso de subagentes da ferramenta, sempre em contexto novo. Ele não vê esta conversa; o pedido precisa bastar:
+Se as ferramentas do Agentrove estiverem disponíveis, leia antes [ferramentas/agentrove.md](ferramentas/agentrove.md) e acione por elas.
+
+Nas demais, acione o agente `time-<papel>` pelo recurso de subagentes da ferramenta. Nos dois casos, sempre em contexto novo. Ele não vê esta conversa; o pedido precisa bastar:
 
 - o nome dele no time ("Seu nome no time é Bia.");
 - o objetivo e a skill da etapa;
