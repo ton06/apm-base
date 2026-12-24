@@ -2,8 +2,8 @@
 
 - Paradas: só nas decisões
 - Agentes ao mesmo tempo: 3
-- Situação: em andamento
-- Próximo passo: implementação abre o PR da spec 01; depois, autorização de merge
+- Situação: esperando o usuário: autorização do merge do PR #11
+- Próximo passo: merge do PR #11, pela condução, com autorização
 
 ## Tarefas
 
@@ -26,7 +26,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 | 13 | 01-papel-de-qa | implementação | T27 a T34 | opencode:omniroute-claude/claude/claude-opus-5-6 | entregue, commit 0d5cff4 | 1 |
 | 14 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | parada pela condução sem veredito: leituras repetidas | 1 |
 | 15 | 01-papel-de-qa | revisão | revisão da implementação, segunda rodada, de novo | opencode:omniroute-deepseek/deepseek/deepseek-flash-high | aprovada, sem tarefas novas | 1 |
-| 16 | 01-papel-de-qa | implementação | descrição e abertura do PR, fechamento da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | em curso | 1 |
+| 16 | 01-papel-de-qa | implementação | descrição e abertura do PR, fechamento da spec | opencode:omniroute-cheaperinference/cheaperinference/deepseek-v4.1-flash | PR #11 aberto, índice fechado, commit 2c17d8c | 1 |
 
 ## Decisões do usuário
 
