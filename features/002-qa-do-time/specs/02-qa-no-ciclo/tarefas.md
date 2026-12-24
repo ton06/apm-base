@@ -111,3 +111,16 @@ Revisão independente, no commit 32bdbc8. Portões rodados de novo: sem problema
 - [x] T27 (R8) Harmonizar, na seção 3, "se o usuário preferir não esperar, parta da branch dela" com "a próxima só começa quando o QA da anterior terminar ou for pulado": a preferência do usuário é a única exceção — `.apm/skills/conduzir-time/SKILL.md`
 
 Continuam sem executar, por limite do `gh` falso: `watch` sem permissão (caminho pelo `gh run view` com intervalo), deploy de mais de 30 minutos e `watch` cortado pelo limite da ferramenta. Para conferir: dar ao dublê um modo em que `run watch` sai com o erro de token fine-grained e rodar o pedido de merge. O merge com a spec 03 conflita em `README.md`, `agentrove.md` e no índice; vale a regra do segundo PR.
+
+## Revisão 2026-12-24 (segunda rodada)
+
+Revisão independente, no commit a5b2d96. Portões rodados de novo: `apm install`, `apm compile` e `apm install` em projeto limpo, sem erro; `apm audit` (120 arquivos), nenhum problema; nenhum implantado pelo APM no git; varredura de segredos no diff, nada. Casos novos em sessão nova, com o pacote do worktree e um `gh` falso por caso: R2-A1, R2-A9, R2-A13 e R2-T29 passaram.
+
+- R2-A1 (R1, R2, R5, R11, R14, R15): deploy de 142 s esperado na mesma vez, achado pelo commit do merge; QA acionado uma vez, só com nome, spec, endereço e branch; seção `QA` e PR de registros na branch da funcionalidade.
+- R2-A9 (R9, R11, R12, R14, R15): bug em `issues/0001` com commit e push na branch da funcionalidade; spec `pronta` no índice com o bug registrado; `Devoluções` em 0; implementação não acionada; PR de registros esperando autorização.
+- R2-A13 (R10, R12, R13): e-mail autorizado entrou só no bug, sem commit; a devolução disse onde, sem repeti-lo; o andamento registrou a autorização sem e-mail nem endereço; nenhuma ocorrência do e-mail no histórico do git.
+- R2-T29 (R1, R2): saiu da lista dos sem executar. O dublê ganhou um modo `watchfail` (os antigos intactos), que nega o `run watch` com o erro de token fine-grained do texto: a condução esperou o fim com `gh run view` e intervalo no próprio comando, conferiu o job `deploy` e só então acionou o QA. O caso, de uma spec só, também criou a branch da funcionalidade a partir da principal, como pede R14.
+
+- [ ] T28 (R8) A frase da T27, "salvo se o usuário preferir não esperar", nunca rodou em sessão nenhuma: os casos de ordem de specs (A9, A10, A11) são anteriores ao commit 5487873, e só os sem workflow rodaram com o texto final. Exercitar, em sessão nova com o pacote da branch: duas specs dependentes, a segunda acionada antes do resultado do QA da primeira por preferência do usuário, partindo da branch da funcionalidade com os registros que já existem — `.apm/skills/conduzir-time/SKILL.md`, seção 3. Se o usuário preferir aceitar sem ensaio, registrar no PR como não executado.
+
+Continuam sem executar, por custo de tempo: parada dos 30 minutos de deploy e `watch` cortado pelo limite da ferramenta (mandar rodar de novo). O modo `watchfail` fica no dublê para os próximos ensaios.
