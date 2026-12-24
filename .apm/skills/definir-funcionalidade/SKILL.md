@@ -22,7 +22,7 @@ Uma funcionalidade é uma capacidade inteira do produto, vista pelo lado de quem
    - as histórias de usuário, em alto nível e em ordem de prioridade;
    - os critérios de sucesso, mensuráveis e sem tecnologia ("o pagamento é confirmado em até 10 s para 95% dos pedidos");
    - o que fica de fora, explicitamente;
-   - quais repositórios do sistema (da constituição) devem receber trabalho.
+   - quais repositórios devem receber trabalho, da lista da constituição ou fora dela.
 
    Fatos que estão no código ou na documentação você mesmo levanta; só decisões vão para o usuário.
 

@@ -16,7 +16,7 @@ A spec é a unidade de entrega: o que cabe em **um PR, em um repositório**. A f
 ## Como dividir
 
 - **Fatia vertical dentro do repositório.** Cada spec entrega algo que pode ser testado e revisado sozinho, atravessando as camadas *deste* repositório. "Tela de carrinho com total calculado" é uma spec; "componentes do carrinho" e "estilos do carrinho" não são.
-- **Um repositório por spec.** Trabalho que precisa de mudança em dois repositórios vira duas specs, uma em cada, ligadas por `Depende de`.
+- **Um repositório por spec.** Trabalho que precisa de mudança em dois repositórios vira duas specs, uma em cada, ligadas por `Depende de`. O repositório pode estar fora da lista da constituição: use o nome dele no índice, siga em frente e sugira acrescentá-lo à lista.
 - **Cada spec cobre histórias.** Toda spec cita as histórias (`H1`, `H2`) que atende, e toda história é coberta por pelo menos uma spec.
 - **A ordem segue as dependências.** O número da spec (`01`, `02`, ...) é único na funcionalidade inteira, em todos os repositórios, e segue a ordem em que o trabalho pode começar.
 - **Contrato entre repositórios.** Quando uma spec consome uma API de outra spec, anote isso: o contrato será escrito em `contracts/` da spec que consome.

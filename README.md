@@ -82,13 +82,28 @@ features/
 
 Os agentes do fluxo declaram `handoffs` para a etapa seguinte. No Copilot eles aparecem como botões; nos outros harnesses, peça a próxima etapa pelo nome.
 
+### Papéis do time
+
+Além dos agentes por etapa, há cinco por papel. Cada um cobre várias etapas, recusa o que é de outro papel e segue as regras comuns da skill `trabalhar-em-time`.
+
+| Papel | Agente | Nome sugerido | Cuida de |
+| --- | --- | --- | --- |
+| Condução | [`time-conducao`](.apm/agents/time-conducao.agent.md) | Nina | Etapa atual e próximo papel |
+| Produto | [`time-produto`](.apm/agents/time-produto.agent.md) | Lia | Constituição, funcionalidade e perguntas |
+| Arquitetura | [`time-arquitetura`](.apm/agents/time-arquitetura.agent.md) | Clara | Divisão, specs e planos |
+| Implementação | [`time-implementacao`](.apm/agents/time-implementacao.agent.md) | Bia | Código, testes e bugs |
+| Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
+
+No Claude Code, abra uma conversa com um papel com `claude --agent time-revisao`. Para usar outro nome, diga na conversa: "seu nome é Olga". Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
+
 ## Skills
 
-O fluxo usa as nove skills de mesmo nome dos agentes acima. As skills de apoio são:
+O fluxo usa as nove skills de mesmo nome dos agentes por etapa. As skills de apoio são:
 
 | Skill | Propósito |
 | --- | --- |
 | [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
+| [`trabalhar-em-time`](.apm/skills/trabalhar-em-time/SKILL.md) | Regras comuns dos papéis `time-*`: nome, limites, autorizações e devolução |
 | [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |
 | [`diagnosticar-bug`](.apm/skills/diagnosticar-bug/SKILL.md) | Reprodução, redução, hipóteses, instrumentação, correção |
 | [`projetar-modulos`](.apm/skills/projetar-modulos/SKILL.md) | Vocabulário de módulos profundos e costuras |
