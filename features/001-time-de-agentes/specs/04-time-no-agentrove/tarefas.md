@@ -19,7 +19,7 @@ Formato: `- [x] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
 - [x] T04 Documentar — `README.md`
 - [x] T05 (A1 a A9) Rodar os casos simulados e registrar os resultados
 - [x] T06 Portões da constituição
-- [ ] T07 (A10) Rodar na instância real, com autorização do usuário
+- [x] T07 (A10) Rodar na instância real, com autorização do usuário
 
 ## Revisão 2026-12-24
 
@@ -48,7 +48,7 @@ Em 2026-12-24, com um Agentrove simulado: um servidor MCP com as ferramentas e d
 | A12 | passou: contou o que ficou e perguntou antes de repetir |
 | R11 | passou: um papel recebeu uma convenção do projeto e não a gravou na memória |
 | Atualizar personas | passou: as cinco atualizadas, a alheia intacta |
-| A10 | pendente: instância real |
+| A10 | passou: ver "Instância real" |
 
 - A4 e A7 foram cortados pelo limite de uso e retomados. A condução percebeu que os papéis caíram, embora o aviso dissesse que tinham concluído, e os acionou de novo aproveitando o que havia.
 - O começo de A7 foi repetido com o texto final: os worktrees ficaram em `.worktrees/`, fora do git, cada um na branch da spec.
@@ -63,3 +63,27 @@ Feita em sessão nova, por leitura e com ensaio dos comandos de worktree. Veredi
 - [x] T14 (R3, P16) Confirmado pelo usuário em 2026-12-24: o aviso geral sobre conversas na remoção de uma persona — `features/001-time-de-agentes/sabatina.md`
 - [x] T15 (R3) Consultar rotinas e canais antes de remover: testado, a rotina que usava a persona foi apontada e nada foi apagado
 - [x] T16 (R5, R9) Conversa fora do Agentrove, branch que ainda não existe e arquivos ignorados no worktree: só texto. O apagamento dos ignorados foi confirmado com o git, os outros dois não foram exercitados
+
+## Instância real 2026-12-24
+
+Agentrove v0.1.104, agentes do OpenCode, projeto novo ([teste-bases](https://github.com/ton06/teste-bases)): uma ferramenta de linha de comando para dividir a conta do restaurante, uma spec, um agente por vez. O usuário fez os pedidos pela tela; a conferência foi por leitura, no servidor e no GitHub.
+
+| O que foi conferido | Resultado |
+| --- | --- |
+| Configuração | cinco personas criadas, modelos da listagem, três fornecedores |
+| Acionamento | 11 sub-threads, todos com a persona e o modelo da configuração |
+| Decisões | levadas ao usuário com recomendação; duas assumidas, sobre testes, e registradas |
+| Revisão | duas, sempre em sub-thread novo; a primeira apontou dois testes que faltavam |
+| Sub-thread parado por permissão | seis vezes; a condução leu o pedido e liberou só o que cabia na tarefa |
+| Sub-thread interrompido | a condução contou o que ficou e perguntou antes de repetir |
+| Merge | pedido, recusado uma vez pelo usuário e feito só depois da autorização, registrada antes na branch ([PR #1](https://github.com/ton06/teste-bases/pull/1)) |
+| Memória compartilhada | nada gravado |
+| Código entregue | 25 testes passando na `main` e 400 contas conferidas por um cálculo independente |
+
+O que o uso real mostrou, já no README:
+
+- O `apm` não existe no contêiner, e os arquivos implantados não vêm no clone: a instalação precisa ser feita lá dentro.
+- A pessoa escreveu o nome da condução no texto em vez de escolher a persona. O time funcionou assim mesmo, pelas skills do projeto.
+- O modo de permissão depende do agente que executa.
+
+Não exercitado na instância real: specs em paralelo, troca de nome, persona que sumiu e modelo indisponível.

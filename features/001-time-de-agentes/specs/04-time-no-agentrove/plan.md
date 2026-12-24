@@ -16,7 +16,7 @@ Fatos conferidos no código do Agentrove v0.1.104:
 - O worktree nativo cria uma branch `worktree-<id>` por conversa.
 - Nenhuma ferramenta informa a persona de uma conversa.
 - Agentes do Copilot não recebem persona.
-- Os sub-threads rodam com permissão total de execução.
+- Os sub-threads do Claude e do Codex rodam com permissão total de execução. Os do OpenCode usam o modo padrão dele, que pede autorização para parte dos comandos.
 - No sandbox do tipo host, a pasta pessoal dos agentes fica no armazenamento da instância e é a mesma em todos os projetos. No Docker, cada projeto tem a sua, e a configuração não passa de um para outro.
 - O Agentrove pede a todo sub-thread que grave na memória também convenções e fatos do ambiente.
 
@@ -29,7 +29,7 @@ Testes: servidor MCP simulado, com as mesmas ferramentas e descrições, que exe
 | 1. Texto próprio | atende |
 | 2. Uma fonte por regra | atende: a persona é gerada do agente `time-*`, e as regras continuam nas skills |
 | 3. A decisão é do usuário | atende: R2, R3, R7 e R8 |
-| 4. Testado em uso | depende de A10; até lá, o README diz que só houve simulação |
+| 4. Testado em uso | atende: A10 passou na instância real; o paralelo só foi simulado, e o README diz isso |
 | 5. Independente de ferramenta | atende: tudo que é do Agentrove fica em um arquivo só |
 | 6. Nada sensível no git | atende: nenhum endereço nem identificador de instância |
 
@@ -49,5 +49,5 @@ Testes: servidor MCP simulado, com as mesmas ferramentas e descrições, que exe
 
 ## Riscos
 
-- Sub-thread com permissão total: os limites de merge e exclusão dependem da instrução, e não de um bloqueio. O README avisa.
+- Sub-thread sem bloqueio para merge: os limites de merge e exclusão dependem da instrução, e não de um bloqueio. O README avisa.
 - A simulação pode divergir da instância real: por isso A10.
