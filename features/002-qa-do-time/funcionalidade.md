@@ -1,7 +1,7 @@
 # Funcionalidade 002: QA do time
 
 - Repositório canônico: apm-base
-- Status: em andamento
+- Status: concluída
 - Criada em: 2026-12-24
 
 ## Problema
@@ -73,7 +73,7 @@ O papel é fixo; o nome e o modelo são escolha de quem usa.
 | --- | --- | --- | --- | --- |
 | 01-papel-de-qa (H1, H4) | apm-base | pronta | | [PR #11](https://github.com/ton06/apm-base/pull/11) |
 | 02-qa-no-ciclo (H2, H3, H5) | apm-base | pronta | 01 | [PR #12](https://github.com/ton06/apm-base/pull/12) |
-| 03-qa-na-configuracao (H6) | apm-base | em andamento | 01 | |
+| 03-qa-na-configuracao (H6) | apm-base | pronta | 01 | [PR #13](https://github.com/ton06/apm-base/pull/13) |
 
 O que cada spec entrega:
 
