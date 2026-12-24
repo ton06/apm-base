@@ -22,7 +22,7 @@ Sem sabatina própria: as decisões P7 a P10 e P15 a P17 da funcionalidade respo
 - **R7**: quando implementação e revisão ficarem no mesmo fornecedor, a pessoa deve ser avisada e poder aceitar. Se a ferramenta só tem um fornecedor, basta informar.
 - **R8**: a condução deve acionar cada papel com o nome e o modelo escolhidos. Sem o modelo, deve usar o reserva; sem o reserva, o melhor disponível do mesmo perfil. Nos dois casos deve avisar e registrar no andamento o modelo usado.
 - **R9**: a condução não deve trocar um modelo por conta própria fora de R8.
-- **R10**: quem não quiser configurar deve poder seguir com os nomes sugeridos e o modelo da conversa, sem nova oferta na mesma funcionalidade (assumida: a P8 não trata da recusa; falta a confirmação do usuário).
+- **R10**: quem não quiser configurar deve poder seguir com os nomes sugeridos e o modelo da conversa, sem nova oferta na mesma funcionalidade. Um pedido posterior deve abrir a configuração a qualquer momento.
 
 ## Cenários de aceite
 

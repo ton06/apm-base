@@ -49,7 +49,7 @@ Escolha por perfil:
 
 Diga que as sugestões vêm do perfil, e não de uma comparação de qualidade ou de custo. Escreva de modo que "sim" aceite tudo e que uma mudança caiba em uma frase. Grave só depois da resposta e mostre onde gravou.
 
-O usuário não quer configurar agora? Siga com os nomes sugeridos e o modelo da conversa, sem criar o arquivo. Anote a recusa em `Decisões do usuário`, no `andamento.md` da funcionalidade, e não ofereça de novo nesta funcionalidade.
+O usuário não quer configurar agora? Siga com os nomes sugeridos e o modelo da conversa, sem criar o arquivo. Anote a recusa em `Decisões do usuário`, no `andamento.md` da funcionalidade, e não ofereça de novo nesta funcionalidade. Se ele pedir depois, a recusa deixa de valer: proponha o time normalmente.
 
 ## Mudar depois
 

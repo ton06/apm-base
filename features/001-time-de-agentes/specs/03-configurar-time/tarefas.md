@@ -64,6 +64,7 @@ Sessões novas com `claude -p --agent time-conducao`, modelo Sonnet, com uma pas
 | Time configurado só em outra ferramenta | manteve os nomes e propôs modelos da ferramenta em uso |
 | Troca pedida sem configuração | propôs o time inteiro, já com a mudança |
 | Pasta pessoal sem permissão de leitura | no texto final, 2 de 2: propôs o time, avisou do bloqueio e disse o que se perde |
+| R10: pedir a configuração depois de recusar | abriu a proposta normalmente |
 | A9: mesmo fornecedor, havendo outro | avisou, sugeriu alternativa e esperou antes de gravar; os modelos de outro fornecedor foram informados no pedido |
 
 Defeitos achados pelos casos e corrigidos: proposta anunciada e não entregue, pasta pessoal deduzida em vez de consultada e gravação pelo terminal, que pede mais permissões.
