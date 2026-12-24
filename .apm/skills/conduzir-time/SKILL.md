@@ -52,7 +52,7 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | Merge | você | sempre, em qualquer modo |
 | QA do que foi publicado | QA | só se o deploy falhar ou depender do usuário, ou se faltar endereço, tela ou ferramenta |
 
-As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado.
+As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
 
 - **A cada etapa:** pare no fim de cada linha da tabela.
 - **Só nas decisões:** pare onde a tabela diz.
@@ -103,7 +103,7 @@ Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e
 
 ## 6. Merge
 
-Com a revisão aprovada e o PR aberto, confira se o merge vai publicar algo: procure o runner de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Sem runner, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado.
+Com a revisão aprovada e o PR aberto, confira se o merge vai publicar algo: procure o workflow ou serviço de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Check de CI no PR, como testes ou lint, não é publicação. Sem runner ou serviço de deploy, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado, e o pulo é registrado antes do merge mesmo que o PR tenha checks.
 
 Peça a autorização dizendo qual PR, o que ele entrega e se o QA vem depois ou será pulado, e por quê. O pulo por falta de publicação é só um aviso, não uma pergunta. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
 
