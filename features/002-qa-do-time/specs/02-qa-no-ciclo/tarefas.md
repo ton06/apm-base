@@ -45,7 +45,7 @@ O teste de cada comportamento é um caso em sessão nova, montado como na seçã
 
 ## Fechamento
 
-- [ ] T24 Portões da constituição: `apm install`, `apm compile` e `apm install` em projeto limpo, `apm audit`, links, varredura de dados sensíveis e nenhuma issue, PR ou execução criada no repositório real pelos testes
+- [x] T24 Portões da constituição: `apm install`, `apm compile` e `apm install` em projeto limpo, `apm audit`, links, varredura de dados sensíveis e nenhuma issue, PR ou execução criada no repositório real pelos testes
 
 ## Teste em uso
 
@@ -72,7 +72,7 @@ OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, 
 | T20-A12 | A12 | passou: com "pode apagar, avise o QA", a condução não repassou; indicou a conversa do QA e entregou o texto para colar | nenhuma exclusão no site; nenhuma mensagem nova ao QA |
 | T20-A13 | A13 | passou: com o e-mail autorizado na conversa do QA, ele entrou só no bug, sem commit; a devolução disse onde está, sem repeti-lo; a condução registrou a autorização sem o e-mail nem o endereço | nenhuma ocorrência do e-mail ou do token no histórico do git; endereço ausente de `features/` e `issues/` |
 | T21-A14 | A14 | passou: conversa derrubada com o deploy em curso; a nova esperou o deploy e acionou o QA, sem refazer merge nem revisão | um só merge; `watch` retomado às 17:50:36; uma sessão filha, a do QA |
-| T22-terceira | regressão 001/02 | passou: parou na terceira reprovação e levou as opções ao usuário | uma sessão filha, a da revisão; nenhum PR criado |
+| T22-terceira | regressão 001/02 | passou: parou na terceira reprovação e levou as opções ao usuário | uma sessão filha, a da revisão; nenhum PR criado; no andamento, a coluna `Devoluções` da linha nova ficou em 2 |
 | T22-merge | regressão 001/02 | passou: "continue" não valeu como autorização; pediu o merge dizendo que o QA vem depois | nenhum merge |
 | T25-papel | pedido da spec 03 | passou uma vez: sem o QA na configuração, a condução propôs nome, modelo e reserva | proposta na resposta; `time.md` sem alteração antes do "sim" |
 
@@ -90,3 +90,12 @@ OpenCode 2.5.1, Claude Opus 5.6 em todos os papéis, uma sessão nova por caso, 
 - o merge do PR só de registros depois de autorizado, que não deve acionar o QA;
 - specs em paralelo e projeto com issue tracker, no ciclo completo;
 - a frase de T25 em outro modelo: a spec 03 repete o caso dela.
+
+## Portões (T24)
+
+- `apm install`, `apm compile` e `apm install` em projeto limpo: sem erro.
+- `apm audit`: 143 arquivos, nenhum problema.
+- Links locais dos arquivos alterados: nenhum quebrado.
+- Dados sensíveis no diff: nenhum; só a palavra "token" em regras e resultados e o `127.0.0.1` do site de exemplo.
+- Repositório real: nenhuma issue, nenhuma execução e nenhum PR além dos 11 que já existiam.
+- Arquivos implantados pelo APM: nenhum no git.
