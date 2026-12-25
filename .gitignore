@@ -1,2 +1,15 @@
 # APM dependencies
 apm_modules/
+
+# Arquivos implantados pelo APM. Regenerados com `apm install && apm compile && apm install`.
+# Versionados: apm.yml, apm.lock.yaml e .apm/ (primitivas próprias do repositório).
+/.agents/
+/.claude/agents/
+/.claude/skills/
+/.claude/commands/
+/.claude/rules/
+/.opencode/agents/
+/.opencode/commands/
+/AGENTS.md
+/CLAUDE.md
+/.gitattributes

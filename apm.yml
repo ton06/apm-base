@@ -8,7 +8,7 @@ license: MIT
 # Pacotes publicados deixam targets sem definir: cada consumidor escolhe os seus harnesses.
 # Alvos testados: Claude Code e GitHub Copilot. Os arquivos usam só frontmatter padrão
 # (name, description, handoffs, applyTo) para facilitar outros alvos no futuro.
-# targets: [copilot, claude]
+targets: [claude, opencode]
 
 # Consentimento explícito para implantar e empacotar todas as primitivas em .apm/.
 includes: auto
