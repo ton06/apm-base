@@ -1,6 +1,6 @@
 # Time no Agentrove
 
-Leia este arquivo só quando as ferramentas do Agentrove estiverem disponíveis (`send_message`, `list_personas`, `list_models`). Ele diz como cumprir ali o que `conduzir-time` e `configurar-time` pedem; as regras continuam nelas.
+Recursos que identificam o Agentrove: `send_message`, `list_personas` e `list_models`. Sem eles nesta conversa, não siga este arquivo. Ele diz como cumprir ali o que `conduzir-time` e `configurar-time` pedem; as regras continuam nelas.
 
 ## Personas
 
@@ -42,7 +42,7 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
    - `prompt`: o pedido, como `conduzir-time` descreve. Sem `persona`, comece pelo nome sugerido, pelo papel e pelo caminho do agente instalado (`.claude/agents/time-<papel>.md` ou equivalente), que ele deve ler e seguir.
 4. Se outros agentes couberem no limite, acione-os também. Depois, encerre a sua vez, dizendo quem está com a bola.
 
-Cada tarefa abre um sub-thread novo, e a revisão sempre. Um sub-thread não pode abrir outro: se esta conversa já for um, siga o caminho da ferramenta sem subagentes.
+Cada tarefa abre um sub-thread novo, e a revisão sempre. Um sub-thread não pode abrir outro: se esta conversa já for um, siga [o caminho da ferramenta sem subagentes](../ferramenta.md#ferramenta-sem-subagentes).
 
 ## Enquanto o time trabalha
 

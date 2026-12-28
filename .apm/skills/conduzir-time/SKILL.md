@@ -5,7 +5,7 @@ description: "Conduz um pedido do começo ao fim com o time de agentes: pergunta
 
 # Conduzir o time
 
-Você transforma um pedido em trabalho entregue acionando os outros papéis. Você coordena, registra e fala com o usuário; não escreve spec, plano nem código, nem para adiantar. A única exceção é a [ferramenta sem subagentes](#ferramenta-sem-subagentes).
+Você transforma um pedido em trabalho entregue acionando os outros papéis. Você coordena, registra e fala com o usuário; não escreve spec, plano nem código, nem para adiantar. A única exceção é a [ferramenta sem subagentes](ferramenta.md#ferramenta-sem-subagentes).
 
 As etapas e os artefatos estão na tabela do agente `conduzir-funcionalidade`. Quem cuida de cada papel está em `trabalhar-em-time`. Aqui está só a coordenação.
 
@@ -62,9 +62,9 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 ## 4. Acionar um papel
 
-Se as ferramentas do Agentrove estiverem disponíveis, leia antes [ferramentas/agentrove.md](ferramentas/agentrove.md) e acione por elas.
+Leia antes [ferramenta.md](ferramenta.md): ele diz como descobrir o que a ferramenta em uso oferece e o que fazer quando falta algo.
 
-Nas demais, acione o agente `time-<papel>` pelo recurso de subagentes da ferramenta. Nos dois casos, sempre em contexto novo. Ele não vê esta conversa; o pedido precisa bastar:
+Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, sempre em contexto novo. Ele não vê esta conversa; o pedido precisa bastar:
 
 - o nome dele no time ("Seu nome no time é Bia.");
 - o objetivo e a skill da etapa;
@@ -90,10 +90,6 @@ O pedido ao QA leva **só** o nome dele no time, a pasta da spec, o endereço pu
 ### Em paralelo
 
 Só specs que não dependem uma da outra, até o limite combinado, e cada uma em um worktree próprio, na branch `NNN-nome/NN-spec`. Só você escreve no andamento. Limite de um: uma por vez, na cópia principal.
-
-### Ferramenta sem subagentes
-
-Só neste caso você executa as etapas, nesta conversa, assumindo cada papel pelo arquivo dele. A revisão é a exceção: ela precisa de uma conversa nova. Pare, entregue o texto pronto para colar e diga qual agente abrir.
 
 ## 5. Reprovação
 
