@@ -68,3 +68,10 @@ Repetições por defeito do cenário, e não do texto: em A6, o simulador revela
 **Sem testar:** Agentrove real, OpenCode, Orca e Copilot. Os casos param no acionamento, salvo A7, em que o papel de produto trabalhou até devolver as perguntas; nenhuma funcionalidade foi levada do pedido ao merge.
 
 **Portões:** `apm install`, `apm compile` e `apm install` sem erro em projeto limpo; `apm audit` sem problemas; varredura de dados sensíveis limpa; nenhum link novo quebrado. O `time.md` real não existia antes e continua sem existir.
+
+## Revisão 2026-12-28
+
+Feita em sessão nova do Claude Code, em Claude Opus 5.6, só com o nome, a branch, a base e a pasta da spec. Veredito: pronto para PR, sem nada que bloqueie. Ela conferiu o texto; não conseguiu repetir os casos em uso, por falta de permissão na sessão.
+
+- [x] T22 Atualizar o `apm.lock.yaml`, que não trazia `ferramenta.md` — regenerado com o APM 1.0.1 em um clone limpo
+- Sugestão não aplicada: dizer se o aviso de recurso que falta vale por conversa ou por funcionalidade. Ao retomar em outra conversa, ele pode se repetir. Mudar o texto pede novo teste; fica para a spec 02, que altera o mesmo arquivo.
