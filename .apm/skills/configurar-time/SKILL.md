@@ -11,7 +11,7 @@ Descubra a pasta pessoal com `echo $HOME`, sem deduzi-la do nome ou do e-mail do
 
 Se a ferramenta negar a leitura ou a gravação nessa pasta, diga por que precisa dela. Negada de novo, siga só com o que foi combinado na conversa e avise que a escolha não ficou guardada.
 
-No Agentrove, leia também [as regras dele](../conduzir-time/ferramentas/agentrove.md): cada papel é uma persona, criada ou renomeada junto com este arquivo.
+Leia também [o que o time precisa da ferramenta](../conduzir-time/ferramenta.md). Se a ferramenta em uso registrar cada papel com nome próprio, o registro é criado ou renomeado junto com este arquivo.
 
 ## Primeira vez
 
@@ -71,14 +71,14 @@ Com o arquivo, faça o que foi pedido e altere só o campo citado. Confirme em u
 
 Um papel falta quando não tem nome em `Nomes` ou não tem modelo na seção da ferramenta em uso. O que já estiver gravado fica como está: não pergunte de novo por ele.
 
-- **No começo ou na retomada de um trabalho:** junte a proposta só do que falta à mensagem das perguntas de início de `conduzir-time`, em vez de tratá-la numa mensagem à parte. Antes da resposta, não acione ninguém nem crie persona.
+- **No começo ou na retomada de um trabalho:** junte a proposta só do que falta à mensagem das perguntas de início de `conduzir-time`, em vez de tratá-la numa mensagem à parte. Antes da resposta, não acione nem registre ninguém.
 - **Ao ver, mudar ou atualizar o time:** se o usuário perguntar quem está no time ou pedir para mudar ou atualizar, mostre o que muda e proponha também o que falta, do mesmo jeito.
 - **Fora desses momentos:** uma resposta a uma decisão ou uma autorização de merge não abre a proposta. Na próxima retomada, ela vem.
 
 Proponha só o papel que falta, com nome, modelo, reserva e motivo, e as perguntas de início na mesma mensagem. Um "sim" aceita tudo.
 
 - **Falta só um campo:** mantenha o que já está gravado e proponha só o que falta (o nome, ou o modelo e o reserva).
-- **Aceite:** grave e crie a persona só do papel que faltava; os outros papéis não mudam nome, modelo, reserva, personalidade, exceção nem persona.
+- **Aceite:** grave e registre na ferramenta só o papel que faltava; os outros papéis não mudam nome, modelo, reserva, personalidade, exceção nem registro.
 - **Recusa:** registre em `Decisões do usuário`, no `andamento.md`, e não ofereça de novo nesta funcionalidade. O papel roda com o nome sugerido e o modelo desta conversa, conforme "Qual modelo usar".
 
 ## Personalidade da condução

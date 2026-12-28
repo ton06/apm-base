@@ -83,7 +83,7 @@ Nenhum: não há ligação com outro repositório.
 Antes do merge, tudo em pasta temporária fora do repositório:
 
 1. **Projetos de exemplo:** git local sem remoto, com o pacote instalado do caminho local. Outra cópia, com o pacote do commit `5986e10` (v0.4.0), serve de "antes".
-2. **Pasta pessoal descartável:** um `time.md` por caso. O modo de isolá-la no Claude Code sem perder o login ainda precisa ser confirmado (T02). Nenhuma credencial é copiada nem mostrada.
+2. **Pasta pessoal descartável:** um `time.md` por caso. O modo de isolá-la no Claude Code sem perder o login ainda precisa ser confirmado (T02). Confirmado: `bwrap` troca só a pasta de configuração dentro da sessão de teste. Nenhuma credencial é copiada nem mostrada.
 3. **Claude Code:** A2, A4, A5, A6, A7, A10 e A11. A ausência de um recurso é simulada bloqueando a ferramenta correspondente na sessão.
 4. **Agentrove simulado:** um servidor MCP local, com personas em JSON e registro de cada chamada. O usado na 002 estava em pasta temporária e não existe mais; será refeito só com o que A3 precisa.
 5. **Ferramenta fictícia (A9):** outro servidor MCP local e um material acrescentado só no projeto de exemplo.
