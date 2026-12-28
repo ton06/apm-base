@@ -1,7 +1,7 @@
 # Funcionalidade 003: time sob medida
 
 - Repositório canônico: apm-base
-- Status: em definição
+- Status: em andamento
 - Criada em: 2026-12-28
 
 ## Problema
@@ -97,5 +97,20 @@ Fica fora do ciclo de entrega. O nome e o modelo são escolha de quem usa.
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
+| 01-nucleo-sem-ferramenta (H3) | apm-base | pendente | | |
+| 02-mesma-subconversa (H4) | apm-base | pendente | 01 | |
+| 03-formacao-cria-agentes (H1, H7) | apm-base | pendente | 01 | |
+| 04-equipe-por-trabalho (H2, H7) | apm-base | pendente | 02, 03 | |
+| 05-papeis-por-projeto (H5) | apm-base | pendente | 04 | |
+| 06-avaliar-time (H6) | apm-base | pendente | 04 | |
+| 07-time-no-orca (H8) | apm-base | pendente | 04 | |
 
-_A preencher com `dividir-em-specs`._
+O que cada spec entrega:
+
+- **01**: o que o time precisa de uma ferramenta, com caminho alternativo para cada item; o Agentrove vira só um adaptador.
+- **02**: uma subconversa por papel, com o contexto limpo para revisão e QA.
+- **03**: o papel de formação, com a entrevista, a ficha, a gravação e a conferência, e a autorização para ações externas.
+- **04**: a proposta de equipe depois do levantamento e o acionamento dos agentes criados, inclusive os de outras áreas.
+- **05**: alterar ou remover um papel só em um projeto, dentro dos limites.
+- **06**: a avaliação do time sob demanda, com evidência, incluindo agentes sem uso.
+- **07**: o adaptador do Orca. Só começa com ele instalado, para ser testado em uso.
