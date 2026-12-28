@@ -97,7 +97,7 @@ Fica fora do ciclo de entrega. O nome e o modelo são escolha de quem usa.
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-nucleo-sem-ferramenta (H3) | apm-base | pendente | | |
+| 01-nucleo-sem-ferramenta (H3) | apm-base | em andamento | | |
 | 02-mesma-subconversa (H4) | apm-base | pendente | 01 | |
 | 03-formacao-cria-agentes (H1, H7) | apm-base | pendente | 01 | |
 | 04-equipe-por-trabalho (H2, H7) | apm-base | pendente | 02, 03 | |
