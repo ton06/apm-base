@@ -186,7 +186,7 @@ Antes de acionar, prepare a branch [onde registrar](#onde-registrar), com commit
 
 ### Onde registrar
 
-Tudo o que vem depois do merge, no andamento e em `issues/`, vai para a branch `NNN-nome/funcionalidade`, nunca direto para a principal. Se ela não existir, crie-a da principal; se existir, traga a principal para ela.
+Tudo o que vem depois do merge, no andamento e em `issues/`, vai para a branch `NNN-nome/funcionalidade`, nunca direto para a principal. Se ela não existir, crie-a da principal; se existir, traga a principal para ela com um merge, sem reescrevê-la nem forçar o push.
 
 Esses registros chegam à principal com o PR da próxima spec, que parte dessa branch. Se não houver outra spec, abra você um PR só com eles e peça a autorização do merge. Esse merge não aciona o QA nem gera registro novo. Sem autorização, os registros ficam na branch, e o relatório diz isso.
 
