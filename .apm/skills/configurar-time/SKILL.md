@@ -111,7 +111,7 @@ Exceção sem reserva usa o reserva da ferramenta. Se a ferramenta não oferecer
 
 Um papel sem linha na configuração (recusado, ou ainda não proposto) roda com o nome sugerido no agente dele e o modelo desta conversa. Avise o usuário nesse acionamento, com o papel e o que ficou sem gravar.
 
-O modelo da condução é o da própria conversa, que um agente não consegue trocar. Se a escolha for outra, diga uma vez como abrir a conversa com ela.
+O modelo da condução e o da formação são os da própria conversa, que um agente não consegue trocar: o usuário abre a conversa com cada uma. Se a escolha for outra, diga uma vez como abrir a conversa com ela; no Claude Code, por exemplo, `claude --agent time-formacao --model <modelo>`.
 
 ## Concluído quando
 

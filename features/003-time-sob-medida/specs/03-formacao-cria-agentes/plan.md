@@ -58,6 +58,7 @@ Fatos conferidos em 2026-12-31:
 - **O corpo do agente do projeto aponta para `trabalhar-em-time`.** O da pasta pessoal também, e leva o resumo das autorizações para quando a skill não existir.
 - **Ninguém aciona a formação como subagente** (decidido nos testes): o usuário precisa aprovar a ficha, e um subagente não conversa com ele. Os outros papéis entregam o recado pronto.
 - **Gravação recusada encerra a tentativa** (decidido nos testes): a formação não procura outro caminho, porque a recusa pode ser do usuário; entrega o conteúdo do arquivo.
+- **Citar a ação no pedido autoriza a ação** (decidido na revisão): "faça a versão, com merge e tag" vale para as duas. Texto que vai sair do projeto para sempre no rascunho, porque o usuário ainda não o viu.
 - **Sem campo de modelo no agente criado**, como assumido na spec.
 
 ## Arquivos

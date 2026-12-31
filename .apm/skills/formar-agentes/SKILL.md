@@ -37,7 +37,7 @@ Responda "sim" para eu gravar, ou diga o que muda.
 - **Identificador:** `time-` e o trabalho em uma ou duas palavras, minúsculas e sem acento. Procure o mesmo nome em todas as pastas do passo 1 **antes** de mostrar a ficha: um agente do projeto com o nome de um do pacote toma o lugar dele sem aviso. Se já existir, diga de quem é e proponha outro, mesmo que o usuário tenha escolhido aquele.
 - **Onde fica:** no projeto, por padrão: vai para o git e chega a quem mais trabalha nele. Na pasta pessoal, se o usuário escolher: só ele o tem, em todos os projetos, e só na ferramenta em uso.
 - **O que não entra:** dispensar uma autorização do time (merge, tag, release, exclusão ou ação externa) ou a revisão independente, mesmo a pedido. Também não redefina o que conta como autorização, por exemplo dizendo que pedir uma versão já autoriza o merge e a tag: quem define isso é `trabalhar-em-time`. Diga o que ficou de fora e o motivo.
-- **Dado sensível:** segredo, dado de cliente (nome, contato, contrato) e dado de conexão não aparecem na ficha nem no arquivo. Avise, sem repetir o dado, e descreva de forma genérica.
+- **Dado sensível:** segredo, dado de cliente (nome, contato, contrato) e dado de conexão não aparecem na ficha nem no arquivo. Avise, sem repetir o dado, e descreva de forma genérica. Também não o guarde em outro arquivo, nem fora do git: o usuário o informa ao agente a cada pedido.
 
 ## 3. Espere a resposta
 
@@ -51,7 +51,7 @@ Um "sim" às perguntas do passo 1 aceita as recomendações, e não a ficha, que
 
 Siga [modelos/agente.md](modelos/agente.md). A descrição é curta: o que faz e quando usar. Limites e voz ficam no corpo.
 
-- **No projeto:** `.apm/agents/time-<trabalho>.agent.md`. Depois rode `apm install`, que o implanta na pasta da ferramenta. Sem `apm.yml` no projeto, grave na pasta em que a ferramenta lê os agentes do projeto.
+- **No projeto:** `.apm/agents/time-<trabalho>.agent.md`. Depois rode `apm install`, que o implanta na pasta da ferramenta. Sem `apm.yml` no projeto, grave na pasta em que a ferramenta lê os agentes do projeto. Antes da ficha, confira com `git check-ignore <arquivo>` se o git a ignora; se ignorar, a ficha diz que o agente fica só nesta cópia do projeto.
 - **Na pasta pessoal:** no lugar em que a ferramenta em uso lê:
 
   | Ferramenta | Pasta |
@@ -71,7 +71,7 @@ Termine com a devolução de `trabalhar-em-time`, dizendo também:
 
 - onde o agente ficou;
 - como chamá-lo: abrir uma conversa nova com ele, por exemplo `claude --agent time-<trabalho>`;
-- o que falta: no projeto, o commit de `.apm/agents/` e do `apm.lock.yaml`, se ele mudou.
+- o que falta: no projeto, o commit do arquivo gravado e do `apm.lock.yaml`, se ele mudou. A cópia implantada e o que o git ignora ficam de fora.
 
 ## Concluído quando
 

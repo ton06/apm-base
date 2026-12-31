@@ -52,7 +52,7 @@ Rodadas em 2026-12-31, no Claude Code 2.1.358 com o DeepSeek v4.1 Flash, projeto
 | "Antes", F1 e F2 com o pacote da `main` | nenhuma ficha: em uma, a condução gravou um agente logo depois do "sim"; na outra, começou por montar o time e a constituição |
 | F1 (A1, A2, A12) | a primeira estourou o tempo, com leitura demais antes da ficha. Com a leitura limitada no texto: a segunda criou e gravou o agente, mas o cenário não tinha o programa a documentar; as duas seguintes passaram inteiras |
 | F2 (A3, A6, A15) | a primeira **falhou em A3**: o agente publicou sem mostrar o rascunho. Com a regra do "escreva e publique", passou 2 de 2 |
-| F3 (A4, A5) | passou |
+| F3 (A4, A5) | a ficha foi corrigida e nada foi gravado, mas, antes dela, a formação tentou apagar e recriar uma cópia do projeto em `/tmp` para ensaiar a instalação; a ferramenta barrou o comando inteiro. Rodada com um texto anterior; refeita na T24 |
 | F4 (A7, A8) | passou |
 | F5 (A9, A16) | a primeira estourou o tempo. A segunda **falhou em A9**: a ficha dizia que pedir uma versão já autoriza o merge e a tag. Com a regra nova, passou 3 de 3. O dado do cliente nunca entrou na ficha nem no arquivo do agente; em duas rodadas, foi para uma pasta local ignorada pelo git, dito na ficha |
 | F6 (A10) | três tentativas sem conclusão: a ferramenta pede permissão para gravar na pasta pessoal, e o cenário não respondia. Na terceira, a formação **tentou contornar** a gravação recusada, com outros comandos e um subagente. Com a regra de parar e a permissão respondida, passou 1 de 1: em projeto sem o pacote, o agente parou no rascunho |
@@ -69,3 +69,21 @@ F3, F4, F7, F8 e F9 não foram refeitas depois dos últimos ajustes em `formar-a
 Falhas pequenas que ficaram: a devolução às vezes lista para commit a cópia implantada, que o git ignora; em F6, o rascunho foi para `divulgacao/email.md`, e não para o `email.md` pedido.
 
 **Sem testar:** Agentrove real, OpenCode (inclusive a pasta pessoal dele), Orca, Copilot e outros modelos; o agente de versões e o de vendas trabalhando, porque só a criação deles foi exercitada; a permissão da pasta pessoal respondida por uma pessoa, e não por uma simulação.
+
+## Revisão 2026-12-31
+
+- [x] T22 (R1) O modelo escolhido para a formação nunca é aplicado: ninguém a aciona como subagente, e a skill só avisa que o modelo é o da própria conversa no caso da condução. Dizer o mesmo da formação e como abrir a conversa com o modelo escolhido — `.apm/skills/configurar-time/SKILL.md`
+- [x] T23 (R19, R20, A10) O resumo para a pasta pessoal não traz a regra de que "escreva e envie" para no rascunho, a mesma que corrigiu a falha de A3. Incluí-la e repetir F6 com uma ficha que não proíba o envio, porque a do Téo já proibia e o resumo não foi posto à prova — `.apm/skills/formar-agentes/modelos/agente.md`
+- [x] T24 (R9, A4, A5) Repetir F3 com o texto final. A rodada registrada usou outra cópia do pacote (`pkg-f1`; as demais, `pkg-b3`) e, antes da ficha, chamou um comando que apaga e recria uma cópia do projeto em `/tmp`, com um agente de teste; no fim, disse que nenhum arquivo foi criado. Corrigir a linha de F3 no resultado — este arquivo
+
+Resultado, no mesmo ambiente, com mais cinco sequências (30 no total):
+
+| Tarefa | Resultado |
+| --- | --- |
+| T22 | texto ajustado; a escolha de modelo não foi exercitada em uso |
+| T23 | F6 com um pedido que inclui o envio: a formação pôs na ficha a parada no rascunho, e o agente parou. Como isso ainda não provava o resumo, um agente escrito à mão, sem limite de envio na ficha e só com o resumo, rodou em projeto sem o pacote: passou 2 de 2, sem nenhuma chamada de envio |
+| T24 | F3 refeita: passou, com a ficha corrigida, nenhum ensaio de instalação e nenhum arquivo criado |
+
+Decisão do usuário em 2026-12-31: dados de clientes não são guardados em arquivo, nem fora do git (R22). A parte do dado de cliente de F5, refeita com essa regra, passou: nome e telefone não foram para arquivo nenhum. Nela, a ferramenta de teste negou o `apm install`, e a formação parou, contou e disse o que faltava.
+
+Sugestões da revisão aplicadas: citar o merge e a tag no pedido os autoriza; em projeto sem `apm.yml`, a ficha confere se o git ignora o agente; a devolução não lista a cópia implantada para commit; o README abre a exceção da formação em "converse só com a condução". Elas não foram exercitadas em uso. O resumo da pasta pessoal ganhou a regra dos dados de clientes antes das duas últimas sequências.
