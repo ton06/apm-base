@@ -35,21 +35,21 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
 
 1. `get_current_chat` dá o `chat_id` desta conversa. Se não houver um, você está fora do Agentrove e nenhum aviso chegaria: use os subagentes da ferramenta.
 2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar e o papel estiver na configuração, recrie-a e conte ao usuário. Papel que não está na configuração (recusado ou ainda não aceito) roda sem persona própria: siga sem recriar e avise o usuário.
-3. `send_message`, sem `chat_id`, com:
+3. `send_message`. Para continuar a subconversa do papel, passe o `chat_id` dela, `model_id` e `prompt`; a persona se mantém. Para abrir uma, deixe `chat_id` de fora e passe:
    - `parent_chat_id`: esta conversa;
    - `persona` e `model_id`: os da configuração. Papel sem linha nela: não envie `persona`, e use em `model_id` o modelo desta conversa;
-   - `title`: `<Nome> (<papel>): <spec ou etapa>`;
+   - `title`: `<Nome> (<papel>): <NNN-nome>`. Acrescente a spec na revisão, no QA e quando houver specs em paralelo;
    - `prompt`: o pedido, como `conduzir-time` descreve. Sem `persona`, comece pelo nome sugerido, pelo papel e pelo caminho do agente instalado (`.claude/agents/time-<papel>.md` ou equivalente), que ele deve ler e seguir.
-4. Se outros agentes couberem no limite, acione-os também. Depois, encerre a sua vez, dizendo quem está com a bola.
+4. Se outros agentes couberem no limite, acione-os também. Se um sub-thread ainda estiver trabalhando, espere o aviso dele antes de mandar outra tarefa para ele. Depois, encerre a sua vez, dizendo quem está com a bola.
 
-Cada tarefa abre um sub-thread novo, e a revisão sempre. Um sub-thread não pode abrir outro: se esta conversa já for um, siga [o caminho da ferramenta sem subagentes](../ferramenta.md#ferramenta-sem-subagentes).
+A subconversa de um papel é um sub-thread. O Agentrove não tem recurso para limpar o contexto: não mande `/clear` nem outro comando no lugar. Por isso, cada julgamento da revisão e do QA abre um sub-thread novo; os outros papéis continuam no deles. Um sub-thread não pode abrir outro: se esta conversa já for um, siga [o caminho da ferramenta sem subagentes](../ferramenta.md#ferramenta-sem-subagentes).
 
 ## Enquanto o time trabalha
 
 O Agentrove acorda esta conversa quando um sub-thread termina, falha ou trava. Não fique consultando.
 
 - **Terminou:** leia a última mensagem com `get_messages` e siga o ciclo.
-- **Falhou:** vale a regra da devolução vazia.
+- **Falhou:** vale a regra do agente que caiu: outro sub-thread, com o mesmo limite de tentativas.
 - **Foi interrompido:** pode ter sido o usuário. Leia o que ficou pronto, conte a ele e pergunte antes de acionar de novo.
 - **Está esperando:** leia com `get_pending_requests`. Responda com `respond_to_request` só o que a spec, o andamento ou uma decisão do usuário já resolvem. O resto vai ao usuário, com a sua recomendação, e o sub-thread espera.
 

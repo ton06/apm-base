@@ -106,16 +106,16 @@ O QA só entra depois do merge e do fim do deploy. A condução o aciona; para c
 
 **Personalidade de quem conduz:** peça "seja mais bem-humorada" ou "fale de um jeito mais formal", e "volte à personalidade original" para desfazer. Vale só para a condução e só muda o tom: as autorizações, a revisão e o relatório continuam iguais.
 
-**No Agentrove:** cada papel vira uma persona da sua conta e trabalha em um sub-thread próprio, com o modelo dele.
+**No Agentrove:** cada papel vira uma persona da sua conta e trabalha em um sub-thread próprio por funcionalidade, com o modelo dele.
 
 1. Instale o pacote na pasta do projeto **dentro do Agentrove**. Os arquivos implantados não vão para o git, então um clone novo chega sem eles. Se o `apm` não existir lá, peça a um agente que o instale em um ambiente próprio: `python3 -m venv ~/.local/apm && ~/.local/apm/bin/pip install apm-cli`. Para agentes do OpenCode, inclua `opencode` em `targets`, no `apm.yml`.
 2. Abra uma conversa nova, para as skills serem carregadas: "quero montar o time de agentes do apm-base".
 3. Aceite ou mude a proposta. A condução cria as personas; as suas outras personas não são tocadas. Depois de atualizar o pacote, peça "atualize as personas do time": ela mostra o que muda e espera o seu "sim" antes de atualizar as personas e de criar a do papel que falta na configuração.
 4. Abra outra conversa, escolha a persona da condução e o modelo dela, e faça o pedido. O seletor de persona fica abaixo da caixa de mensagem; no celular, em **Persona**, ao tocar no nome do modelo. Escrever o nome dela no texto não a seleciona.
 
-Cada tarefa abre um sub-thread novo; converse só com a condução. Agentes do Claude e do Codex rodam ali com permissão total de execução. Os do OpenCode pedem autorização para parte dos comandos, e a condução libera só o que já cabe na tarefa. Em todos, merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia.
+As tarefas de um papel continuam no mesmo sub-thread. A revisão e o QA abrem um a cada julgamento, porque o Agentrove não limpa o contexto e eles precisam começar do zero. Converse só com a condução. Agentes do Claude e do Codex rodam ali com permissão total de execução. Os do OpenCode pedem autorização para parte dos comandos, e a condução libera só o que já cabe na tarefa. Em todos, merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia.
 
-Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
+Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo e a continuação das tarefas no mesmo sub-thread só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
 
 **Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
 
