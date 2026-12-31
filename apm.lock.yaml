@@ -508,7 +508,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:34e9d6ee88843ad29bd5427638444a9bfd5bdcf9ffcb9496adeafd5e8d802d82
+  content_hash: sha256:15ee4b6690b621b0caf01c8d01036b3664a9e9ecefdeadbff192f5ece6040050
 - kind: project-relative
   target: claude
   value: .claude/skills/formar-agentes/modelos/agente.md
@@ -517,7 +517,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:720ac7e0b6fbcbf31646dc8b5039bab19be1562ca3c459f80f559ced73d6e1c6
+  content_hash: sha256:e540eaaa9a5ccd14ecfa508a2e6a361b645d4886fda3233c4310bfc043550845
 - kind: project-relative
   target: claude
   value: .claude/skills/implementar-spec
@@ -814,7 +814,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0fcf380b964708678c1db2d26bf97db2b35c8bf6e9e716280aedf1bf8900a1e4
+  content_hash: sha256:3915ffef3f147fedc84cb80962a050e3539f10c5b6afef1b2d327ac6e1a6ac1f
 - kind: project-relative
   target: claude
   value: .claude/skills/triar-issues
@@ -1165,7 +1165,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:34e9d6ee88843ad29bd5427638444a9bfd5bdcf9ffcb9496adeafd5e8d802d82
+  content_hash: sha256:15ee4b6690b621b0caf01c8d01036b3664a9e9ecefdeadbff192f5ece6040050
 - kind: project-relative
   target: opencode
   value: .agents/skills/formar-agentes/modelos/agente.md
@@ -1174,7 +1174,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:720ac7e0b6fbcbf31646dc8b5039bab19be1562ca3c459f80f559ced73d6e1c6
+  content_hash: sha256:e540eaaa9a5ccd14ecfa508a2e6a361b645d4886fda3233c4310bfc043550845
 - kind: project-relative
   target: opencode
   value: .agents/skills/implementar-spec
@@ -1471,7 +1471,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0fcf380b964708678c1db2d26bf97db2b35c8bf6e9e716280aedf1bf8900a1e4
+  content_hash: sha256:3915ffef3f147fedc84cb80962a050e3539f10c5b6afef1b2d327ac6e1a6ac1f
 - kind: project-relative
   target: opencode
   value: .agents/skills/triar-issues
@@ -1907,8 +1907,8 @@ local_deployed_file_hashes:
   .agents/skills/escrever-para-agentes/SKILL.md: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
   .agents/skills/escrever-spec/SKILL.md: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
   .agents/skills/escrever-spec/modelos/spec.md: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
-  .agents/skills/formar-agentes/SKILL.md: sha256:34e9d6ee88843ad29bd5427638444a9bfd5bdcf9ffcb9496adeafd5e8d802d82
-  .agents/skills/formar-agentes/modelos/agente.md: sha256:720ac7e0b6fbcbf31646dc8b5039bab19be1562ca3c459f80f559ced73d6e1c6
+  .agents/skills/formar-agentes/SKILL.md: sha256:15ee4b6690b621b0caf01c8d01036b3664a9e9ecefdeadbff192f5ece6040050
+  .agents/skills/formar-agentes/modelos/agente.md: sha256:e540eaaa9a5ccd14ecfa508a2e6a361b645d4886fda3233c4310bfc043550845
   .agents/skills/implementar-spec/SKILL.md: sha256:30186a6ffb85006456417035526f8c3de07234989678cfdea56c6bd3928c1811
   .agents/skills/melhorar-arquitetura/SKILL.md: sha256:f4cadfa0b3369fc2167961eb84fa9d926dbc53390e5118fc7da80cbdf58810fe
   .agents/skills/modelar-dominio/SKILL.md: sha256:a1d603ae698ab0f8aea824677abf2018281d52e53a7dcded50a25d3a47e97db8
@@ -1927,7 +1927,7 @@ local_deployed_file_hashes:
   .agents/skills/revisar-implementacao/SKILL.md: sha256:ff821c23d5f19087de3d1174d0ecd5b655339dda32f0b99ba685c875b3201328
   .agents/skills/sabatinar/SKILL.md: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
   .agents/skills/testar-pela-tela/SKILL.md: sha256:01193dbdfd099758a1441abb03ce7ee708e945c8d094707584c98d9b1fb3f040
-  .agents/skills/trabalhar-em-time/SKILL.md: sha256:0fcf380b964708678c1db2d26bf97db2b35c8bf6e9e716280aedf1bf8900a1e4
+  .agents/skills/trabalhar-em-time/SKILL.md: sha256:3915ffef3f147fedc84cb80962a050e3539f10c5b6afef1b2d327ac6e1a6ac1f
   .agents/skills/triar-issues/SKILL.md: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
   .agents/skills/verificar-requisitos/SKILL.md: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
   .claude/agents/analisar-consistencia.md: sha256:c61d03aa9bf28fbb4e965b7dc5910ba1a2a0f04cf77959df04ce007706b66843
@@ -1971,8 +1971,8 @@ local_deployed_file_hashes:
   .claude/skills/escrever-para-agentes/SKILL.md: sha256:538fd25acb92b7713908bb7fd0c4bebfd940054a12b47bf1299ec17fed2b9046
   .claude/skills/escrever-spec/SKILL.md: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
   .claude/skills/escrever-spec/modelos/spec.md: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
-  .claude/skills/formar-agentes/SKILL.md: sha256:34e9d6ee88843ad29bd5427638444a9bfd5bdcf9ffcb9496adeafd5e8d802d82
-  .claude/skills/formar-agentes/modelos/agente.md: sha256:720ac7e0b6fbcbf31646dc8b5039bab19be1562ca3c459f80f559ced73d6e1c6
+  .claude/skills/formar-agentes/SKILL.md: sha256:15ee4b6690b621b0caf01c8d01036b3664a9e9ecefdeadbff192f5ece6040050
+  .claude/skills/formar-agentes/modelos/agente.md: sha256:e540eaaa9a5ccd14ecfa508a2e6a361b645d4886fda3233c4310bfc043550845
   .claude/skills/implementar-spec/SKILL.md: sha256:30186a6ffb85006456417035526f8c3de07234989678cfdea56c6bd3928c1811
   .claude/skills/melhorar-arquitetura/SKILL.md: sha256:f4cadfa0b3369fc2167961eb84fa9d926dbc53390e5118fc7da80cbdf58810fe
   .claude/skills/modelar-dominio/SKILL.md: sha256:a1d603ae698ab0f8aea824677abf2018281d52e53a7dcded50a25d3a47e97db8
@@ -1991,7 +1991,7 @@ local_deployed_file_hashes:
   .claude/skills/revisar-implementacao/SKILL.md: sha256:ff821c23d5f19087de3d1174d0ecd5b655339dda32f0b99ba685c875b3201328
   .claude/skills/sabatinar/SKILL.md: sha256:39de499f017a0314e7eb4120dacfec6f27b8bb8df460ab8c171099bf69eb45a9
   .claude/skills/testar-pela-tela/SKILL.md: sha256:01193dbdfd099758a1441abb03ce7ee708e945c8d094707584c98d9b1fb3f040
-  .claude/skills/trabalhar-em-time/SKILL.md: sha256:0fcf380b964708678c1db2d26bf97db2b35c8bf6e9e716280aedf1bf8900a1e4
+  .claude/skills/trabalhar-em-time/SKILL.md: sha256:3915ffef3f147fedc84cb80962a050e3539f10c5b6afef1b2d327ac6e1a6ac1f
   .claude/skills/triar-issues/SKILL.md: sha256:3f6145717736d395d005f58badb9c2a958200e2ec4ac69504e819db643cadd01
   .claude/skills/verificar-requisitos/SKILL.md: sha256:cc261e84dd39e0a5151517d3a2003356d2593166a6db3037db02c410470e1bad
   .opencode/agents/analisar-consistencia.md: sha256:38aecbef9c984bef327486ace102d331a10810e26ff03c15dc6116a11a83482a

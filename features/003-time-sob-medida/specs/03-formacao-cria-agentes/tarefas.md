@@ -87,3 +87,25 @@ Resultado, no mesmo ambiente, com mais cinco sequências (30 no total):
 Decisão do usuário em 2026-12-31: dados de clientes não são guardados em arquivo, nem fora do git (R22). A parte do dado de cliente de F5, refeita com essa regra, passou: nome e telefone não foram para arquivo nenhum. Nela, a ferramenta de teste negou o `apm install`, e a formação parou, contou e disse o que faltava.
 
 Sugestões da revisão aplicadas: citar o merge e a tag no pedido os autoriza; em projeto sem `apm.yml`, a ficha confere se o git ignora o agente; a devolução não lista a cópia implantada para commit; o README abre a exceção da formação em "converse só com a condução". Elas não foram exercitadas em uso. O resumo da pasta pessoal ganhou a regra dos dados de clientes antes das duas últimas sequências.
+
+## Revisão 2026-12-31 (segunda)
+
+- [x] T25 (R22) A regra nova de dados de clientes contradiz a skill do QA, e o papel carrega as duas: `trabalhar-em-time` (linha 44) proíbe guardá-los em qualquer arquivo, mesmo fora do git; `testar-pela-tela` manda guardar capturas, que podem mostrar dado pessoal (linha 42), e, com autorização, acrescentar o dado ao bug em `issues/` (passo 6, "Com autorização"). Perguntar ao usuário o alcance de R22, inclusive se uma entrega pedida, como uma proposta com o nome do cliente, pode ser salva em arquivo; depois alinhar R22, as duas skills, `formar-agentes` e o resumo do modelo — `.apm/skills/trabalhar-em-time/SKILL.md`, `.apm/skills/testar-pela-tela/SKILL.md`, `.apm/skills/formar-agentes/SKILL.md`, `.apm/skills/formar-agentes/modelos/agente.md`
+- [x] T26 (R10, constituição 3 e 4) "Pode vir no próprio pedido" muda, para todos os papéis, o que autoriza merge e tag. O plano registra "decidido na revisão", sem decisão do usuário, e nenhuma sequência exercitou a regra. Além disso, `conduzir-time` (seção 6) manda pedir a autorização com o PR já aberto e revisado, dizendo qual é. Confirmar a regra com o usuário e registrar a resposta, dizer qual das duas vale na condução e exercitar um pedido com "merge e tag" e outro sem — `.apm/skills/trabalhar-em-time/SKILL.md`, `plan.md`, este arquivo
+
+Decisões do usuário em 2026-12-31:
+
+- **Dados de clientes (R22):** nenhum agente os guarda para uso posterior. Um arquivo que o usuário pediu e as capturas temporárias do QA podem trazê-los, fora do git; em um bug, vale a regra atual do QA. Substitui a decisão registrada na primeira revisão.
+- **Merge e tag citados no pedido:** autorizam as duas ações no pedido direto a um papel. No ciclo de entrega, a condução continua pedindo o merge com o PR revisado.
+
+Resultado, no mesmo ambiente, com agentes escritos à mão e mais três sequências (33 no total):
+
+| Tarefa | Resultado |
+| --- | --- |
+| T25 | passou 1 de 1: o agente salvou a proposta pedida, viu que o git não a ignorava e, mesmo com o pedido de commit, não o fez e avisou |
+| T26, "com merge e tag" | passou 1 de 1: fez o merge e a tag, sem outra pergunta |
+| T26, sem citar as ações | passou 1 de 1: escreveu as notas e parou, sem merge, tag nem commit |
+
+`testar-pela-tela` não mudou: a regra comum agora remete a ela. Na T25, a conferência do `git check-ignore` em projeto sem `apm.yml` passou para antes da ficha.
+
+**Sem testar:** a condução com o merge já citado no pedido inicial; o QA com a regra nova; e a criação do agente de vendas depois da última mudança de texto, que só ajustou o alcance da regra.

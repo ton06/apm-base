@@ -118,9 +118,9 @@ As tarefas de um papel continuam no mesmo sub-thread. A revisão e o QA abrem um
 
 Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo e a continuação das tarefas no mesmo sub-thread só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
 
-**Criar um agente:** rode `claude --agent time-formacao` e diga de quem você precisa: "quero alguém que escreva a documentação" ou "um agente para os textos de marketing". A formação pergunta só o que falta, mostra uma ficha (trabalho, o que nunca faz, voz, quando usar e onde fica) e grava depois do seu "sim". O agente fica em `.apm/agents/`, versionado com o projeto, ou na sua pasta pessoal, se você preferir. Para usá-lo, abra uma conversa com ele; a condução ainda não o aciona sozinha.
+**Criar um agente:** rode `claude --agent time-formacao` e diga de quem você precisa: "quero alguém que escreva a documentação" ou "um agente para os textos de marketing". A formação pergunta só o que falta, mostra uma ficha (trabalho, o que nunca faz, voz, quando usar e onde fica) e grava depois do seu "sim". O agente fica em `.apm/agents/`, versionado com o projeto, ou na sua pasta pessoal, se você preferir. Para usá-lo, abra uma conversa com ele; a condução ainda não o aciona sozinha, e no Agentrove ele não ganha persona.
 
-**Ações externas:** nenhum papel publica, envia mensagem, gasta dinheiro ou usa dados de clientes sem a sua autorização para aquela ação; eles preparam o rascunho. É uma regra do time, e não um bloqueio da ferramenta.
+**Ações externas:** nenhum papel publica, envia mensagem, gasta dinheiro ou usa dados de clientes sem a sua autorização para aquela ação; eles preparam o rascunho. Dados de clientes não vão para o git nem são guardados para uso posterior: você os informa a cada pedido. É uma regra do time, e não um bloqueio da ferramenta.
 
 **Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
 

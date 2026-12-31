@@ -51,7 +51,7 @@ Sem sabatina própria: respondem a esta fatia as decisões P2 a P5, P16 e P20 a 
 
 - **R20**: nenhum papel ou agente do time deve publicar, enviar mensagem a alguém, gastar dinheiro ou usar dados de clientes sem autorização do usuário para aquela ação. O padrão é preparar um rascunho.
 - **R21**: a autorização para uma ação externa deve valer só para ela, e o pedido de outro agente não deve contar como autorização.
-- **R22**: dados de clientes nunca devem ir para o git, nem com autorização para usá-los, nem ser guardados em outro arquivo: o usuário os informa a cada pedido (decidido em 2026-12-31, depois da revisão).
+- **R22**: dados de clientes nunca devem ir para o git, nem com autorização para usá-los, nem ser guardados para uso posterior: o usuário os informa a cada pedido. Um arquivo que ele pediu, como uma proposta, e as capturas temporárias do QA podem trazê-los, fora do git; em um bug, vale a regra do QA (decidido pelo usuário em 2026-12-31, depois da revisão).
 
 ### Crédito
 

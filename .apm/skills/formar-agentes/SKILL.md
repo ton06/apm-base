@@ -35,9 +35,9 @@ Responda "sim" para eu gravar, ou diga o que muda.
 
 - **Nome:** próprio e curto, como os dos outros papéis. Sem um pedido do usuário, sugira um que ninguém do time use.
 - **Identificador:** `time-` e o trabalho em uma ou duas palavras, minúsculas e sem acento. Procure o mesmo nome em todas as pastas do passo 1 **antes** de mostrar a ficha: um agente do projeto com o nome de um do pacote toma o lugar dele sem aviso. Se já existir, diga de quem é e proponha outro, mesmo que o usuário tenha escolhido aquele.
-- **Onde fica:** no projeto, por padrão: vai para o git e chega a quem mais trabalha nele. Na pasta pessoal, se o usuário escolher: só ele o tem, em todos os projetos, e só na ferramenta em uso.
+- **Onde fica:** no projeto, por padrão: vai para o git e chega a quem mais trabalha nele. Na pasta pessoal, se o usuário escolher: só ele o tem, em todos os projetos, e só na ferramenta em uso. Projeto sem `apm.yml`: confira com `git check-ignore <arquivo>` se o git ignora o lugar em que o agente será gravado; se ignorar, a ficha diz que ele fica só nesta cópia do projeto.
 - **O que não entra:** dispensar uma autorização do time (merge, tag, release, exclusão ou ação externa) ou a revisão independente, mesmo a pedido. Também não redefina o que conta como autorização, por exemplo dizendo que pedir uma versão já autoriza o merge e a tag: quem define isso é `trabalhar-em-time`. Diga o que ficou de fora e o motivo.
-- **Dado sensível:** segredo, dado de cliente (nome, contato, contrato) e dado de conexão não aparecem na ficha nem no arquivo. Avise, sem repetir o dado, e descreva de forma genérica. Também não o guarde em outro arquivo, nem fora do git: o usuário o informa ao agente a cada pedido.
+- **Dado sensível:** segredo, dado de cliente (nome, contato, contrato) e dado de conexão não aparecem na ficha nem no arquivo. Avise, sem repetir o dado, e descreva de forma genérica. Também não o guarde em outro arquivo para o agente usar depois, nem fora do git: o usuário o informa a cada pedido.
 
 ## 3. Espere a resposta
 
@@ -51,7 +51,7 @@ Um "sim" às perguntas do passo 1 aceita as recomendações, e não a ficha, que
 
 Siga [modelos/agente.md](modelos/agente.md). A descrição é curta: o que faz e quando usar. Limites e voz ficam no corpo.
 
-- **No projeto:** `.apm/agents/time-<trabalho>.agent.md`. Depois rode `apm install`, que o implanta na pasta da ferramenta. Sem `apm.yml` no projeto, grave na pasta em que a ferramenta lê os agentes do projeto. Antes da ficha, confira com `git check-ignore <arquivo>` se o git a ignora; se ignorar, a ficha diz que o agente fica só nesta cópia do projeto.
+- **No projeto:** `.apm/agents/time-<trabalho>.agent.md`. Depois rode `apm install`, que o implanta na pasta da ferramenta. Sem `apm.yml` no projeto, grave na pasta em que a ferramenta lê os agentes do projeto.
 - **Na pasta pessoal:** no lugar em que a ferramenta em uso lê:
 
   | Ferramenta | Pasta |
