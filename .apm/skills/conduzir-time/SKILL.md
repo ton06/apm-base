@@ -64,12 +64,13 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 Leia antes [ferramenta.md](ferramenta.md): ele diz como descobrir o que a ferramenta em uso oferece e o que fazer quando falta algo.
 
-Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, sempre em contexto novo. Ele não vê esta conversa; o pedido precisa bastar:
+Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, em uma conversa separada desta, a subconversa dele. Ele não vê esta conversa; o pedido precisa bastar, mesmo quando a subconversa já existe:
 
 - o nome dele no time ("Seu nome no time é Bia.");
 - o objetivo e a skill da etapa;
 - a branch, a base e a pasta da spec ou da funcionalidade;
 - as decisões do usuário que afetam a tarefa;
+- em subconversa que continua, a ordem de reler os arquivos, que podem ter mudado;
 - o modo de parada, quando for "só no fim";
 - o que conta como pronto, com commit e push na branch.
 
@@ -78,6 +79,25 @@ Passe também o modelo do papel, escolhido como manda a seção "Qual modelo usa
 Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido. Passe também o resultado da revisão, que esse papel não viu.
 
 Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia, incompleta ou agente que caiu: acione mais uma vez; se repetir, pare e conte ao usuário.
+
+### Subconversa de cada papel
+
+Cada papel tem uma subconversa por funcionalidade, e as tarefas seguintes dele vão para ela. Com specs em paralelo, uma por papel e por spec. Nunca ponha dois papéis, nem duas tarefas ao mesmo tempo, na mesma.
+
+| Papel | Próxima tarefa | Se a ferramenta limpa o contexto | Se não limpa |
+| --- | --- | --- | --- |
+| produto, arquitetura, implementação | na mesma spec | continue | continue |
+| produto, arquitetura, implementação | em outra spec, ou conversa que ficou longa | limpe e continue | continue |
+| revisão, QA | outro julgamento, inclusive depois de uma reprovação | limpe e continue | abra outra |
+| qualquer um | em outra funcionalidade | abra outra | abra outra |
+
+- **Limpar** é usar um recurso próprio da ferramenta. Pedir ao papel que esqueça, ou mandar um comando sem garantia de efeito, não conta.
+- **Resposta no meio de um julgamento** vai para a mesma subconversa: ele ainda não terminou.
+- **Modelo trocado:** continue na mesma, com o modelo novo. Se a ferramenta não deixar, abra outra e avise.
+- **Não dá para continuar** (a ferramenta não permite, a subconversa falhou ou sumiu): abra outra, avise e siga.
+- **Ao retomar em outra conversa sua:** abra subconversas novas, a partir do andamento. Os avisos das antigas não chegariam aqui.
+
+Subconversa é dado do usuário: não a apague sem autorização. O identificador dela não vai para o git.
 
 ### Revisão
 
@@ -93,7 +113,7 @@ Só specs que não dependem uma da outra, até o limite combinado, e cada uma em
 
 ## 5. Reprovação
 
-A revisão pediu ajustes: aumente `Devoluções`, acione a implementação com as tarefas novas de `tarefas.md` e depois a revisão de novo, em contexto novo.
+A revisão pediu ajustes: aumente `Devoluções`, acione a implementação com as tarefas novas de `tarefas.md` e depois a revisão de novo, com o contexto limpo ou em [outra subconversa](#subconversa-de-cada-papel).
 
 Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano, aceitar com a pendência registrada ou a pessoa assumir aquele ponto.
 

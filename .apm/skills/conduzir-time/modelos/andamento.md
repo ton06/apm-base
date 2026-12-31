@@ -25,6 +25,12 @@ Uma linha por spec com merge. Em `Resultado`, quantos cenários passaram, falhar
 
 - <AAAA-MM-DD>: <decisão ou autorização, com o que ela cobre>
 
+## Avisos já dados
+
+Recursos que faltam na ferramenta e que o usuário já sabe. Sem nenhum, omita a seção.
+
+- <ferramenta>: <o que falta e o que foi feito no lugar>
+
 ## Assumidas
 
 Recomendações do time adotadas sem resposta do usuário.
