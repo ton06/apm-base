@@ -1,9 +1,24 @@
 # Andamento: <NNN-nome>
 
+- Pedido: <só em trabalho sem código: o que o usuário pediu, em uma frase>
 - Paradas: <a cada etapa | só nas decisões | só no fim>
 - Agentes ao mesmo tempo: <número>
 - Situação: <em andamento | esperando o usuário: motivo | concluída>
 - Próximo passo: <papel e tarefa>
+
+## Equipe
+
+Quem o usuário aceitou para este trabalho. Agente que falta entra como "a criar". Em trabalho com código, as quatro primeiras linhas ficam sempre: complete-as, sem apagar nenhuma. Em trabalho sem código, apague as quatro.
+
+| Quem | Por quê | Quando atua | Modelo |
+| --- | --- | --- | --- |
+| <nome> (produto) | <motivo> | <momento> | <modelo> |
+| <nome> (arquitetura) | <motivo> | <momento> | <modelo> |
+| <nome> (implementação) | <motivo> | <momento> | <modelo> |
+| <nome> (revisão) | <motivo> | depois de cada implementação, antes do PR | <modelo> |
+| <nome> (<QA ou time-trabalho>) | <motivo> | <momento> | <modelo> |
+
+De fora: <papel e motivo>
 
 ## Tarefas
 
@@ -11,7 +26,7 @@ Uma linha por acionamento, na ordem. Em `Resultado`, só o fato e o commit, porq
 
 | Nº | Spec | Papel | Tarefa | Modelo | Resultado | Devoluções |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | <NN-nome ou —> | <papel> | <em poucas palavras> | <nome do modelo; "da conversa" só se não souber> | <em curso, ou o resultado e o arquivo> | 0 |
+| 1 | <NN-nome ou —> | <papel ou time-trabalho> | <em poucas palavras> | <nome do modelo; "da conversa" só se não souber> | <em curso, ou o resultado e o arquivo> | 0 |
 
 ## QA
 

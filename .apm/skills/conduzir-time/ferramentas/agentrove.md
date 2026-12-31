@@ -34,15 +34,15 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
 ## Acionar um papel
 
 1. `get_current_chat` dá o `chat_id` desta conversa. Se não houver um, você está fora do Agentrove e nenhum aviso chegaria: use os subagentes da ferramenta.
-2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar e o papel estiver na configuração, recrie-a e conte ao usuário. Papel que não está na configuração (recusado ou ainda não aceito) roda sem persona própria: siga sem recriar e avise o usuário.
+2. Confira em `list_personas` que a persona do papel existe. Com o nome errado, o Agentrove roda sem persona e não avisa. Se faltar e o papel estiver na configuração, recrie-a e conte ao usuário. Papel que não está na configuração (recusado ou ainda não aceito) roda sem persona própria: siga sem recriar e avise o usuário. O agente criado pela formação também roda assim, com o modelo combinado na equipe e sem o aviso.
 3. `send_message`. Para continuar a subconversa do papel, passe o `chat_id` dela, `model_id` e `prompt`; a persona se mantém. Para abrir uma, deixe `chat_id` de fora e passe:
    - `parent_chat_id`: esta conversa;
-   - `persona` e `model_id`: os da configuração. Papel sem linha nela: não envie `persona`, e use em `model_id` o modelo desta conversa;
+   - `persona` e `model_id`: os da configuração. Papel sem linha nela: não envie `persona`, e use em `model_id` o modelo desta conversa ou, para um agente criado, o combinado na equipe;
    - `title`: `<Nome> (<papel>): <NNN-nome>`. Acrescente a spec na revisão, no QA e quando houver specs em paralelo;
    - `prompt`: o pedido, como `conduzir-time` descreve. Sem `persona`, comece pelo nome sugerido, pelo papel e pelo caminho do agente instalado (`.claude/agents/time-<papel>.md` ou equivalente), que ele deve ler e seguir.
 4. Se outros agentes couberem no limite, acione-os também. Se um sub-thread ainda estiver trabalhando, espere o aviso dele antes de mandar outra tarefa para ele. Depois, encerre a sua vez, dizendo quem está com a bola.
 
-A subconversa de um papel é um sub-thread. O Agentrove não tem recurso para limpar o contexto: não mande `/clear` nem outro comando no lugar. Por isso, cada julgamento da revisão e do QA abre um sub-thread novo; os outros papéis continuam no deles. Um sub-thread não pode abrir outro: se esta conversa já for um, siga [o caminho da ferramenta sem subagentes](../ferramenta.md#ferramenta-sem-subagentes).
+A subconversa de um papel é um sub-thread. O Agentrove não tem recurso para limpar o contexto: não mande `/clear` nem outro comando no lugar. Por isso, cada julgamento da revisão, do QA ou de um agente criado que julga abre um sub-thread novo; os outros papéis continuam no deles. Um sub-thread não pode abrir outro: se esta conversa já for um, siga [o caminho da ferramenta sem subagentes](../ferramenta.md#ferramenta-sem-subagentes).
 
 ## Enquanto o time trabalha
 

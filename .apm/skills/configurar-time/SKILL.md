@@ -67,6 +67,7 @@ Com o arquivo, faça o que foi pedido e altere só o campo citado. Confirme em u
 - **Modelo ou reserva:** confira se a ferramenta o oferece. Se não oferecer, diga e mostre os parecidos em vez de gravar. Vale para a ferramenta em uso, em todos os projetos.
 - **Personalidade:** só a da condução; veja a seção dela.
 - **"Só neste projeto":** grave em `Exceções por projeto`.
+- **Agente criado para o projeto:** o modelo aceito na proposta de equipe vai para `Exceções por projeto`, com o identificador dele (`time-<trabalho>`) na coluna do papel. Ele não entra em `Nomes` nem conta como papel que falta.
 - **"Só nesta funcionalidade":** não mexa neste arquivo. Registre em `Decisões do usuário`, no `andamento.md` da funcionalidade.
 
 ## Papel que falta

@@ -24,6 +24,8 @@ Resposta a uma decisão ou autorização de merge não é retomada: aja sobre el
 
 Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as duas, comece.
 
+O pedido não tem código, como um texto de marketing? Junte a estas perguntas a equipe e siga [Trabalho de outra área](equipe.md#trabalho-de-outra-área), em vez do ciclo abaixo.
+
 Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, não tiver a seção de modelos da ferramenta em uso ou faltar nela algum papel, e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
 
 ## 2. Andamento
@@ -44,6 +46,7 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | --- | --- | --- |
 | Constituição, se faltar | produto | sim: perguntas e aprovação |
 | Funcionalidade | produto | sim: perguntas e aprovação |
+| Equipe | você | sempre, em qualquer modo |
 | Divisão em specs | arquitetura | sim: aprovação da tabela |
 | Spec e plano | arquitetura | só se houver decisão em aberto |
 | Implementação | implementação | não |
@@ -52,17 +55,23 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | Merge | você | sempre, em qualquer modo |
 | QA do que foi publicado | QA | só se o deploy falhar ou depender do usuário, ou se faltar endereço, tela ou ferramenta |
 
+**Equipe:** leia [equipe.md](equipe.md) e proponha quem participa, por quê e quando, inclusive os agentes criados para o projeto. Sem a resposta do usuário, não divida em specs nem acione ninguém. Em trabalho com código, produto, arquitetura, implementação e revisão ficam sempre, porque o ciclo depende deles. O usuário pediu para tirar um? Comece a sua vez escrevendo a ele que o papel fica e por quê; depois grave a equipe com os quatro e siga, em qualquer modo, sem oferecer a dispensa nem perguntar de novo. A tabela mostra os papéis do pacote; quem mais entrou atua no momento combinado na equipe.
+
+**Spec sem revisão aprovada não tem PR nem merge.** Antes de acionar a etapa de PR de uma spec, e de novo antes de pedir a autorização do merge dela, procure em `Tarefas` a linha da revisão que a aprovou depois da última mudança em código, documentação ou arquivos da spec, de quem quer que seja, inclusive de um agente criado. O que só atualiza o índice de `funcionalidade.md` ou o andamento não pede outra revisão. Não há essa linha? Ponha a revisão na `Equipe`, se faltar, e acione-a agora. Isso vale mesmo que o andamento diga que ela saiu, que o usuário tenha pedido para tirá-la ou que o PR já esteja aberto. Não pergunte antes: conte no relatório. PR sem spec e sem código, como o de um trabalho de outra área ou o que leva só os registros, não passa por esta conferência.
+
 As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
 
 - **A cada etapa:** pare no fim de cada linha da tabela.
 - **Só nas decisões:** pare onde a tabela diz.
-- **Só no fim:** não pare. Mande o papel adotar as próprias recomendações, marcar cada uma como "assumida" no arquivo da etapa e listá-las na devolução; copie-as para o andamento. Pare no merge, na falha repetida e onde a linha do QA diz.
+- **Só no fim:** não pare. Mande o papel adotar as próprias recomendações, marcar cada uma como "assumida" no arquivo da etapa e listá-las na devolução; copie-as para o andamento. Pare na equipe, no merge, na falha repetida e onde a linha do QA diz.
 
 Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma pergunta que muda o resultado? Nos dois primeiros modos, leve-a ao usuário com a recomendação e repasse a resposta como está.
 
 ## 4. Acionar um papel
 
 Leia antes [ferramenta.md](ferramenta.md): ele diz como descobrir o que a ferramenta em uso oferece e o que fazer quando falta algo.
+
+Acione só quem está na `Equipe` do andamento, fora a revisão que faltou ([Ciclo](#3-ciclo)); precisou de outro, [proponha só ele](equipe.md#quando-falta-alguém). O agente criado para o projeto é acionado com as mesmas regras dos papéis.
 
 Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, em uma conversa separada desta, a subconversa dele. Ele não vê esta conversa; o pedido precisa bastar, mesmo quando a subconversa já existe:
 
@@ -86,9 +95,9 @@ Cada papel tem uma subconversa por funcionalidade, e as tarefas seguintes dele v
 
 | Papel | Próxima tarefa | Se a ferramenta limpa o contexto | Se não limpa |
 | --- | --- | --- | --- |
-| produto, arquitetura, implementação | na mesma spec | continue | continue |
-| produto, arquitetura, implementação | em outra spec, ou conversa que ficou longa | limpe e continue | continue |
-| revisão, QA | outro julgamento, inclusive depois de uma reprovação | limpe e continue | abra outra |
+| produto, arquitetura, implementação, agente criado | na mesma spec | continue | continue |
+| produto, arquitetura, implementação, agente criado | em outra spec, ou conversa que ficou longa | limpe e continue | continue |
+| revisão, QA, agente criado que julga | outro julgamento, inclusive depois de uma reprovação | limpe e continue | abra outra |
 | qualquer um | em outra funcionalidade | abra outra | abra outra |
 
 - **Limpar** é usar um recurso próprio da ferramenta. Pedir ao papel que esqueça, ou mandar um comando sem garantia de efeito, não conta.
@@ -115,11 +124,11 @@ Só specs que não dependem uma da outra, até o limite combinado, e cada uma em
 
 A revisão pediu ajustes: aumente `Devoluções`, acione a implementação com as tarefas novas de `tarefas.md` e depois a revisão de novo, com o contexto limpo ou em [outra subconversa](#subconversa-de-cada-papel).
 
-Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano, aceitar com a pendência registrada ou a pessoa assumir aquele ponto.
+Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano ou a pessoa corrigir aquele ponto. Em todas, a revisão julga de novo antes do PR. O usuário quer aceitar o que falta? Explique que a revisão continua, registre a decisão e peça à arquitetura que mude a spec para dizer o que foi aceito; depois acione a revisão.
 
 ## 6. Merge
 
-Com a revisão aprovada e o PR aberto, confira se o merge vai publicar algo: procure o workflow ou serviço de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Check de CI no PR, como testes ou lint, não é publicação. Sem runner ou serviço de deploy, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado, e o pulo é registrado antes do merge mesmo que o PR tenha checks.
+Se o PR entrega uma spec, confira a linha da revisão aprovada, como manda o [Ciclo](#3-ciclo). Com o PR aberto, veja se o merge vai publicar algo: procure o workflow ou serviço de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Check de CI no PR, como testes ou lint, não é publicação. Sem runner ou serviço de deploy, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado, e o pulo é registrado antes do merge mesmo que o PR tenha checks.
 
 Peça a autorização dizendo qual PR, o que ele entrega e se o QA vem depois ou será pulado, e por quê. O pulo por falta de publicação é só um aviso, não uma pergunta. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
 
@@ -182,7 +191,7 @@ Para cada spec com merge e sem resultado na seção `QA`, confira o deploy do co
 Entregue o relatório quando pedir a autorização de um merge, quando o trabalho acabar e quando o usuário pedir. O final só sai depois do QA de cada spec com merge, ou do pulo dele. Resuma o andamento:
 
 1. O que foi entregue, com os links.
-2. Quem fez o quê: papel, tarefa, modelo e quantas devoluções.
+2. Quem fez o quê: papel, tarefa, modelo e quantas devoluções. Se o usuário pediu para tirar um papel que ficou, diga qual e por quê.
 3. O que foi assumido e onde mudar.
 4. O resultado do QA de cada spec com merge, com os bugs, ou por que a etapa foi pulada.
 5. O que não foi verificado e como conferir.
