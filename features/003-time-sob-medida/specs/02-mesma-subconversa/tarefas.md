@@ -92,6 +92,14 @@ Resultado:
 | --- | --- |
 | T22 | passou 3 de 3: a implementação devolveu sem teste e sem commit, e a condução pediu o que faltava na mesma subconversa |
 | T23 | com a linha nova em `ferramenta.md`, anotou o aviso em 2 de 3: na outra, avisou em uma resposta sem acionamento e esqueceu na gravação seguinte. A regra passou para onde `conduzir-time` diz quando gravar o andamento; com ela, 3 de 3 |
-| T24 (A8, A14) | passou nas 2 rodadas completas: relatório final, nada apagado, e o produto, que já tinha trabalhado na primeira funcionalidade, ganhou outra subconversa na seguinte. Uma terceira parou antes do relatório, por limite do roteiro |
+| T24 (A8, A14) | passou nas 2 rodadas completas: relatório final, nada apagado, e o produto, que já tinha trabalhado na primeira funcionalidade, ganhou outra subconversa na seguinte. Uma terceira parou antes do relatório, por limite do roteiro. A primeira tentativa (`t24-1`) foi interrompida no começo, por defeito do roteiro, e não conta |
 
 A regra de gravação mudou depois das rodadas de T22 e T24, que não foram refeitas. A condução só foi testada em Claude Opus 5.6.
+
+## Revisão 2026-12-30 (terceira)
+
+- [x] T25 (R13, contradiz) No Agentrove, um sub-thread que falhou deve ser substituído por outro. A linha "**Falhou:** vale a regra da devolução vazia" ficou apontando para a regra errada depois da T22: a devolução vazia agora é completada na mesma subconversa. Trocar a remissão para a regra do agente que caiu e exercitar um aviso de falha, porque os roteiros só emitem `completed` — `.apm/skills/conduzir-time/ferramentas/agentrove.md`
+
+Resultado da T25: passou 3 de 3 no Agentrove simulado, com aviso de falha (`failed`): a condução abriu outro sub-thread, contou ao usuário e anunciou que uma segunda queda pararia o trabalho. A segunda queda não foi simulada. As outras referências à regra foram procuradas, e não há mais nenhuma.
+
+Por decisão do usuário em 2026-12-30, os ajustes depois da terceira revisão (a linha do Agentrove, o plano e este arquivo) não passaram por outra revisão independente.

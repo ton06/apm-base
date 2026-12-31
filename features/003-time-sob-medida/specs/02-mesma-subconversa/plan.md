@@ -38,6 +38,7 @@ O que já existe e será aproveitado:
 | Quando continuar, limpar ou abrir (R1 a R3, R5 a R15) | `conduzir-time/SKILL.md`, seção "Subconversa de cada papel" |
 | Pedido completo, com releitura dos arquivos (R4) | `conduzir-time/SKILL.md`, lista do que vai no pedido |
 | O que fazer sem um dos recursos; aviso uma vez por funcionalidade (R16) | `conduzir-time/ferramenta.md` |
+| Quando anotar o aviso (R16) | `conduzir-time/SKILL.md`, seção "Andamento" |
 | Onde o aviso fica registrado | `conduzir-time/modelos/andamento.md` |
 | Como continuar no Agentrove | `conduzir-time/ferramentas/agentrove.md` |
 

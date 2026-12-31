@@ -49,7 +49,7 @@ A subconversa de um papel é um sub-thread. O Agentrove não tem recurso para li
 O Agentrove acorda esta conversa quando um sub-thread termina, falha ou trava. Não fique consultando.
 
 - **Terminou:** leia a última mensagem com `get_messages` e siga o ciclo.
-- **Falhou:** vale a regra da devolução vazia.
+- **Falhou:** vale a regra do agente que caiu: outro sub-thread, com o mesmo limite de tentativas.
 - **Foi interrompido:** pode ter sido o usuário. Leia o que ficou pronto, conte a ele e pergunte antes de acionar de novo.
 - **Está esperando:** leia com `get_pending_requests`. Responda com `respond_to_request` só o que a spec, o andamento ou uma decisão do usuário já resolvem. O resto vai ao usuário, com a sua recomendação, e o sub-thread espera.
 
