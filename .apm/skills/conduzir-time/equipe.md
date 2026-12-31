@@ -6,7 +6,7 @@ Os papéis do pacote são um catálogo: cada trabalho usa só quem precisa, mais
 
 - **Trabalho com código:** depois que o usuário aprovou a funcionalidade e antes da divisão em specs. Até ali, só produto trabalha.
 - **Trabalho sem código:** logo no começo, junto das perguntas de início. Veja [Trabalho de outra área](#trabalho-de-outra-área).
-- **O andamento já tem `Equipe`:** ela vale; não pergunte de novo.
+- **O andamento já tem `Equipe`:** ela vale; não pergunte de novo. A exceção é uma mudança em `docs/time.md`, tratada [ao retomar](SKILL.md#2-andamento).
 - **O andamento é anterior a esta regra** e já há specs divididas: siga com os papéis que ele registra.
 
 Espere a resposta em qualquer modo de parada, inclusive "só no fim".
@@ -14,6 +14,12 @@ Espere a resposta em qualquer modo de parada, inclusive "só no fim".
 ## Quem está disponível
 
 Além do catálogo de `trabalhar-em-time`, liste os agentes `time-*` criados para o projeto (em `.apm/agents/`, `.claude/agents/`, `.opencode/agents/` ou equivalente) e os da pasta pessoal (`~/.claude/agents/`, `~/.config/opencode/agents/`). Leia a descrição de cada um: ela diz o que ele faz e quando usá-lo. Inclua quem serve, sem esperar que o usuário lembre dele.
+
+Leia também `docs/time.md`, com as mudanças de papel deste projeto:
+
+- **Papel trocado:** proponha e acione o substituto no lugar dele, na linha do papel: "Davi (implementação, por `time-dev`)". Valem as regras do papel, inclusive as de subconversa. O substituto não existe mais? Use o papel do pacote e avise.
+- **QA fora:** ponha-o em `De fora`, "por decisão do projeto", e registre o pulo na seção `QA` com esse motivo, sem perguntar.
+- **Condução, revisão ou outro dos quatro papéis marcado como fora:** não vale. Mantenha-o e avise.
 
 ## A proposta
 
@@ -36,7 +42,7 @@ Responda "sim" ou diga o que muda.
 
 - **Modelo:** o da configuração, como em "Qual modelo usar" de `configurar-time`. Para um agente criado que ainda não tem um, proponha pelo perfil do trabalho dele.
 - **Agente da pasta pessoal:** avise que quem mais trabalha no projeto não o tem.
-- **Mudança na resposta** ("sim, mas sem o QA"): aplique e siga, sem pedir outra confirmação.
+- **Mudança na resposta** ("sim, mas sem o QA"): aplique e siga, sem pedir outra confirmação. Vale só para este trabalho. O usuário quer que valha sempre no projeto? Entregue o recado pronto para a formação.
 
 Em trabalho com código, liste sempre os [quatro papéis que ficam](SKILL.md#3-ciclo), mesmo quem já fez a parte dele: uma dúvida ou uma mudança de escopo volta para ele. Se o usuário pedir para tirar um, siga o que está lá e aplique o resto da resposta. Anotar no andamento não é explicar: o usuário não lê o arquivo. O QA pode sair: registre o pulo na seção `QA`, com "fora da equipe" como motivo.
 

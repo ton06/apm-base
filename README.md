@@ -95,7 +95,7 @@ Além dos agentes por etapa, há sete por papel. Cada um recusa o que é de outr
 | Implementação | [`time-implementacao`](.apm/agents/time-implementacao.agent.md) | Bia | Código, testes e bugs |
 | Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
 | QA | [`time-qa`](.apm/agents/time-qa.agent.md) | Alice | Exerce o publicado pela tela e registra os achados |
-| Formação | [`time-formacao`](.apm/agents/time-formacao.agent.md) | Íris | Cria agentes novos com você, fora do ciclo de entrega |
+| Formação | [`time-formacao`](.apm/agents/time-formacao.agent.md) | Íris | Cria agentes e adapta os papéis ao projeto com você, fora do ciclo de entrega |
 
 O QA só entra depois do merge e do fim do deploy. A condução o aciona; para conferir algo já publicado, chame-o diretamente.
 
@@ -114,11 +114,15 @@ O QA só entra depois do merge e do fim do deploy. A condução o aciona; para c
 3. Aceite ou mude a proposta. A condução cria as personas; as suas outras personas não são tocadas. Depois de atualizar o pacote, peça "atualize as personas do time": ela mostra o que muda e espera o seu "sim" antes de atualizar as personas e de criar a do papel que falta na configuração.
 4. Abra outra conversa, escolha a persona da condução e o modelo dela, e faça o pedido. O seletor de persona fica abaixo da caixa de mensagem; no celular, em **Persona**, ao tocar no nome do modelo. Escrever o nome dela no texto não a seleciona.
 
-As tarefas de um papel continuam no mesmo sub-thread. A revisão, o QA e um agente criado para julgar abrem um a cada julgamento, porque o Agentrove não limpa o contexto e eles precisam começar do zero. Converse só com a condução; a exceção é a formação, quando você quiser criar um agente. Agentes do Claude e do Codex rodam ali com permissão total de execução. Os do OpenCode pedem autorização para parte dos comandos, e a condução libera só o que já cabe na tarefa. Em todos, merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia.
+As tarefas de um papel continuam no mesmo sub-thread. A revisão, o QA e um agente criado para julgar abrem um a cada julgamento, porque o Agentrove não limpa o contexto e eles precisam começar do zero. Converse só com a condução; a exceção é a formação, quando você quiser criar um agente ou mudar o time do projeto. Agentes do Claude e do Codex rodam ali com permissão total de execução. Os do OpenCode pedem autorização para parte dos comandos, e a condução libera só o que já cabe na tarefa. Em todos, merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia.
 
 Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo e a continuação das tarefas no mesmo sub-thread só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
 
 **Criar um agente:** rode `claude --agent time-formacao` e diga de quem você precisa: "quero alguém que escreva a documentação" ou "um agente para os textos de marketing". A formação pergunta só o que falta, mostra uma ficha (trabalho, o que nunca faz, voz, quando usar e onde fica) e grava depois do seu "sim". O agente fica em `.apm/agents/`, versionado com o projeto, ou na sua pasta pessoal, se você preferir. Para usá-lo, abra uma conversa com ele ou faça o pedido à condução, que o inclui na equipe quando o trabalho precisa dele. No Agentrove, ele não ganha persona.
+
+**Mudar o time em um projeto:** peça à formação "neste projeto, a implementação também atualiza o changelog", "tire o QA" ou "o time-dev assume a implementação". Ela mostra o antes e o depois e grava só com o seu "sim", em `docs/time.md`, que vai para o git e vale para todos no projeto; os arquivos do pacote não mudam. O QA pode sair. Produto, arquitetura e implementação podem ser trocados por um agente criado que assuma o papel inteiro. Condução, revisão e formação ficam, e nenhuma mudança dispensa a sua autorização nem a revisão. Para voltar atrás, peça para desfazer. A formação também altera e remove agentes criados; remover pede a sua autorização para cada um.
+
+**Correção de bug:** peça à condução. A mudança não precisa de spec, mas também só vira PR depois da revisão, que confere se o bug deixou de acontecer.
 
 **Trabalho sem código:** peça à condução um texto de divulgação ou uma proposta, por exemplo. Ela aciona o agente da área, mostra a entrega e espera a sua aprovação, sem specs nem revisão independente. Publicar ou enviar é outra autorização.
 
@@ -135,7 +139,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes por etapa. As skills de apo
 | [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
 | [`conduzir-time`](.apm/skills/conduzir-time/SKILL.md) | Condução do time: ritmo, acionamento, reprovações, andamento e relatório |
 | [`configurar-time`](.apm/skills/configurar-time/SKILL.md) | Nome, modelo e reserva de cada papel do time, por conversa |
-| [`formar-agentes`](.apm/skills/formar-agentes/SKILL.md) | Cria um agente novo por conversa: perguntas, ficha, gravação e conferência |
+| [`formar-agentes`](.apm/skills/formar-agentes/SKILL.md) | Cria um agente por conversa e muda, troca ou tira papéis e agentes em um projeto |
 | [`trabalhar-em-time`](.apm/skills/trabalhar-em-time/SKILL.md) | Regras comuns dos papéis `time-*`: nome, limites, autorizações e devolução |
 | [`testar-pela-tela`](.apm/skills/testar-pela-tela/SKILL.md) | Exerce o publicado pela tela e registra as falhas como bug |
 | [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |

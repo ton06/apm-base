@@ -10,7 +10,7 @@ A revisão olha a mudança por dois eixos que não se misturam, porque um códig
 ## Defina o que revisar
 
 - **Base**: a branch principal, ou o ponto que o usuário indicar. Calcule o diff com `git diff <base>...HEAD` e liste os arquivos com `git diff --stat`.
-- **Spec**: pela branch `NNN-funcionalidade/NN-spec`. Sem spec (um diff avulso), revise só o eixo de padrões e diga isso no relatório.
+- **Spec**: pela branch `NNN-funcionalidade/NN-spec`. Sem spec, use o bug ou o pedido que originou a mudança, indicado por quem chamou: veja [Mudança sem spec](#mudança-sem-spec). Sem nenhum dos dois, revise só o eixo de padrões e diga isso no relatório.
 
 ## Eixo 1: spec
 
@@ -23,6 +23,16 @@ Leia `spec.md`, `plan.md`, `tarefas.md` e `contracts/`. Para cada requisito e ce
 - **não pedido**: código que nenhuma spec pede (candidato a remoção).
 
 Confira também se a implementação respeita os contratos e se as tarefas marcadas `[x]` estão de fato feitas.
+
+### Mudança sem spec
+
+O bug ou o pedido faz o papel da spec. Confira, com evidência:
+
+- o que ele descreve deixou de acontecer, ou passou a acontecer: reproduza o caso;
+- existe um teste que falharia sem a mudança;
+- nada fora do assunto dele mudou.
+
+Não há `tarefas.md`: o que falta vai numerado no relatório, sem criar arquivo.
 
 ## Eixo 2: padrões
 
@@ -63,4 +73,4 @@ Para dependências de outro repositório ainda servidas por dublê, registre na 
 - [ ] Todo requisito e cenário tem uma situação com evidência.
 - [ ] Todo apontamento tem arquivo, linha e correção.
 - [ ] Todo trecho que os testes não alcançam foi ensaiado ou aparece como não executado.
-- [ ] O que falta está em `tarefas.md`, e só lá.
+- [ ] O que falta está em `tarefas.md`, e só lá; sem spec, está no relatório.
