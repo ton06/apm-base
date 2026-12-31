@@ -43,7 +43,7 @@ Fatos conferidos em 2026-12-31:
 | Conversa, ficha, gravação e conferência (R4 a R17) | `formar-agentes/SKILL.md` |
 | Forma do agente criado (R17 a R19) | `formar-agentes/modelos/agente.md` |
 | Quem é a formação e o que ela não faz (R1, R2) | `time-formacao.agent.md` |
-| A quem indicar um pedido de agente (R3) | `trabalhar-em-time`, tabela de papéis |
+| A quem indicar um pedido de agente (R3) | `trabalhar-em-time`, "Quem faz o quê" |
 | Ações externas e dados de clientes (R20 a R22) | `trabalhar-em-time`, "O que exige autorização" |
 | Nome e modelo da formação (R1) | `configurar-time` e o modelo dele |
 
@@ -56,6 +56,8 @@ Fatos conferidos em 2026-12-31:
 - **Na pasta pessoal, o arquivo vai para onde a ferramenta em uso o lê**, e a ficha avisa que outra ferramenta não o verá. Ferramenta sem pasta conhecida: a formação oferece o projeto. Alternativa descartada: guardar em `~/.config/apm-base/`, porque nenhuma ferramenta lê agentes dali.
 - **A ficha é a mensagem inteira que um "sim" aceita.** Perguntas que faltam vão antes dela, em uma só mensagem. Alternativa descartada: usar `sabatinar`, porque grava arquivo e serve a decisões maiores.
 - **O corpo do agente do projeto aponta para `trabalhar-em-time`.** O da pasta pessoal também, e leva o resumo das autorizações para quando a skill não existir.
+- **Ninguém aciona a formação como subagente** (decidido nos testes): o usuário precisa aprovar a ficha, e um subagente não conversa com ele. Os outros papéis entregam o recado pronto.
+- **Gravação recusada encerra a tentativa** (decidido nos testes): a formação não procura outro caminho, porque a recusa pode ser do usuário; entrega o conteúdo do arquivo.
 - **Sem campo de modelo no agente criado**, como assumido na spec.
 
 ## Arquivos

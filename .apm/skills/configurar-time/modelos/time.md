@@ -14,6 +14,7 @@ Valem em todos os projetos e ferramentas.
 | implementação | <nome> |
 | revisão | <nome> |
 | QA | <nome> |
+| formação | <nome> |
 
 ## Personalidade da condução
 
@@ -33,6 +34,7 @@ Uma seção destas por ferramenta. Escreva o modelo como a ferramenta o recebe.
 | implementação | <modelo> | <modelo ou —> |
 | revisão | <modelo> | <modelo ou —> |
 | QA | <modelo> | <modelo ou —> |
+| formação | <modelo> | <modelo ou —> |
 
 ## Exceções por projeto
 

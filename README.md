@@ -85,7 +85,7 @@ Os agentes do fluxo declaram `handoffs` para a etapa seguinte. No Copilot eles a
 
 ### Papéis do time
 
-Além dos agentes por etapa, há seis por papel. Cada um cobre várias etapas, recusa o que é de outro papel e segue as regras comuns da skill `trabalhar-em-time`.
+Além dos agentes por etapa, há sete por papel. Cada um recusa o que é de outro papel e segue as regras comuns da skill `trabalhar-em-time`.
 
 | Papel | Agente | Nome sugerido | Cuida de |
 | --- | --- | --- | --- |
@@ -95,6 +95,7 @@ Além dos agentes por etapa, há seis por papel. Cada um cobre várias etapas, r
 | Implementação | [`time-implementacao`](.apm/agents/time-implementacao.agent.md) | Bia | Código, testes e bugs |
 | Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
 | QA | [`time-qa`](.apm/agents/time-qa.agent.md) | Alice | Exerce o publicado pela tela e registra os achados |
+| Formação | [`time-formacao`](.apm/agents/time-formacao.agent.md) | Íris | Cria agentes novos com você, fora do ciclo de entrega |
 
 O QA só entra depois do merge e do fim do deploy. A condução o aciona; para conferir algo já publicado, chame-o diretamente.
 
@@ -117,6 +118,10 @@ As tarefas de um papel continuam no mesmo sub-thread. A revisão e o QA abrem um
 
 Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo e a continuação das tarefas no mesmo sub-thread só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
 
+**Criar um agente:** rode `claude --agent time-formacao` e diga de quem você precisa: "quero alguém que escreva a documentação" ou "um agente para os textos de marketing". A formação pergunta só o que falta, mostra uma ficha (trabalho, o que nunca faz, voz, quando usar e onde fica) e grava depois do seu "sim". O agente fica em `.apm/agents/`, versionado com o projeto, ou na sua pasta pessoal, se você preferir. Para usá-lo, abra uma conversa com ele; a condução ainda não o aciona sozinha.
+
+**Ações externas:** nenhum papel publica, envia mensagem, gasta dinheiro ou usa dados de clientes sem a sua autorização para aquela ação; eles preparam o rascunho. É uma regra do time, e não um bloqueio da ferramenta.
+
 **Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
 
 ## Skills
@@ -128,6 +133,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes por etapa. As skills de apo
 | [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
 | [`conduzir-time`](.apm/skills/conduzir-time/SKILL.md) | Condução do time: ritmo, acionamento, reprovações, andamento e relatório |
 | [`configurar-time`](.apm/skills/configurar-time/SKILL.md) | Nome, modelo e reserva de cada papel do time, por conversa |
+| [`formar-agentes`](.apm/skills/formar-agentes/SKILL.md) | Cria um agente novo por conversa: perguntas, ficha, gravação e conferência |
 | [`trabalhar-em-time`](.apm/skills/trabalhar-em-time/SKILL.md) | Regras comuns dos papéis `time-*`: nome, limites, autorizações e devolução |
 | [`testar-pela-tela`](.apm/skills/testar-pela-tela/SKILL.md) | Exerce o publicado pela tela e registra as falhas como bug |
 | [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |
@@ -175,6 +181,7 @@ O texto deste pacote é original. As ideias vêm destes projetos, a quem fica o 
 - [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman): respostas enxutas que preservam a carga técnica.
 - [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail): a menor mudança completa.
 - [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer): resumos visuais na descrição de mudanças.
+- [Dr. Eggbot](https://openbot.run/marketplace/agents/openbot-curated-agent-dr-eggbot): um agente que projeta outros agentes.
 
 ## Licença
 
