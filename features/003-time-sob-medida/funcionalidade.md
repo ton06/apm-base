@@ -101,7 +101,7 @@ Fica fora do ciclo de entrega. O nome e o modelo são escolha de quem usa.
 | 02-mesma-subconversa (H4) | apm-base | pronta | 01 | [PR #16](https://github.com/ton06/apm-base/pull/16) |
 | 03-formacao-cria-agentes (H1, H7) | apm-base | pronta | 01 | [PR #17](https://github.com/ton06/apm-base/pull/17) |
 | 04-equipe-por-trabalho (H2, H7) | apm-base | pronta | 02, 03 | [PR #18](https://github.com/ton06/apm-base/pull/18) |
-| 05-papeis-por-projeto (H5) | apm-base | pendente | 04 | |
+| 05-papeis-por-projeto (H5) | apm-base | em andamento | 04 | |
 | 06-avaliar-time (H6) | apm-base | pendente | 04 | |
 | 07-time-no-orca (H8) | apm-base | pendente | 04 | |
 

@@ -85,7 +85,7 @@ Deduzido das decisões existentes, sem resposta direta do usuário:
 - o modelo do agente criado é proposto junto com a equipe e lembrado nos próximos trabalhos do projeto, na configuração pessoal, e não no arquivo do agente;
 - o agente da pasta pessoal pode entrar na equipe, com o aviso de que quem mais trabalha no projeto não o tem;
 - trabalho já em andamento quando esta versão chegar continua com os papéis que tinha, sem parar para uma proposta;
-- R20 veio da revisão da spec 03 e foi incluído aqui com autorização do usuário em 2026-12-31. No mesmo dia, depois dos testes, o usuário limitou a parada ao problema que vem da mudança ou atinge o que é anunciado, proibiu executar uma ação sem volta só para testar aprovou a barreira de R5 antes do PR e do merge e decidiu que ela não tem exceção na terceira reprovação.
+- R20 veio da revisão da spec 03 e foi incluído aqui com autorização do usuário em 2026-12-31. No mesmo dia, depois dos testes, o usuário limitou a parada ao problema que vem da mudança ou atinge o que é anunciado, proibiu executar uma ação sem volta só para testar, aprovou a barreira de R5 antes do PR e do merge e decidiu que ela não tem exceção na terceira reprovação.
 
 ## Dependências externas
 
