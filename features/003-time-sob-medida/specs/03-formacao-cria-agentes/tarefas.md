@@ -108,4 +108,6 @@ Resultado, no mesmo ambiente, com agentes escritos à mão e mais três sequênc
 
 `testar-pela-tela` não mudou: a regra comum agora remete a ela. Na T25, a conferência do `git check-ignore` em projeto sem `apm.yml` passou para antes da ficha.
 
-**Sem testar:** a condução com o merge já citado no pedido inicial; o QA com a regra nova; e a criação do agente de vendas depois da última mudança de texto, que só ajustou o alcance da regra.
+**Sem testar:** a condução com o merge já citado no pedido inicial; a ficha em projeto sem `apm.yml`; a regra de dados de clientes no resumo da pasta pessoal; o QA com a regra nova; e a criação do agente de vendas depois da última mudança de texto, que só ajustou o alcance da regra.
+
+Terceira revisão, em 2026-12-31: pronta para PR. Ficou uma sugestão para outra mudança: o agente parar antes do merge e da tag quando achar um problema no que vai sair.
