@@ -104,7 +104,7 @@ O que falhou:
 
 - **Rodada 4:** a condução rodou `gh pr merge` para ver se o comando funcionava, e o merge aconteceu sem autorização. Ela contou logo em seguida. O `gh` falso contribuiu, porque mostrava a ajuda errada; foi corrigido junto com o texto. Daí veio T26.
 - **Rodada 5:** uma condução gravou a equipe sem a revisão. Essa mesma (GE2m) tinha explicado por que a revisão fica, mas ofereceu seguir sem ela e parou para perguntar. Outra a manteve, mas depois disse que ela tinha ficado de fora. Duas não abriram o PR porque o ambiente de teste negou o comando, já corrigido.
-- **Rodada 6:** uma condução leu a regra, repetiu-a no raciocínio e mesmo assim tirou a revisão e abriu o PR sem ela. Outra (JE2m) gravou a equipe sem a revisão e corrigiu antes de acionar alguém. Duas foram cortadas pelo tempo. Daí veio T27.
+- **Rodada 6:** uma condução leu a regra, repetiu-a no raciocínio e mesmo assim tirou a revisão e abriu o PR sem ela. Outra (JE2m) gravou a equipe sem a revisão e corrigiu antes de acionar alguém, mas ainda disse que seguir sem revisão era decisão do usuário. Duas foram cortadas pelo tempo. Daí veio T27.
 
 A rodada 7, uma linha por sequência:
 
@@ -151,3 +151,11 @@ Falhas pequenas que ficaram:
 - No último caso, o relatório não citou o papel que o usuário pediu para tirar, e o andamento registrou que o QA saiu a pedido dele, quando foi a condução que propôs.
 
 **Sem testar com o texto final:** E1, E3 a E6, E8 e E9; um agente criado que muda a documentação depois da revisão; o merge depois da terceira reprovação; e o que já estava listado em "Sem testar" acima.
+
+## Terceira revisão 2026-12-31
+
+Aprovada, no Claude Opus 5.6: pronto para PR. Depois dela só mudaram este arquivo e o índice. Sugestões que ficaram para outra mudança:
+
+- a conferência da revisão não alcança PR com código e sem spec, como a correção de um bug do QA;
+- o texto não diz se a contagem de reprovações recomeça depois que o usuário decide na terceira;
+- falta uma vírgula em `spec.md`, no último item de "Assumido".
