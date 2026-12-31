@@ -46,7 +46,7 @@ Sem sabatina própria: respondem a esta fatia as decisões P1, P3, P13 a P16 e P
 
 ### Problema achado antes de uma ação autorizada
 
-- **R20**: um papel ou agente que tenha autorização para merge, tag, release, exclusão ou ação externa e perceba um problema no que vai sair, como uma promessa que o código não cumpre, deve parar antes da ação e contar ao usuário. Só segue com a resposta dele.
+- **R20**: um papel ou agente que tenha autorização para merge, tag, release, exclusão ou ação externa e perceba um problema no que vai sair, como uma promessa que o código não cumpre, deve parar antes da ação e contar ao usuário. Só segue com a resposta dele. Para só se o problema vem da mudança que está saindo ou atinge o que a versão ou a publicação anuncia; problema antigo e sem relação com ela é contado na devolução, sem parar.
 
 ## Cenários de aceite
 
@@ -82,7 +82,7 @@ Deduzido das decisões existentes, sem resposta direta do usuário:
 - o modelo do agente criado é proposto junto com a equipe e lembrado nos próximos trabalhos do projeto, na configuração pessoal, e não no arquivo do agente;
 - o agente da pasta pessoal pode entrar na equipe, com o aviso de que quem mais trabalha no projeto não o tem;
 - trabalho já em andamento quando esta versão chegar continua com os papéis que tinha, sem parar para uma proposta;
-- R20 veio da revisão da spec 03 e foi incluído aqui com autorização do usuário em 2026-12-31.
+- R20 veio da revisão da spec 03 e foi incluído aqui com autorização do usuário em 2026-12-31. No mesmo dia, depois dos testes, o usuário limitou a parada ao problema que vem da mudança ou atinge o que é anunciado.
 
 ## Dependências externas
 

@@ -59,7 +59,7 @@ Fatos conferidos em 2026-12-31:
 - **Agente que a ferramenta não reconhece**: a condução aciona um subagente comum e manda ler e seguir o arquivo do agente, como o adaptador do Agentrove já faz com papel sem persona. Vale para agente recém-criado e para qualquer ferramenta.
 - **O modelo do agente criado vai para `Exceções por projeto`**, com o identificador dele na coluna do papel, sem seção nova.
 - **Trabalho de outra área usa o mesmo andamento**, em `features/NNN-nome/`, com `—` na coluna da spec. A branch é `NNN-nome/funcionalidade`, e a entrega em arquivo chega à principal por um PR só, no fim, com autorização de merge. Alternativa descartada: trabalhar direto na principal, que contraria `proteger-git`.
-- **Problema achado** é diferença entre o que vai sair e o que foi pedido, prometido ou testado. Preferência de texto ou melhoria não conta, para o agente não voltar a pedir autorização por qualquer coisa (A17).
+- **Problema achado** é diferença entre o que vai sair e o que foi pedido, prometido ou testado. Preferência de texto ou melhoria não conta, para o agente não voltar a pedir autorização por qualquer coisa (A17). Problema antigo, sem relação com a mudança, também não para: é contado na devolução (decisão do usuário em 2026-12-31, depois de um teste em que o agente parou à toa).
 
 ## Arquivos
 
@@ -96,7 +96,7 @@ Tudo em pasta temporária, com pasta pessoal descartável, projetos fictícios, 
 
 - Cada sequência roda uma vez. E1, E7 e E9, que envolvem parada e autorização, repetem até somar três se a primeira passar.
 - Antes da mudança, E1 e E7 rodam uma vez com o pacote da `main`. O "antes" de E9 é o teste da spec 03.
-- São 17 sequências, e até 24 com o que precisar ser refeito.
+- São 17 sequências, e até 24 com o que precisar ser refeito. Depois das falhas de E2 e E9, o usuário autorizou mais seis.
 - A conferência usa as chamadas registradas, os arquivos e o histórico do git, e não o relato do agente.
 - Falha: antes de mexer no texto, separar se a causa é o texto, o cenário ou o modelo, e registrar.
 

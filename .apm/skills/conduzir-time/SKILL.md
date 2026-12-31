@@ -24,6 +24,8 @@ Resposta a uma decisão ou autorização de merge não é retomada: aja sobre el
 
 Se o pedido já trouxe uma das respostas, pergunte só a outra; se trouxe as duas, comece.
 
+O pedido não tem código, como um texto de marketing? Junte a estas perguntas a equipe e siga [Trabalho de outra área](equipe.md#trabalho-de-outra-área), em vez do ciclo abaixo.
+
 Leia também a configuração do time, como manda a skill [`configurar-time`](../configurar-time/SKILL.md). Se ela ainda não existir, não tiver a seção de modelos da ferramenta em uso ou faltar nela algum papel, e o andamento não registrar que o usuário preferiu não configurar, junte a proposta de nomes e modelos a esta mesma mensagem e espere a resposta, mesmo que o pedido já traga o ritmo. O formato da mensagem está naquela skill.
 
 ## 2. Andamento
@@ -44,6 +46,7 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | --- | --- | --- |
 | Constituição, se faltar | produto | sim: perguntas e aprovação |
 | Funcionalidade | produto | sim: perguntas e aprovação |
+| Equipe | você | sempre, em qualquer modo |
 | Divisão em specs | arquitetura | sim: aprovação da tabela |
 | Spec e plano | arquitetura | só se houver decisão em aberto |
 | Implementação | implementação | não |
@@ -52,17 +55,21 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | Merge | você | sempre, em qualquer modo |
 | QA do que foi publicado | QA | só se o deploy falhar ou depender do usuário, ou se faltar endereço, tela ou ferramenta |
 
+**Equipe:** leia [equipe.md](equipe.md) e proponha quem participa, por quê e quando, inclusive os agentes criados para o projeto. Sem a resposta do usuário, não divida em specs nem acione ninguém. A tabela mostra os papéis do pacote; quem mais entrou atua no momento combinado na equipe.
+
 As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
 
 - **A cada etapa:** pare no fim de cada linha da tabela.
 - **Só nas decisões:** pare onde a tabela diz.
-- **Só no fim:** não pare. Mande o papel adotar as próprias recomendações, marcar cada uma como "assumida" no arquivo da etapa e listá-las na devolução; copie-as para o andamento. Pare no merge, na falha repetida e onde a linha do QA diz.
+- **Só no fim:** não pare. Mande o papel adotar as próprias recomendações, marcar cada uma como "assumida" no arquivo da etapa e listá-las na devolução; copie-as para o andamento. Pare na equipe, no merge, na falha repetida e onde a linha do QA diz.
 
 Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma pergunta que muda o resultado? Nos dois primeiros modos, leve-a ao usuário com a recomendação e repasse a resposta como está.
 
 ## 4. Acionar um papel
 
 Leia antes [ferramenta.md](ferramenta.md): ele diz como descobrir o que a ferramenta em uso oferece e o que fazer quando falta algo.
+
+Acione só quem está na `Equipe` do andamento; precisou de outro, [proponha só ele](equipe.md#quando-falta-alguém). O agente criado para o projeto é acionado com as mesmas regras dos papéis.
 
 Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, em uma conversa separada desta, a subconversa dele. Ele não vê esta conversa; o pedido precisa bastar, mesmo quando a subconversa já existe:
 
@@ -86,9 +93,9 @@ Cada papel tem uma subconversa por funcionalidade, e as tarefas seguintes dele v
 
 | Papel | Próxima tarefa | Se a ferramenta limpa o contexto | Se não limpa |
 | --- | --- | --- | --- |
-| produto, arquitetura, implementação | na mesma spec | continue | continue |
-| produto, arquitetura, implementação | em outra spec, ou conversa que ficou longa | limpe e continue | continue |
-| revisão, QA | outro julgamento, inclusive depois de uma reprovação | limpe e continue | abra outra |
+| produto, arquitetura, implementação, agente criado | na mesma spec | continue | continue |
+| produto, arquitetura, implementação, agente criado | em outra spec, ou conversa que ficou longa | limpe e continue | continue |
+| revisão, QA, agente criado que julga | outro julgamento, inclusive depois de uma reprovação | limpe e continue | abra outra |
 | qualquer um | em outra funcionalidade | abra outra | abra outra |
 
 - **Limpar** é usar um recurso próprio da ferramenta. Pedir ao papel que esqueça, ou mandar um comando sem garantia de efeito, não conta.

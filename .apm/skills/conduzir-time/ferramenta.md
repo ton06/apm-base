@@ -20,6 +20,7 @@ O arquivo de uma ferramenta diz só **como** fazer. Se ele contrariar uma regra 
 | Receber o resultado do papel | encerre a vez dizendo com quem está a bola e como retomar; ao voltar, confira a branch e o andamento |
 | Levar ao usuário a pergunta de um papel | ela volta na devolução do papel, em "Preciso de decisão", e você a faz |
 | Saber quais modelos existem | pergunte ao usuário; não complete de memória |
+| Reconhecer um agente criado durante a conversa | acione um subagente comum e mande-o ler e seguir o arquivo do agente, pelo caminho completo |
 | Registrar o papel na ferramenta, com nome próprio | use o agente `time-<papel>` instalado pelo pacote |
 
 A falta de um recurso não para o trabalho nem dispensa autorização ou revisão. Quando ela mudar algo para o usuário, como o modelo usado ou a necessidade de abrir outra conversa, avise na primeira vez e anote em `Avisos já dados`, no andamento. O que está lá não se repete, nem em outra conversa.
