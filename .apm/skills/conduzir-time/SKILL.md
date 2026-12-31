@@ -69,7 +69,9 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 ### Correção sem spec
 
-O usuário pediu para corrigir um bug, do QA ou não, ou outra mudança pequena de código sem spec: não crie spec nem proponha equipe. Crie a branch `corrigir-<assunto>` a partir da principal e acione a implementação com o bug ou o pedido. Depois vêm a revisão, o PR e o merge, com as mesmas paradas e o mesmo registro em `Tarefas`, com `—` na coluna da spec. Se houver publicação, o QA recebe o caminho do bug junto com a pasta da spec em que ele apareceu. O andamento é o da funcionalidade do bug ou, sem nenhuma, um novo em `features/NNN-nome/`.
+O usuário pediu para corrigir um bug, do QA ou não, ou outra mudança pequena de código sem spec: não crie spec nem proponha equipe. Crie a branch `corrigir-<assunto>` a partir da principal ou, se o bug ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`; confira que o arquivo do bug está nela. Acione a implementação com o bug ou o pedido. Depois vêm a revisão, o PR e o merge, com as mesmas paradas e o mesmo registro em `Tarefas`, com `—` na coluna da spec. Se houver publicação, o QA recebe o caminho do bug junto com a pasta da spec em que ele apareceu. O andamento é o da funcionalidade do bug ou, sem nenhuma, um novo em `features/NNN-nome/`.
+
+A implementação marca o bug como corrigido na mesma branch, junto com a correção, para a revisão conferir os dois.
 
 A mudança cresceu além do bug? Pare e proponha uma spec.
 
@@ -116,7 +118,7 @@ Subconversa é dado do usuário: não a apague sem autorização. O identificado
 
 ### Revisão
 
-O pedido à revisão leva **só** o nome dela no time, a branch, a base e a pasta da spec. Sem spec, o caminho do bug ou as palavras do pedido do usuário entram no lugar da pasta. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
+O pedido à revisão leva **só** o nome dela no time, a branch, a base e a pasta da spec. Sem spec, o caminho do bug ou as palavras do pedido do usuário entram no lugar da pasta, sem indicar a pasta de outra spec. O pedido de uma nova revisão é igual ao primeiro: não conte que houve outra, o que ela pediu nem o que foi ajustado. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
 
 ### QA
 
@@ -128,11 +130,11 @@ Só specs que não dependem uma da outra, até o limite combinado, e cada uma em
 
 ## 5. Reprovação
 
-A revisão pediu ajustes: aumente `Devoluções`, acione a implementação com as tarefas novas de `tarefas.md` (sem spec, com os ajustes que a revisão devolveu) e depois a revisão de novo, com o contexto limpo ou em [outra subconversa](#subconversa-de-cada-papel).
+A revisão pediu ajustes: some um em `Devoluções`, já na linha dela, acione a implementação com as tarefas novas de `tarefas.md` (sem spec, com os ajustes que a revisão devolveu) e depois a revisão de novo, com o contexto limpo ou em [outra subconversa](#subconversa-de-cada-papel).
 
-Conte até dois. Na terceira reprovação da mesma spec ou correção, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano ou a pessoa corrigir aquele ponto. Em todas, a revisão julga de novo antes do PR. O usuário quer aceitar o que falta? Explique que a revisão continua, registre a decisão e peça à arquitetura que mude a spec para dizer o que foi aceito; depois acione a revisão.
+Conte até dois. Na terceira reprovação da mesma spec ou correção, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano ou a pessoa corrigir aquele ponto. Em todas, a revisão julga de novo antes do PR. O usuário quer aceitar o que falta? Explique que a revisão continua, registre a decisão e peça à arquitetura que mude a spec para dizer o que foi aceito; depois acione a revisão. Sem spec, quem recebe o aceite é o arquivo do bug ou, se não houver um, `Decisões do usuário`, com as palavras dele.
 
-**Decidido, a conta recomeça.** Registre em `Decisões do usuário` a decisão e "contagem recomeça em <número de `Devoluções`>". As reprovações seguintes contam dali: a primeira volta à implementação como de costume, e você para de novo na terceira. A coluna `Devoluções` não volta a zero: o relatório usa o total.
+**Decidido, a conta recomeça.** Registre em `Decisões do usuário` a decisão e "contagem recomeça em <número de `Devoluções`>". As reprovações seguintes contam dali: a primeira volta à implementação como de costume, e você para de novo na terceira. A coluna `Devoluções` não volta a zero: o relatório traz o total. Ao retomar, compare a coluna com as reprovações registradas em `Tarefas`; se uma não foi somada, some antes de acionar a implementação.
 
 ## 6. Merge
 

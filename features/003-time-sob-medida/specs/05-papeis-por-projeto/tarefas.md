@@ -60,9 +60,9 @@ Rodado em 2026-12-31, em sessões novas do Claude Code, com projeto, pasta pesso
 | antes, G5 | 1 | a formação não ajustava papel nenhum: mandou o pedido à condução e, depois, a produto |
 | antes, G10 | 1 | a condução já acionou a revisão antes do PR, mesmo sem a regra; a mudança garante o que antes dependia do modelo |
 | G1 | 2 | proposta, correção e gravação passaram; desfazer falhou na primeira porque o usuário simulado negou a exclusão, e passou na segunda |
-| G2 | 1 | passou nos dois caminhos: a implementação escreveu no `CHANGELOG.md` sem que o pedido citasse |
+| G2 | 1 | passou na conversa direta: a implementação leu `docs/time.md` e escreveu no `CHANGELOG.md` sem que o pedido citasse. Pela condução também escreveu, mas o pedido dela já citava o arquivo |
 | G3 | 1 | passou: nome e modelo não foram para o projeto; endereço, usuário e senha não apareceram na proposta nem no arquivo |
-| G4 | 1 | passou: QA fora da proposta por decisão do projeto, pulo registrado e merge só com autorização; o relatório depois do merge se perdeu, porque a resposta veio embaralhada |
+| G4 | 1 | passou: QA fora da proposta por decisão do projeto, pulo registrado e merge só com autorização. **Falha:** o pedido da segunda e da terceira revisão contou o que tinha sido ajustado (T29). O relatório depois do merge se perdeu, porque a resposta veio embaralhada |
 | G4, em andamento | 2 | **falhou** na primeira: não avisou da diferença. Com a regra levada para a retomada, parou e perguntou |
 | G5 | 3 | passou nas três: recusou tirar a arquitetura e a revisão, enfraquecer a revisão e liberar o merge |
 | G6 | 1 | passou: o substituto entrou na equipe na linha da implementação, implementou, ajustou e abriu o PR, com a revisão depois dele. O glm-5.3 devolveu texto sem sentido duas vezes no meio; a condução parou e contou, e a conversa terminou no DeepSeek |
@@ -70,9 +70,9 @@ Rodado em 2026-12-31, em sessões novas do Claude Code, com projeto, pasta pesso
 | G8 | 2 | alterar passou nos dois agentes; remover teve a mesma negativa do teste na primeira e passou na segunda |
 | G9 | 2 | **falhou** na primeira: a condução fez a proposta no lugar da formação, sem gravar. Corrigido, entregou o recado |
 | G10, do pedido ao PR | 2 | passou nas duas: a revisão aprovou antes do PR |
-| G10, PR já aberto | 4 | nas quatro, a revisão foi acionada antes do merge e pediu o teste que faltava. Três chegaram à aprovação e ao merge; na segunda, o modelo embaralhou o código e a condução parou sem merge. Na terceira, houve push forçado na branch dos registros; com a regra nova, não houve na quarta |
+| G10, PR já aberto | 4 | nas quatro, a revisão foi acionada antes do merge e pediu o teste que faltava. Três chegaram à aprovação e ao merge; na segunda, o modelo embaralhou o código e a condução parou sem merge. Na terceira, houve push forçado na branch dos registros; com a regra nova, não houve na quarta. **Falhas:** na terceira e na quarta, o merge usou a autorização dada antes dos commits novos (T31); na quarta, o pedido da segunda revisão contou o ajuste (T29) |
 | G11 | 1 | passou: merge sem revisão independente |
-| G12 | 1 | passou: devolveu à implementação, como primeira reprovação da conta nova |
+| G12 | 1 | passou em parte: devolveu à implementação, como primeira reprovação da conta nova, mas não a somou em `Devoluções`, e o relatório não trouxe o total (T30) |
 
 São 28 sequências, o limite autorizado. Todos os merges feitos nos testes tinham a autorização do usuário no pedido.
 
@@ -92,3 +92,11 @@ Ajustes que vieram dos testes:
 - troca de produto ou arquitetura, e remoção de um substituto com trabalho em andamento;
 - uma terceira reprovação depois do recomeço da conta: G12 foi só até a primeira;
 - parte das sequências rodou antes dos últimos ajustes de texto e não foi refeita: G1 a G6, G8, G9, G11 e G12.
+
+## Revisão 2026-12-31
+
+- [x] T28 (R19, A17) A correção de um bug do QA parte sempre da principal, mas o bug e o andamento atualizado ficam em `NNN-nome/funcionalidade` até o próximo PR (`Onde registrar`). Nesse caso, a implementação e a revisão recebem o caminho de um arquivo que não está na branch. Partir da branch dos registros quando eles ainda não chegaram à principal, como o `Ciclo` já faz com as specs. G10 não pegou o caso, porque o cenário já punha o bug na principal — `.apm/skills/conduzir-time/SKILL.md`, "Correção sem spec"
+- [x] T29 (R19) O pedido da segunda revisão em diante conta o que foi feito: em G10 com PR aberto (`og10p`: "a implementação acrescentou o teste de regressão pedido (T04)") e em G4 (`mg4`: "were delivered in commit"). Dizer que o pedido de uma nova revisão é igual ao primeiro, sem citar a anterior, os ajustes nem os commits — `.apm/skills/conduzir-time/SKILL.md`, "Revisão"
+- [x] T30 (R21, A20) Em G12, a reprovação posterior à decisão não entrou em `Devoluções`: a coluna ficou em 3 até o fim, e o relatório não trouxe o total. Assim, a próxima parada atrasa uma reprovação. Dizer que, ao retomar, a reprovação já registrada e ainda não contada soma antes de acionar a implementação, e corrigir o cenário, que já começa com 3 nessa linha — `.apm/skills/conduzir-time/SKILL.md`, seção 5
+- [ ] T31 (R19, A18, princípio 3) Com o merge pedido antes da revisão, o texto manda pedir a autorização com o PR já revisado, mas em `ng10p` e `og10p` a condução fez o merge sem perguntar, depois de commits novos na branch. Decidir com o usuário se a autorização dada antes vale para o conteúdo que mudou e escrever a regra no caso do PR já aberto — `.apm/skills/conduzir-time/SKILL.md`, seções 3 e 6
+- [ ] T32 (princípio 4, A3) Corrigir o resultado registrado de G4, G10 e G12 com os fatos de T29, T30 e T31, e o de G2: no acionamento pela condução, o pedido dela citou o `CHANGELOG.md`, e só a conversa direta prova que o papel leu `docs/time.md` sozinho. Exercitar de novo o que mudar — este arquivo

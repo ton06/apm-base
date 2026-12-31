@@ -56,6 +56,8 @@ Para cada um, faça um ensaio sem efeito externo: rode o próprio passo extraíd
 
 ## Registrar o que falta
 
+Mudança sem spec não tem `tarefas.md`: o que falta vai só no relatório, e nunca no `tarefas.md` de outra spec.
+
 Se houver itens **parcial**, **ausente**, **contradiz** ou apontamentos que bloqueiam, acrescente ao fim de `tarefas.md` uma seção `## Revisão AAAA-MM-DD` com as novas tarefas (continuando a numeração), cada uma citando o requisito ou o apontamento. Se a spec já estava `pronta` no índice de `funcionalidade.md`, volte o status para `em andamento`. Não edite a spec, o plano nem o código.
 
 Para dependências de outro repositório ainda servidas por dublê, registre na mesma seção que o teste de integração real continua pendente e com qual spec.
