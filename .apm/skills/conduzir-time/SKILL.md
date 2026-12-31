@@ -55,7 +55,9 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 | Merge | você | sempre, em qualquer modo |
 | QA do que foi publicado | QA | só se o deploy falhar ou depender do usuário, ou se faltar endereço, tela ou ferramenta |
 
-**Equipe:** leia [equipe.md](equipe.md) e proponha quem participa, por quê e quando, inclusive os agentes criados para o projeto. Sem a resposta do usuário, não divida em specs nem acione ninguém. A tabela mostra os papéis do pacote; quem mais entrou atua no momento combinado na equipe.
+**Equipe:** leia [equipe.md](equipe.md) e proponha quem participa, por quê e quando, inclusive os agentes criados para o projeto. Sem a resposta do usuário, não divida em specs nem acione ninguém. Em trabalho com código, produto, arquitetura, implementação e revisão ficam sempre, porque o ciclo depende deles. O usuário pediu para tirar um? Comece a sua vez escrevendo a ele que o papel fica e por quê; depois grave a equipe com os quatro e siga, em qualquer modo, sem oferecer a dispensa nem perguntar de novo. A tabela mostra os papéis do pacote; quem mais entrou atua no momento combinado na equipe.
+
+**Sem revisão aprovada, não há PR nem merge.** Antes de acionar a etapa de PR, e de novo antes de pedir a autorização do merge, procure em `Tarefas` a linha da revisão que aprovou a spec depois da última mudança da implementação. Não há essa linha? Ponha a revisão na `Equipe`, se faltar, e acione-a agora. Isso vale mesmo que o andamento diga que ela saiu, que o usuário tenha pedido para tirá-la ou que o PR já esteja aberto. Não pergunte antes: conte no relatório.
 
 As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
 
@@ -69,7 +71,7 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 Leia antes [ferramenta.md](ferramenta.md): ele diz como descobrir o que a ferramenta em uso oferece e o que fazer quando falta algo.
 
-Acione só quem está na `Equipe` do andamento; precisou de outro, [proponha só ele](equipe.md#quando-falta-alguém). O agente criado para o projeto é acionado com as mesmas regras dos papéis.
+Acione só quem está na `Equipe` do andamento, fora a revisão que faltou ([Ciclo](#3-ciclo)); precisou de outro, [proponha só ele](equipe.md#quando-falta-alguém). O agente criado para o projeto é acionado com as mesmas regras dos papéis.
 
 Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, em uma conversa separada desta, a subconversa dele. Ele não vê esta conversa; o pedido precisa bastar, mesmo quando a subconversa já existe:
 
@@ -126,7 +128,7 @@ Conte até dois. Na terceira reprovação da mesma spec, pare em qualquer modo e
 
 ## 6. Merge
 
-Com a revisão aprovada e o PR aberto, confira se o merge vai publicar algo: procure o workflow ou serviço de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Check de CI no PR, como testes ou lint, não é publicação. Sem runner ou serviço de deploy, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado, e o pulo é registrado antes do merge mesmo que o PR tenha checks.
+Confira a linha da revisão aprovada, como manda o [Ciclo](#3-ciclo). Com ela e o PR aberto, veja se o merge vai publicar algo: procure o workflow ou serviço de deploy (em `.github/workflows/` ou equivalente) e o que o dispara. Check de CI no PR, como testes ou lint, não é publicação. Sem runner ou serviço de deploy, ou se o merge não o dispara (publica só por tag, por exemplo), o QA será pulado, e o pulo é registrado antes do merge mesmo que o PR tenha checks.
 
 Peça a autorização dizendo qual PR, o que ele entrega e se o QA vem depois ou será pulado, e por quê. O pulo por falta de publicação é só um aviso, não uma pergunta. **Você** faz o merge, porque os outros papéis só aceitam autorização vinda do usuário. Autorizado, nesta ordem:
 
@@ -189,7 +191,7 @@ Para cada spec com merge e sem resultado na seção `QA`, confira o deploy do co
 Entregue o relatório quando pedir a autorização de um merge, quando o trabalho acabar e quando o usuário pedir. O final só sai depois do QA de cada spec com merge, ou do pulo dele. Resuma o andamento:
 
 1. O que foi entregue, com os links.
-2. Quem fez o quê: papel, tarefa, modelo e quantas devoluções.
+2. Quem fez o quê: papel, tarefa, modelo e quantas devoluções. Se o usuário pediu para tirar um papel que ficou, diga qual e por quê.
 3. O que foi assumido e onde mudar.
 4. O resultado do QA de cada spec com merge, com os bugs, ou por que a etapa foi pulada.
 5. O que não foi verificado e como conferir.

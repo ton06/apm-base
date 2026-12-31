@@ -8,11 +8,15 @@
 
 ## Equipe
 
-Quem o usuário aceitou para este trabalho. Agente que falta entra como "a criar".
+Quem o usuário aceitou para este trabalho. Agente que falta entra como "a criar". Em trabalho com código, as quatro primeiras linhas ficam sempre: complete-as, sem apagar nenhuma. Em trabalho sem código, apague as quatro.
 
 | Quem | Por quê | Quando atua | Modelo |
 | --- | --- | --- | --- |
-| <nome> (<papel ou time-trabalho>) | <motivo> | <momento> | <modelo> |
+| <nome> (produto) | <motivo> | <momento> | <modelo> |
+| <nome> (arquitetura) | <motivo> | <momento> | <modelo> |
+| <nome> (implementação) | <motivo> | <momento> | <modelo> |
+| <nome> (revisão) | <motivo> | depois de cada implementação, antes do PR | <modelo> |
+| <nome> (<QA ou time-trabalho>) | <motivo> | <momento> | <modelo> |
 
 De fora: <papel e motivo>
 

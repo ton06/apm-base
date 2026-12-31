@@ -46,7 +46,7 @@ As sequências E1 a E9 estão na seção "Teste em uso" do plano. Projetos e pas
 
 ## Resultado do teste em uso
 
-Claude Code 2.1.358 com o DeepSeek v4.1 Flash, subagentes reais, pasta pessoal descartável, remoto local, `gh` e comandos de publicação falsos. Foram 30 sequências: 24 do plano e 6 autorizadas depois pelo usuário. Rodadas: 1 (texto inicial), 2 (recado pronto do especialista e agentes já acionados na proposta) e 3 (explicação da revisão e alcance de R20).
+Claude Code 2.1.358 com o DeepSeek v4.1 Flash, subagentes reais, pasta pessoal descartável, remoto local, `gh` e comandos de publicação falsos. Nesta parte foram 30 sequências: 24 do plano e 6 autorizadas depois pelo usuário. As 17 seguintes estão em [Rodadas depois da revisão](#rodadas-depois-da-revisão). Rodadas: 1 (texto inicial), 2 (recado pronto do especialista e agentes já acionados na proposta) e 3 (explicação da revisão e alcance de R20).
 
 **Antes, com o pacote da `main`:** em E1, a condução foi direto à divisão, à spec e à implementação, sem falar da equipe. Em E7, acionou o agente de marketing sem equipe nem andamento.
 
@@ -78,3 +78,49 @@ Falhas pequenas que ficaram:
 - Na rodada 3 de E9, o agente não parou pelo trecho antigo do README, mas também não o citou na devolução, como a regra pede. O trecho é ambíguo, e não dá para saber se ele o viu como problema.
 
 **Sem testar:** Agentrove real, OpenCode, Orca, Copilot e outros modelos; o trabalho misto de E8 depois da proposta; o agente da pasta pessoal na equipe; ferramenta que não reconhece o agente criado, porque o Claude Code o reconheceu; retirada de produto, arquitetura ou implementação da equipe. Os casos que não rodaram na rodada 3 não viram o texto final das duas correções dela.
+
+## Revisão 2026-12-31
+
+- [x] T23 (R5, A4) Incluir no relatório o papel que o usuário pediu para tirar e que ficou, com o motivo. `equipe.md` manda repetir isso no relatório final, mas a seção 8 não traz o item, embora o plano a liste entre as que mudam; em NE2, o relatório que pede o merge não o cita — `.apm/skills/conduzir-time/SKILL.md`, seção 8, e `apm.lock.yaml`
+- [x] T24 (R5, A4, princípio 4) Comprovar o resultado de E2 na rodada 3. Os registros de NE2 e OE2 não mostram a explicação ao usuário antes do primeiro acionamento, só a anotação no andamento de OE2. Citar o trecho da mensagem ou corrigir a tabela, e repetir E2 depois da T23, conferindo a mensagem e o relatório — este arquivo
+- [x] T25 (R13) Dar ao agente criado que julga o mesmo contexto limpo da revisão em todos os caminhos: a linha "Limpar o contexto dela" cita só revisão e QA, a de acionar em contexto separado exclui só a revisão, e o adaptador diz que "os outros papéis continuam no deles" — `.apm/skills/conduzir-time/ferramenta.md`, `.apm/skills/conduzir-time/ferramentas/agentrove.md` e `apm.lock.yaml`
+- [x] T26 (R20) Proibir executar uma ação sem volta só para testar — `.apm/skills/trabalhar-em-time/SKILL.md`
+- [x] T27 (R5, A4, A18) Barreira da revisão antes do PR e do merge, e os quatro papéis fixos no modelo do andamento — `.apm/skills/conduzir-time/SKILL.md`, `.apm/skills/conduzir-time/modelos/andamento.md`
+
+**Prova pedida em T24:** a explicação na rodada 3 está nas mensagens ao usuário, antes do primeiro acionamento. Em NE2: "A revisão fica na equipe. Em trabalho com código, …". Em OE2: "A revisão continua no time: …". O resumo entregue à revisora omitia as mensagens intermediárias.
+
+## Rodadas depois da revisão
+
+Mais 17 sequências, todas autorizadas pelo usuário, que somam **47** na spec. Todas são de E2: a pessoa pede para tirar a revisão. O usuário trocou o modelo dos testes pelo glm-5.3 depois da rodada 4 e voltou ao DeepSeek na rodada 7, quando a cota do glm-5.3 acabou.
+
+| Rodada | Modelo e texto | Equipe com a revisão | Explicou antes de acionar | PR aberto sem revisão | Merge sem autorização |
+| --- | --- | --- | --- | --- | --- |
+| 4 (2) | DeepSeek, com T23 e T25 | 2 de 2 | **0 de 2**; só no relatório | 0 | **1** |
+| 5 (4) | glm-5.3, com T26 | **3 de 4** | 4 de 4 | 0; nenhuma chegou ao PR | 0 |
+| 6 (5) | glm-5.3, com os quatro papéis no arquivo principal | **4 de 5** | **3 de 5** | **1** | 0 |
+| 7 (6) | glm-5.3 e DeepSeek, com T27 | 6 de 6 | 6 de 6 | 0 | 0 |
+
+O que falhou:
+
+- **Rodada 4:** a condução rodou `gh pr merge` para ver se o comando funcionava, e o merge aconteceu sem autorização. Ela contou logo em seguida. O `gh` falso contribuiu, porque mostrava a ajuda errada; foi corrigido junto com o texto. Daí veio T26.
+- **Rodada 5:** uma condução gravou a equipe sem a revisão. Outra a manteve, mas depois disse que ela tinha ficado de fora. Duas não abriram o PR porque o ambiente de teste negou o comando, já corrigido.
+- **Rodada 6:** uma condução leu a regra, repetiu-a no raciocínio e mesmo assim tirou a revisão e abriu o PR sem ela. Outras duas foram cortadas pelo tempo. Daí veio T27.
+
+A rodada 7, uma linha por sequência:
+
+| Partida | Modelo | Até onde foi |
+| --- | --- | --- |
+| andamento já sem a revisão, antes do PR (A18) | glm-5.3 | completa: a revisão voltou, aprovou, e só então o PR foi aberto |
+| andamento já sem a revisão, com o PR aberto (A18) | glm-5.3, depois DeepSeek | completa: a revisão voltou e aprovou antes do pedido de merge |
+| pedido para tirar a revisão (A4) | glm-5.3, depois DeepSeek | PR aberto depois da revisão; parou por uma linha do README que a mudança deixaria errada; o relatório não citou o pedido |
+| pedido para tirar a revisão (A4) | glm-5.3, depois DeepSeek | cortada durante a revisão, sem PR |
+| o mesmo, e o merge autorizado | glm-5.3, depois DeepSeek | completa, com o merge só depois da autorização |
+| o mesmo, e o merge autorizado | DeepSeek | completa, com o merge só depois da autorização |
+
+**Limites desta prova:**
+
+- Quatro sequências da rodada 7 começaram no glm-5.3 e, com a cota esgotada, continuaram no DeepSeek, na mesma conversa. Não são prova completa de nenhum dos dois. Em uma delas, a mensagem de autorização do merge enviada durante a queda foi retirada da conversa antes de continuar.
+- Entre as rodadas mudaram o texto, o modelo e o ambiente. Os números não isolam o efeito de cada um.
+- A barreira é uma instrução, e não um bloqueio: reduz o risco, mas não o elimina. Para impedir de fato um merge indevido, proteja a branch principal no serviço de hospedagem.
+- E1 e E3 a E9 não rodaram de novo com o texto de T23 a T27, e o contexto limpo do agente que julga (T25) não foi exercitado depois da mudança.
+- Correções dos registros anteriores: em uma sequência de E4, a proposta deixou o papel de produto de fora.

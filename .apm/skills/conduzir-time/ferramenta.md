@@ -12,9 +12,9 @@ O arquivo de uma ferramenta diz só **como** fazer. Se ele contrariar uma regra 
 
 | O time precisa de | Sem isso |
 | --- | --- |
-| Acionar um papel em contexto separado | [você assume o papel](#ferramenta-sem-subagentes), menos o de revisão |
+| Acionar um papel em contexto separado | [você assume o papel](#ferramenta-sem-subagentes), menos o de revisão e o de um agente criado que julga |
 | Continuar a subconversa de um papel | abra outra a cada tarefa |
-| Limpar o contexto dela | continue sem limpar; para a revisão e o QA, abra outra a cada julgamento |
+| Limpar o contexto dela | continue sem limpar; para a revisão, o QA e o agente criado que julga, abra outra a cada julgamento |
 | Escolher o modelo do papel | acione assim mesmo, no modelo que a ferramenta der, e anote qual foi |
 | Trocar o modelo de uma subconversa aberta | abra outra, no modelo novo |
 | Receber o resultado do papel | encerre a vez dizendo com quem está a bola e como retomar; ao voltar, confira a branch e o andamento |
@@ -27,4 +27,4 @@ A falta de um recurso não para o trabalho nem dispensa autorização ou revisã
 
 ## Ferramenta sem subagentes
 
-Só neste caso você executa as etapas, nesta conversa, assumindo cada papel pelo arquivo dele. A revisão é a exceção: ela precisa de uma conversa nova. Pare, entregue o texto pronto para colar e diga qual agente abrir.
+Só neste caso você executa as etapas, nesta conversa, assumindo cada papel pelo arquivo dele. A revisão e o agente criado que julga são a exceção: precisam de uma conversa nova. Pare, entregue o texto pronto para colar e diga qual agente abrir.

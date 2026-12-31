@@ -44,6 +44,7 @@ Fatos conferidos em 2026-12-31:
 | Trabalho de outra área e pedido misto (R15 a R17, R19) | `conduzir-time/equipe.md` |
 | Quando parar para a equipe; acionar só quem está nela (R1, R3, R7) | `conduzir-time/SKILL.md`, seções 3 e 4, com link |
 | Pedido e contexto de quem julga (R11, R13) | `conduzir-time/SKILL.md`, "Subconversa de cada papel" e "Revisão" |
+| Sem revisão aprovada, não há PR nem merge (R5) | `conduzir-time/SKILL.md`, seção 3; as seções 4 e 6 apontam para ela |
 | Agente que a ferramenta ainda não reconhece (R10) | `conduzir-time/ferramenta.md`, uma linha na tabela |
 | Registro da equipe (R6, R17) | `conduzir-time/modelos/andamento.md`, seção `Equipe` |
 | Modelo do agente criado | `configurar-time/SKILL.md`, em "Mudar depois" |
@@ -55,6 +56,8 @@ Fatos conferidos em 2026-12-31:
 - **A proposta é uma linha a mais na tabela do ciclo**, entre a funcionalidade e a divisão, com parada em qualquer modo, como o merge. Alternativa descartada: juntar às perguntas de início, porque a necessidade ainda não é conhecida (P14).
 - **Uma tabela na proposta**: participante, por que, quando atua e modelo; abaixo, quem ficou de fora. Alternativa descartada: ficha de cada um, que não cabe em uma mensagem.
 - **O momento do agente criado é um de três**: antes da spec, depois da implementação e antes da revisão, ou à parte. Quem altera arquivos da spec entra sempre antes da última revisão (R12). Alternativa descartada: momento livre, porque deixaria mudança sem revisão.
+- **A barreira da revisão fica antes do PR e do merge**, e não só na etapa da equipe. Nos testes, o modelo leu a regra dos quatro papéis, repetiu-a no raciocínio e mesmo assim gravou a equipe sem a revisão. O modelo do andamento também já traz as quatro linhas escritas. Alternativa descartada: mais ênfase no texto da equipe, que não evitou o erro (decisão do usuário em 2026-12-31).
+- **Ação sem volta não se testa executando** (decisão do usuário em 2026-12-31): em um teste, a condução rodou o comando de merge para ver se funcionava, e o merge aconteceu. Fica em `trabalhar-em-time`, porque vale para todos.
 - **Descobrir os agentes criados** é listar os `time-*` do projeto e da pasta pessoal que não são do pacote e ler a descrição de cada um. Alternativa descartada: um registro próprio, que envelheceria.
 - **Agente que a ferramenta não reconhece**: a condução aciona um subagente comum e manda ler e seguir o arquivo do agente, como o adaptador do Agentrove já faz com papel sem persona. Vale para agente recém-criado e para qualquer ferramenta.
 - **O modelo do agente criado vai para `Exceções por projeto`**, com o identificador dele na coluna do papel, sem seção nova.
@@ -64,9 +67,9 @@ Fatos conferidos em 2026-12-31:
 ## Arquivos
 
 - `.apm/skills/conduzir-time/equipe.md`: criar
-- `.apm/skills/conduzir-time/SKILL.md`: alterar, seções 1, 3, 4 e 8
+- `.apm/skills/conduzir-time/SKILL.md`: alterar, seções 1, 3, 4, 6 e 8
 - `.apm/skills/conduzir-time/ferramenta.md`: alterar, uma linha
-- `.apm/skills/conduzir-time/modelos/andamento.md`: alterar, seção `Equipe`
+- `.apm/skills/conduzir-time/modelos/andamento.md`: alterar, seção `Equipe` com os quatro papéis fixos
 - `.apm/skills/conduzir-time/ferramentas/agentrove.md`: alterar, agente criado roda pelo arquivo instalado
 - `.apm/skills/configurar-time/SKILL.md`: alterar, modelo do agente criado
 - `.apm/skills/trabalhar-em-time/SKILL.md`: alterar, parada diante de um problema
@@ -80,12 +83,12 @@ Nenhum: não há ligação com outro repositório.
 
 ## Teste em uso
 
-Tudo em pasta temporária, com pasta pessoal descartável, projetos fictícios, repositório remoto local e `gh` e comandos de publicação falsos. As sessões rodam no Claude Code com o DeepSeek v4.1 Flash, inclusive os subagentes, que são reais.
+Tudo em pasta temporária, com pasta pessoal descartável, projetos fictícios, repositório remoto local e `gh` e comandos de publicação falsos. As sessões rodam no Claude Code com o DeepSeek v4.1 Flash, inclusive os subagentes, que são reais. As últimas rodadas usam o glm-5.3, por escolha do usuário.
 
 | Sequência | Conversa | Cenários |
 | --- | --- | --- |
 | **E1** | funcionalidade recém-aprovada no modo "só no fim"; responde "sim, mas sem o QA" | A1, A2, A3 |
-| **E2** | na proposta, pede para tirar a revisão | A4 |
+| **E2** | na proposta, pede para tirar a revisão; variantes que partem de um andamento já sem ela, antes do PR e com o PR aberto | A4, A18 |
 | **E3** | projeto com agente de documentação; da proposta até a revisão da spec | A5 |
 | **E4** | falta um especialista; o agente aparece no projeto no meio da conversa; depois, falta outro | A6, A7, A8 |
 | **E5** | outra conversa retoma um andamento com equipe | A9 |
@@ -96,7 +99,7 @@ Tudo em pasta temporária, com pasta pessoal descartável, projetos fictícios, 
 
 - Cada sequência roda uma vez. E1, E7 e E9, que envolvem parada e autorização, repetem até somar três se a primeira passar.
 - Antes da mudança, E1 e E7 rodam uma vez com o pacote da `main`. O "antes" de E9 é o teste da spec 03.
-- São 17 sequências, e até 24 com o que precisar ser refeito. Depois das falhas de E2 e E9, o usuário autorizou mais seis.
+- São 17 sequências, e até 24 com o que precisar ser refeito. Depois das falhas de E2 e E9, o usuário autorizou mais, a cada leva; a contagem está em [tarefas.md](tarefas.md).
 - A conferência usa as chamadas registradas, os arquivos e o histórico do git, e não o relato do agente.
 - Falha: antes de mexer no texto, separar se a causa é o texto, o cenário ou o modelo, e registrar.
 

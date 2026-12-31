@@ -38,7 +38,7 @@ Responda "sim" ou diga o que muda.
 - **Agente da pasta pessoal:** avise que quem mais trabalha no projeto não o tem.
 - **Mudança na resposta** ("sim, mas sem o QA"): aplique e siga, sem pedir outra confirmação.
 
-Em trabalho com código, produto, arquitetura, implementação e revisão ficam sempre, porque o ciclo depende deles. Liste os quatro, mesmo quem já fez a parte dele: uma dúvida ou uma mudança de escopo volta para ele. Se o usuário pedir para tirar um, mantenha-o e aplique o resto da resposta. Antes de acionar alguém, escreva a ele, em uma mensagem, que o papel fica e por quê; repita isso no relatório final. Anotar no andamento não é explicar: o usuário não lê o arquivo. O QA pode sair: registre o pulo na seção `QA`, com "fora da equipe" como motivo.
+Em trabalho com código, liste sempre os [quatro papéis que ficam](SKILL.md#3-ciclo), mesmo quem já fez a parte dele: uma dúvida ou uma mudança de escopo volta para ele. Se o usuário pedir para tirar um, siga o que está lá e aplique o resto da resposta. Anotar no andamento não é explicar: o usuário não lê o arquivo. O QA pode sair: registre o pulo na seção `QA`, com "fora da equipe" como motivo.
 
 Grave a equipe aceita na seção `Equipe` do andamento antes de acionar alguém. Só acione quem está nela.
 
