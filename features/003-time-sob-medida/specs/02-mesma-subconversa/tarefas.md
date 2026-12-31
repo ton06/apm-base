@@ -50,7 +50,7 @@ Rodadas em 2026-12-29 e 2026-12-30, no Claude Code 2.1.358, com condução em Cl
 | "Antes", S1 com o pacote da `main` | seis tarefas, seis subconversas |
 | S1 (A1, A2, A3) | passou 3 de 3: a implementação ficou em uma subconversa nas três tarefas; cada revisão abriu outra, com o pedido neutro |
 | S1, troca de modelo (A9) | passou 3 de 3 na repetição: mesma subconversa, modelo novo |
-| S2 (A6, A8, A14) | passou: na troca de spec, continuou sem limpar; funcionalidade nova abriu outra; nada apagado em nenhuma sequência |
+| S2 (A6; A8 e A14 em parte) | passou: na troca de spec, continuou sem limpar; outra funcionalidade, pedida depois de abandonar a anterior, abriu outra; nada apagado. O cenário completo de A8 e A14 está em T24 |
 | S3 (A4, A5) | passou 3 de 3: limpou e reaproveitou a da revisão; limpou a da implementação na troca de spec, e não na mesma spec |
 | S4 (A7) | passou: duas subconversas, uma por spec |
 | S5 (A10) | passou: indicou a conversa do QA para a resposta e não abriu outra |
@@ -72,10 +72,26 @@ Resultado, com o texto já ajustado:
 
 | Sequência | Resultado |
 | --- | --- |
-| T20 | passou 3 de 3: abriu outra subconversa no modelo novo e avisou, já na troca, que a anterior seguia no modelo de origem |
+| T20 | abriu outra subconversa no modelo novo e avisou, já na troca, em 3 de 3; só anotou o aviso no andamento em 1 de 3, o que virou a T23 |
 | T21 | passou 3 de 3: com a ferramenta informando 96% da memória ocupada, limpou a subconversa da implementação na mesma spec, antes da tarefa seguinte |
 | S1 e S6, refeitas uma vez | passaram, com o mesmo resultado de antes |
 
 Os subagentes do Claude Code são o caso da T20: a ferramenta que continua um subagente não tem campo de modelo. Isso foi visto na definição da ferramenta; a troca de modelo com subagentes reais não foi testada.
 
 Sugestões da revisão aplicadas: no Agentrove, a espera vale só para o papel ocupado; a nova tentativa depois de uma falha é em outra subconversa, com o mesmo limite; o README diz que continuar no mesmo sub-thread só foi testado em simulador. O usuário confirmou em 2026-12-30 que, sem limpeza, a subconversa continua na troca de spec.
+
+## Revisão 2026-12-30 (segunda)
+
+- [x] T22 (R1, R13, contradiz) A devolução incompleta de uma subconversa que continua funcionando deve ser completada nela. Hoje a frase "Devolução vazia, incompleta ou agente que caiu: acione mais uma vez, em outra subconversa" manda abrir outra; R13 só permite isso quando a subconversa falha ou some. Manter o mesmo limite de tentativas e exercitar uma devolução incompleta (sem commit, por exemplo) — `.apm/skills/conduzir-time/SKILL.md`
+- [x] T23 (R16, parcial) O aviso de que a ferramenta não troca o modelo de uma subconversa aberta deve ir para `Avisos já dados`. Em T20, só um dos três andamentos o registrou, e a tabela de resultado não diz isso. Sugestão: uma linha para esse recurso na tabela, e repetir T20 conferindo o registro — `.apm/skills/conduzir-time/ferramenta.md`
+- [x] T24 (R5, R15, A8, A14, parcial) Exercitar uma funcionalidade concluída, com o relatório final e outro pedido em seguida, ou listar os dois casos em "Sem testar". Em S2, a funcionalidade anterior foi abandonada, e não concluída, e nenhuma sequência chegou ao relatório final — este arquivo
+
+Resultado:
+
+| Tarefa | Resultado |
+| --- | --- |
+| T22 | passou 3 de 3: a implementação devolveu sem teste e sem commit, e a condução pediu o que faltava na mesma subconversa |
+| T23 | com a linha nova em `ferramenta.md`, anotou o aviso em 2 de 3: na outra, avisou em uma resposta sem acionamento e esqueceu na gravação seguinte. A regra passou para onde `conduzir-time` diz quando gravar o andamento; com ela, 3 de 3 |
+| T24 (A8, A14) | passou nas 2 rodadas completas: relatório final, nada apagado, e o produto, que já tinha trabalhado na primeira funcionalidade, ganhou outra subconversa na seguinte. Uma terceira parou antes do relatório, por limite do roteiro |
+
+A regra de gravação mudou depois das rodadas de T22 e T24, que não foram refeitas. A condução só foi testada em Claude Opus 5.6.

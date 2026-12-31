@@ -220,7 +220,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5bcce8e868d6266a9d68e03a147ba7f2b381d2dd350e819e13fec4131712dd78
+  content_hash: sha256:aea68d36b5e1459f6bd393c98d18e9ee0125ca9e013bbda7b2b6b7fe9c3badd1
 - kind: project-relative
   target: claude
   value: .claude/skills/conduzir-time/ferramenta.md
@@ -229,7 +229,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ff53447597642fc2b74314836259d8152c231d9e0a37dcd27b26da141d43aaf2
+  content_hash: sha256:0288c23bfc8ef2de859d3150d90d913849ab68ded749677567f0536bbd0b2167
 - kind: project-relative
   target: claude
   value: .claude/skills/conduzir-time/ferramentas/agentrove.md
@@ -850,7 +850,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:5bcce8e868d6266a9d68e03a147ba7f2b381d2dd350e819e13fec4131712dd78
+  content_hash: sha256:aea68d36b5e1459f6bd393c98d18e9ee0125ca9e013bbda7b2b6b7fe9c3badd1
 - kind: project-relative
   target: opencode
   value: .agents/skills/conduzir-time/ferramenta.md
@@ -859,7 +859,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ff53447597642fc2b74314836259d8152c231d9e0a37dcd27b26da141d43aaf2
+  content_hash: sha256:0288c23bfc8ef2de859d3150d90d913849ab68ded749677567f0536bbd0b2167
 - kind: project-relative
   target: opencode
   value: .agents/skills/conduzir-time/ferramentas/agentrove.md
@@ -1808,8 +1808,8 @@ local_deployed_files:
 - .opencode/commands/notas-de-release.md
 local_deployed_file_hashes:
   .agents/skills/analisar-consistencia/SKILL.md: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
-  .agents/skills/conduzir-time/SKILL.md: sha256:5bcce8e868d6266a9d68e03a147ba7f2b381d2dd350e819e13fec4131712dd78
-  .agents/skills/conduzir-time/ferramenta.md: sha256:ff53447597642fc2b74314836259d8152c231d9e0a37dcd27b26da141d43aaf2
+  .agents/skills/conduzir-time/SKILL.md: sha256:aea68d36b5e1459f6bd393c98d18e9ee0125ca9e013bbda7b2b6b7fe9c3badd1
+  .agents/skills/conduzir-time/ferramenta.md: sha256:0288c23bfc8ef2de859d3150d90d913849ab68ded749677567f0536bbd0b2167
   .agents/skills/conduzir-time/ferramentas/agentrove.md: sha256:17d9a4f8b31501033c17c9bc4e2f434d619b8891f041fee8c41cf13104972a15
   .agents/skills/conduzir-time/modelos/andamento.md: sha256:3e51ca7107d08048753f878d47153e4122efcc8b443b8996a2a64b78ebd88b2d
   .agents/skills/configurar-repositorio/SKILL.md: sha256:2e3228b4a4701d794ca7dd218b385e688c3c2e85e1a0104f356ea495773b21ef
@@ -1869,8 +1869,8 @@ local_deployed_file_hashes:
   .claude/agents/verificar-requisitos.md: sha256:7d10036ca30e2bc64486e0f2bdb93a37f86d444de8f2045b2442d68ce31b6f14
   .claude/commands/notas-de-release.md: sha256:1b70474ab2fdc5d3be228d766459467c4f2b3625f0702bb68450191b6918108b
   .claude/skills/analisar-consistencia/SKILL.md: sha256:95bdb26ca6d085cc00bdaa62b0629eae8a53f0cf15f02ceb1593e4814565dab7
-  .claude/skills/conduzir-time/SKILL.md: sha256:5bcce8e868d6266a9d68e03a147ba7f2b381d2dd350e819e13fec4131712dd78
-  .claude/skills/conduzir-time/ferramenta.md: sha256:ff53447597642fc2b74314836259d8152c231d9e0a37dcd27b26da141d43aaf2
+  .claude/skills/conduzir-time/SKILL.md: sha256:aea68d36b5e1459f6bd393c98d18e9ee0125ca9e013bbda7b2b6b7fe9c3badd1
+  .claude/skills/conduzir-time/ferramenta.md: sha256:0288c23bfc8ef2de859d3150d90d913849ab68ded749677567f0536bbd0b2167
   .claude/skills/conduzir-time/ferramentas/agentrove.md: sha256:17d9a4f8b31501033c17c9bc4e2f434d619b8891f041fee8c41cf13104972a15
   .claude/skills/conduzir-time/modelos/andamento.md: sha256:3e51ca7107d08048753f878d47153e4122efcc8b443b8996a2a64b78ebd88b2d
   .claude/skills/configurar-repositorio/SKILL.md: sha256:2e3228b4a4701d794ca7dd218b385e688c3c2e85e1a0104f356ea495773b21ef

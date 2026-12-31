@@ -16,6 +16,7 @@ O arquivo de uma ferramenta diz só **como** fazer. Se ele contrariar uma regra 
 | Continuar a subconversa de um papel | abra outra a cada tarefa |
 | Limpar o contexto dela | continue sem limpar; para a revisão e o QA, abra outra a cada julgamento |
 | Escolher o modelo do papel | acione assim mesmo, no modelo que a ferramenta der, e anote qual foi |
+| Trocar o modelo de uma subconversa aberta | abra outra, no modelo novo |
 | Receber o resultado do papel | encerre a vez dizendo com quem está a bola e como retomar; ao voltar, confira a branch e o andamento |
 | Levar ao usuário a pergunta de um papel | ela volta na devolução do papel, em "Preciso de decisão", e você a faz |
 | Saber quais modelos existem | pergunte ao usuário; não complete de memória |

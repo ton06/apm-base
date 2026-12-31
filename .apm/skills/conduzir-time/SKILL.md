@@ -28,7 +28,7 @@ Leia também a configuração do time, como manda a skill [`configurar-time`](..
 
 ## 2. Andamento
 
-Registre tudo em `features/NNN-nome/andamento.md`, a partir de [modelos/andamento.md](modelos/andamento.md). Grave antes de acionar um papel e depois de receber a resposta. É esse arquivo que permite a outra conversa continuar, então ele vale mais que a sua memória.
+Registre tudo em `features/NNN-nome/andamento.md`, a partir de [modelos/andamento.md](modelos/andamento.md). Grave antes de acionar um papel e depois de receber a resposta. A cada gravação, inclua em `Avisos já dados` os avisos sobre a ferramenta que você deu desde a anterior, também os que saíram em uma resposta sem acionamento. É esse arquivo que permite a outra conversa continuar, então ele vale mais que a sua memória.
 
 Onde ele fica: uma spec por vez, na branch da spec. Em paralelo, só na branch `NNN-nome/funcionalidade`, inclusive as autorizações; a cópia vai para a branch do último PR logo antes do merge dele. Depois de um merge, siga [Onde registrar](#onde-registrar). Dê push junto com o trabalho, para que outra máquina também possa continuar.
 
@@ -78,7 +78,7 @@ Passe também o modelo do papel, escolhido como manda a seção "Qual modelo usa
 
 Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido. Passe também o resultado da revisão, que esse papel não viu.
 
-Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia, incompleta ou agente que caiu: acione mais uma vez, em outra subconversa; se repetir, pare e conte ao usuário.
+Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia ou incompleta: peça o que falta na mesma subconversa. Agente que caiu: acione de novo, em outra. Nos dois casos, tente só mais uma vez; se repetir, pare e conte ao usuário.
 
 ### Subconversa de cada papel
 

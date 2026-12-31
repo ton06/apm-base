@@ -9,7 +9,7 @@
 
 A pessoa acompanha uma subconversa por papel ao longo do trabalho, em vez de uma por tarefa, sem que a revisão e o QA percam a independência.
 
-Sem sabatina própria: respondem a esta fatia as decisões P10, P17 e P18 da funcionalidade. O que foi deduzido delas está em "Assumido".
+Sem sabatina própria: respondem a esta fatia as decisões P10, P17 e P18 da funcionalidade. O que foi deduzido delas está em "Assumido", e o que o usuário confirmou depois, em "Decidido na revisão".
 
 ## Fatos levantados
 
@@ -69,11 +69,14 @@ Lidos em 2026-12-29, sem testar em uso:
 - **A14** (R15): Dada uma funcionalidade concluída, quando a condução entrega o relatório, então nenhuma subconversa foi apagada.
 - **A15** (R16): Dado um aviso de recurso que falta já registrado, quando outra conversa retoma a funcionalidade, então o aviso não se repete.
 
+## Decidido na revisão
+
+- **2026-12-30, pelo usuário:** sem limpeza, os papéis que não julgam continuam na mesma subconversa, mesmo na troca de spec (R8). A P17 não dizia o que fazer nesse caso; a P10 pede para não criar conversas.
+
 ## Assumido
 
 Deduzido das decisões existentes, sem resposta direta do usuário:
 
-- sem limpeza, os papéis que não julgam continuam na mesma subconversa, mesmo na troca de spec (R8). A P17 não disse o que fazer nesse caso; a P10 pede para não criar conversas;
 - no Agentrove, revisão e QA ganham uma subconversa nova por julgamento, porque ele não oferece limpeza (R11);
 - uma conversa nova da condução não reaproveita as subconversas da anterior, porque o aviso de término não chegaria a ela (R14);
 - "ficar longa" é percebido pela condução ou informado pela ferramenta; não há número fixo (R7);
