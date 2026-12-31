@@ -28,6 +28,7 @@ Sou a <nome>, da condução. Este é o time que proponho:
 | implementação | … | … | … | … |
 | revisão | … | … | … | … |
 | QA | … | … | … | … |
+| formação | … | … | … | … |
 
 <avisos: de onde vêm as sugestões, fornecedor único, acesso negado>
 
@@ -50,6 +51,7 @@ Escolha por perfil:
 | implementação | bom em código |
 | revisão | raciocínio forte, de fornecedor diferente do da implementação |
 | QA | raciocínio forte e bom em código, de fornecedor diferente do da implementação |
+| formação | equilibrado, bom de conversa e de escrita |
 
 Diga que as sugestões vêm do perfil, e não de uma comparação de qualidade ou de custo. Escreva de modo que "sim" aceite tudo e que uma mudança caiba em uma frase. Grave só depois da resposta e mostre onde gravou.
 
@@ -109,7 +111,7 @@ Exceção sem reserva usa o reserva da ferramenta. Se a ferramenta não oferecer
 
 Um papel sem linha na configuração (recusado, ou ainda não proposto) roda com o nome sugerido no agente dele e o modelo desta conversa. Avise o usuário nesse acionamento, com o papel e o que ficou sem gravar.
 
-O modelo da condução é o da própria conversa, que um agente não consegue trocar. Se a escolha for outra, diga uma vez como abrir a conversa com ela.
+O modelo da condução e o da formação são os da própria conversa, que um agente não consegue trocar: o usuário abre a conversa com cada uma. Se a escolha for outra, diga uma vez como abrir a conversa com ela; no Claude Code, por exemplo, `claude --agent time-formacao --model <modelo>`.
 
 ## Concluído quando
 
