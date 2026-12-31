@@ -40,7 +40,7 @@ O fornecedor é o de quem fez o modelo, e não o `agent_kind`: um modelo da Anth
    - `persona` e `model_id`: os da configuração. Papel sem linha nela: não envie `persona`, e use em `model_id` o modelo desta conversa;
    - `title`: `<Nome> (<papel>): <NNN-nome>`. Acrescente a spec na revisão, no QA e quando houver specs em paralelo;
    - `prompt`: o pedido, como `conduzir-time` descreve. Sem `persona`, comece pelo nome sugerido, pelo papel e pelo caminho do agente instalado (`.claude/agents/time-<papel>.md` ou equivalente), que ele deve ler e seguir.
-4. Se outros agentes couberem no limite, acione-os também. Se um sub-thread ainda estiver trabalhando, espere o aviso dele antes de mandar outra tarefa. Depois, encerre a sua vez, dizendo quem está com a bola.
+4. Se outros agentes couberem no limite, acione-os também. Se um sub-thread ainda estiver trabalhando, espere o aviso dele antes de mandar outra tarefa para ele. Depois, encerre a sua vez, dizendo quem está com a bola.
 
 A subconversa de um papel é um sub-thread. O Agentrove não tem recurso para limpar o contexto: não mande `/clear` nem outro comando no lugar. Por isso, cada julgamento da revisão e do QA abre um sub-thread novo; os outros papéis continuam no deles. Um sub-thread não pode abrir outro: se esta conversa já for um, siga [o caminho da ferramenta sem subagentes](../ferramenta.md#ferramenta-sem-subagentes).
 

@@ -115,7 +115,7 @@ O QA só entra depois do merge e do fim do deploy. A condução o aciona; para c
 
 As tarefas de um papel continuam no mesmo sub-thread. A revisão e o QA abrem um a cada julgamento, porque o Agentrove não limpa o contexto e eles precisam começar do zero. Converse só com a condução. Agentes do Claude e do Codex rodam ali com permissão total de execução. Os do OpenCode pedem autorização para parte dos comandos, e a condução libera só o que já cabe na tarefa. Em todos, merge, tag, release e exclusão dependem da sua autorização por regra do time, e não por um bloqueio da ferramenta: proteja a branch principal se quiser essa garantia.
 
-Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
+Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de três fornecedores: uma funcionalidade pequena, do pedido ao merge, um agente por vez. Specs em paralelo e a continuação das tarefas no mesmo sub-thread só foram testadas em um Agentrove simulado. O QA (Alice) e o ciclo pós-deploy foram exercitados em um Agentrove simulado, com `gh` e deploy falsos; o Agentrove real, o Claude Code e o Copilot não foram testados.
 
 **Um papel só:** abra uma conversa com ele, por exemplo `claude --agent time-revisao`. Chame a revisão sempre em uma conversa nova, para ela não carregar o raciocínio de quem implementou. No Copilot, os papéis são instalados, mas ainda não foram testados.
 

@@ -78,7 +78,7 @@ Passe também o modelo do papel, escolhido como manda a seção "Qual modelo usa
 
 Na etapa de PR, peça com todas as letras para **abrir** o PR: `descrever-pr` só o cria a pedido. Passe também o resultado da revisão, que esse papel não viu.
 
-Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia, incompleta ou agente que caiu: acione mais uma vez; se repetir, pare e conte ao usuário.
+Leia a devolução e confira o básico antes de seguir: o arquivo existe, o commit está na branch. Devolução vazia, incompleta ou agente que caiu: acione mais uma vez, em outra subconversa; se repetir, pare e conte ao usuário.
 
 ### Subconversa de cada papel
 
@@ -94,7 +94,7 @@ Cada papel tem uma subconversa por funcionalidade, e as tarefas seguintes dele v
 - **Limpar** é usar um recurso próprio da ferramenta. Pedir ao papel que esqueça, ou mandar um comando sem garantia de efeito, não conta.
 - **Resposta no meio de um julgamento** vai para a mesma subconversa: ele ainda não terminou.
 - **Modelo trocado:** continue na mesma, com o modelo novo. Se a ferramenta não deixar, abra outra e avise.
-- **Não dá para continuar** (a ferramenta não permite, a subconversa falhou ou sumiu): abra outra, avise e siga.
+- **Não dá para continuar** (a ferramenta não permite, a subconversa falhou ou sumiu): abra outra, avise e siga. Tarefa que falhou conta para o limite de tentativas acima.
 - **Ao retomar em outra conversa sua:** abra subconversas novas, a partir do andamento. Os avisos das antigas não chegariam aqui.
 
 Subconversa é dado do usuário: não a apague sem autorização. O identificador dela não vai para o git.

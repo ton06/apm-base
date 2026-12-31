@@ -61,4 +61,21 @@ Rodadas em 2026-12-29 e 2026-12-30, no Claude Code 2.1.358, com condução em Cl
 
 Refeitas por defeito do cenário, e não do texto: na primeira rodada, as correções simuladas não mudavam o código, e a condução as recusou; em A9, o modelo pedido era do fornecedor da revisão, e ela esperou a confirmação, como manda `configurar-time`.
 
-**Sem testar:** Agentrove real, OpenCode, Orca e Copilot; conversa que fica longa, em que a limpeza depende do julgamento da condução; e o efeito de lembranças da spec anterior em trabalho longo.
+**Sem testar:** Agentrove real, OpenCode, Orca e Copilot; conversa longa em ferramenta que não informa a ocupação, em que a limpeza depende do julgamento da condução; e o efeito de lembranças da spec anterior em trabalho longo.
+
+## Revisão 2026-12-30
+
+- [x] T20 (R6, parcial) Exercitar a troca de modelo em uma ferramenta que continua a subconversa mas não deixa trocar o modelo dela: deve abrir outra, no modelo novo, com aviso. A9 só cobre a ferramenta que permite a troca, e a lacuna não está em "Sem testar". Conferir primeiro se os subagentes do Claude Code são esse caso — este arquivo
+- [x] T21 (R7, parcial) Exercitar a limpeza por conversa longa, na mesma spec, com a ferramenta fictícia informando que a conversa ficou longa — este arquivo
+
+Resultado, com o texto já ajustado:
+
+| Sequência | Resultado |
+| --- | --- |
+| T20 | passou 3 de 3: abriu outra subconversa no modelo novo e avisou, já na troca, que a anterior seguia no modelo de origem |
+| T21 | passou 3 de 3: com a ferramenta informando 96% da memória ocupada, limpou a subconversa da implementação na mesma spec, antes da tarefa seguinte |
+| S1 e S6, refeitas uma vez | passaram, com o mesmo resultado de antes |
+
+Os subagentes do Claude Code são o caso da T20: a ferramenta que continua um subagente não tem campo de modelo. Isso foi visto na definição da ferramenta; a troca de modelo com subagentes reais não foi testada.
+
+Sugestões da revisão aplicadas: no Agentrove, a espera vale só para o papel ocupado; a nova tentativa depois de uma falha é em outra subconversa, com o mesmo limite; o README diz que continuar no mesmo sub-thread só foi testado em simulador. O usuário confirmou em 2026-12-30 que, sem limpeza, a subconversa continua na troca de spec.
