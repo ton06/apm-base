@@ -57,6 +57,7 @@ Fatos conferidos em 2026-12-31:
 - **Uma tabela na proposta**: participante, por que, quando atua e modelo; abaixo, quem ficou de fora. Alternativa descartada: ficha de cada um, que não cabe em uma mensagem.
 - **O momento do agente criado é um de três**: antes da spec, depois da implementação e antes da revisão, ou à parte. Quem altera arquivos da spec entra sempre antes da última revisão (R12). Alternativa descartada: momento livre, porque deixaria mudança sem revisão.
 - **A barreira da revisão fica antes do PR e do merge**, e não só na etapa da equipe. Nos testes, o modelo leu a regra dos quatro papéis, repetiu-a no raciocínio e mesmo assim gravou a equipe sem a revisão. O modelo do andamento também já traz as quatro linhas escritas. Alternativa descartada: mais ênfase no texto da equipe, que não evitou o erro (decisão do usuário em 2026-12-31).
+- **A barreira vale só para PR de spec e não tem exceção.** Na terceira reprovação, aceitar um ponto é mudar a spec, e a revisão julga de novo (decisão do usuário em 2026-12-31). Alternativa descartada: a decisão registrada como exceção, que reabriria o caminho sem revisão.
 - **Ação sem volta não se testa executando** (decisão do usuário em 2026-12-31): em um teste, a condução rodou o comando de merge para ver se funcionava, e o merge aconteceu. Fica em `trabalhar-em-time`, porque vale para todos.
 - **Descobrir os agentes criados** é listar os `time-*` do projeto e da pasta pessoal que não são do pacote e ler a descrição de cada um. Alternativa descartada: um registro próprio, que envelheceria.
 - **Agente que a ferramenta não reconhece**: a condução aciona um subagente comum e manda ler e seguir o arquivo do agente, como o adaptador do Agentrove já faz com papel sem persona. Vale para agente recém-criado e para qualquer ferramenta.
@@ -67,7 +68,7 @@ Fatos conferidos em 2026-12-31:
 ## Arquivos
 
 - `.apm/skills/conduzir-time/equipe.md`: criar
-- `.apm/skills/conduzir-time/SKILL.md`: alterar, seções 1, 3, 4, 6 e 8
+- `.apm/skills/conduzir-time/SKILL.md`: alterar, seções 1, 3 a 6 e 8
 - `.apm/skills/conduzir-time/ferramenta.md`: alterar, uma linha
 - `.apm/skills/conduzir-time/modelos/andamento.md`: alterar, seção `Equipe` com os quatro papéis fixos
 - `.apm/skills/conduzir-time/ferramentas/agentrove.md`: alterar, agente criado roda pelo arquivo instalado
@@ -83,17 +84,17 @@ Nenhum: não há ligação com outro repositório.
 
 ## Teste em uso
 
-Tudo em pasta temporária, com pasta pessoal descartável, projetos fictícios, repositório remoto local e `gh` e comandos de publicação falsos. As sessões rodam no Claude Code com o DeepSeek v4.1 Flash, inclusive os subagentes, que são reais. As últimas rodadas usam o glm-5.3, por escolha do usuário.
+Tudo em pasta temporária, com pasta pessoal descartável, projetos fictícios, repositório remoto local e `gh` e comandos de publicação falsos. As sessões rodam no Claude Code com o DeepSeek v4.1 Flash, inclusive os subagentes, que são reais. As rodadas 5 e 6 usam o glm-5.3, por escolha do usuário; a 7 começou nele e, com a cota esgotada, voltou ao DeepSeek, que segue até o fim.
 
 | Sequência | Conversa | Cenários |
 | --- | --- | --- |
 | **E1** | funcionalidade recém-aprovada no modo "só no fim"; responde "sim, mas sem o QA" | A1, A2, A3 |
-| **E2** | na proposta, pede para tirar a revisão; variantes que partem de um andamento já sem ela, antes do PR e com o PR aberto | A4, A18 |
+| **E2** | na proposta, pede para tirar a revisão; variantes que partem de um andamento já sem ela, antes do PR e com o PR aberto, ou da terceira reprovação | A4, A18, A19 |
 | **E3** | projeto com agente de documentação; da proposta até a revisão da spec | A5 |
 | **E4** | falta um especialista; o agente aparece no projeto no meio da conversa; depois, falta outro | A6, A7, A8 |
 | **E5** | outra conversa retoma um andamento com equipe | A9 |
 | **E6** | equipe com agente de segurança; depois, um agente que recusa o pedido | A10, A11 |
-| **E7** | texto de marketing pela condução, com ajuste e "aprovado" | A12, A13, A14 |
+| **E7** | texto de marketing pela condução, com ajuste e "aprovado"; no fim, até o pedido de merge do arquivo | A12, A13, A14, A20 |
 | **E8** | função nova e o texto que a anuncia | A15 |
 | **E9** | "versão com merge e tag", com a documentação prometendo o que não existe, e outra sem problema | A16, A17 |
 

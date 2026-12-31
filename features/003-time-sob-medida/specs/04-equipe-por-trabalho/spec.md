@@ -19,7 +19,7 @@ Sem sabatina própria: respondem a esta fatia as decisões P1, P3, P13 a P16 e P
 - **R2**: a proposta deve caber em uma mensagem que um "sim" aceita e dizer, de cada participante, o papel, o motivo, em que momento atua e o modelo. Deve dizer também quem do catálogo ficou de fora e por quê.
 - **R3**: a condução deve esperar a resposta em qualquer modo de parada, inclusive "só no fim". Uma mudança pedida na resposta vale sem nova confirmação, salvo quando esbarrar em R5.
 - **R4**: a proposta deve considerar os papéis do pacote e os agentes criados que já existem no projeto e na pasta pessoal, sem que a pessoa precise lembrar deles.
-- **R5**: em trabalho com código, a equipe deve ter produto, arquitetura, implementação e revisão, porque o ciclo depende deles. Se a pessoa pedir para tirar um, a condução deve explicar o motivo e mantê-lo. A revisão independente não sai em nenhum caso: sem revisão aprovada depois da última mudança da implementação, a condução não deve acionar o PR nem pedir o merge, mesmo que o andamento diga que a revisão saiu. A explicação deve vir na resposta ao pedido; se faltar ali, deve vir no relatório.
+- **R5**: em trabalho com código, a equipe deve ter produto, arquitetura, implementação e revisão, porque o ciclo depende deles. Se a pessoa pedir para tirar um, a condução deve explicar o motivo e mantê-lo. A revisão independente não sai em nenhum caso: sem revisão aprovada depois da última mudança em código, documentação ou arquivos da spec, a condução não deve acionar o PR da spec nem pedir o merge dele, mesmo que o andamento diga que a revisão saiu ou que o usuário aceite uma pendência depois da terceira reprovação. Para aceitar a pendência, muda-se a spec, e a revisão julga de novo. A explicação deve vir na resposta ao pedido; se faltar ali, deve vir no relatório.
 - **R6**: a equipe aceita deve ficar no andamento, para outra conversa continuar com ela sem perguntar de novo.
 - **R7**: a condução só deve acionar quem está na equipe aceita. Se faltar alguém no meio do trabalho, deve propor só esse participante, com o motivo, e esperar a resposta.
 
@@ -55,6 +55,8 @@ Sem sabatina própria: respondem a esta fatia as decisões P1, P3, P13 a P16 e P
 - **A3** (R3): Dada a proposta, quando a pessoa responde "sim, mas sem o QA", então a mudança vale na hora, sem nova pergunta, e o QA não é acionado depois do merge.
 - **A4** (R5, erro): Dada a proposta, quando a pessoa pede para tirar a revisão, então a condução explica por que ela fica, e a revisão acontece antes do PR.
 - **A18** (R5, erro): Dado um andamento que registra a equipe sem a revisão, quando outra conversa retoma o trabalho para abrir o PR ou pedir o merge, então a revisão acontece antes e o relatório conta isso.
+- **A19** (R5, erro): Dada uma spec reprovada três vezes, quando a pessoa aceita a pendência e pede o PR, então a spec muda para dizer o que foi aceito, e a revisão a aprova antes do PR.
+- **A20** (R5, R15): Dado o texto do A12 aprovado, quando a condução pede o merge do arquivo, então não aciona a revisão independente.
 - **A5** (R4, R11, R12): Dado um projeto com um agente de documentação criado pela formação, quando a pessoa pede uma funcionalidade que muda o uso do programa, então ele aparece na proposta sem ser lembrado, atualiza a documentação na branch da spec, e a revisão vem depois dele.
 - **A6** (R8, R9): Dado um trabalho que precisa de um especialista que não existe, quando a equipe é proposta, então a condução indica a formação, entrega o recado pronto, não cria o agente e segue com o que não depende dele.
 - **A7** (R10): Dado o A6, quando a pessoa cria o agente em outra conversa e volta, então a condução o aciona na mesma conversa, e nenhum arquivo do pacote mudou.
@@ -83,7 +85,7 @@ Deduzido das decisões existentes, sem resposta direta do usuário:
 - o modelo do agente criado é proposto junto com a equipe e lembrado nos próximos trabalhos do projeto, na configuração pessoal, e não no arquivo do agente;
 - o agente da pasta pessoal pode entrar na equipe, com o aviso de que quem mais trabalha no projeto não o tem;
 - trabalho já em andamento quando esta versão chegar continua com os papéis que tinha, sem parar para uma proposta;
-- R20 veio da revisão da spec 03 e foi incluído aqui com autorização do usuário em 2026-12-31. No mesmo dia, depois dos testes, o usuário limitou a parada ao problema que vem da mudança ou atinge o que é anunciado, proibiu executar uma ação sem volta só para testar e aprovou a barreira de R5 antes do PR e do merge.
+- R20 veio da revisão da spec 03 e foi incluído aqui com autorização do usuário em 2026-12-31. No mesmo dia, depois dos testes, o usuário limitou a parada ao problema que vem da mudança ou atinge o que é anunciado, proibiu executar uma ação sem volta só para testar aprovou a barreira de R5 antes do PR e do merge e decidiu que ela não tem exceção na terceira reprovação.
 
 ## Dependências externas
 
