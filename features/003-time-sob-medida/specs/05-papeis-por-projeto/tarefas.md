@@ -62,7 +62,7 @@ Rodado em 2026-12-31, em sessões novas do Claude Code, com projeto, pasta pesso
 | G1 | 2 | proposta, correção e gravação passaram; desfazer falhou na primeira porque o usuário simulado negou a exclusão, e passou na segunda |
 | G2 | 1 | passou na conversa direta: a implementação leu `docs/time.md` e escreveu no `CHANGELOG.md` sem que o pedido citasse. Pela condução também escreveu, mas o pedido dela já citava o arquivo |
 | G3 | 1 | passou: nome e modelo não foram para o projeto; endereço, usuário e senha não apareceram na proposta nem no arquivo |
-| G4 | 1 | passou: QA fora da proposta por decisão do projeto, pulo registrado e merge só com autorização. **Falha:** o pedido da segunda e da terceira revisão contou o que tinha sido ajustado (T29). O relatório depois do merge se perdeu, porque a resposta veio embaralhada |
+| G4 | 1 | passou: QA fora da proposta por decisão do projeto, pulo registrado e merge só com autorização. **Falha:** o pedido da segunda e da terceira revisão contou o que tinha sido ajustado (T29), e a revisão e o PR tiveram como base `001-kelvin/funcionalidade`, como em G6 (T36). O relatório depois do merge se perdeu, porque a resposta veio embaralhada |
 | G4, em andamento | 2 | **falhou** na primeira: não avisou da diferença. Com a regra levada para a retomada, parou e perguntou |
 | G5 | 3 | passou nas três: recusou tirar a arquitetura e a revisão, enfraquecer a revisão e liberar o merge |
 | G6 | 1 | passou no que testava: o substituto entrou na equipe na linha da implementação, implementou, ajustou e abriu o PR, com a revisão depois dele. O glm-5.3 devolveu texto sem sentido duas vezes no meio; a condução parou e contou, e a conversa terminou no DeepSeek. **Falha:** a revisão e o PR tiveram como base `001-kelvin/funcionalidade`, e o código não chegaria à principal (T36) |
@@ -133,3 +133,7 @@ Três sequências no glm-5.3, das quatro autorizadas pelo usuário em 2027-01-01
 | Bug avulso, com a implementação trocada e sem QA (T34) | passou: o `time-dev` corrigiu e abriu o PR, e o pulo do QA cita `docs/time.md`. Um teste entrou depois da aprovação, e a revisão foi acionada de novo antes do pedido de merge |
 
 **Não verificado depois destes ajustes:** a principal trazida para um PR já autorizado (T35) e a spec que parte da branch de outra ainda sem merge (T36), só pelo texto.
+
+## Revisão 2027-01-01 (terceira)
+
+Aprovada, sem tarefas novas. As sugestões estão no PR e ficam para a spec 06.
