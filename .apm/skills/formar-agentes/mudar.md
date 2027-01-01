@@ -74,6 +74,8 @@ Mostre o que deixa de valer e o que volta. Com o "sim", retire a seção. Era a 
 - se ele substitui um papel: o do pacote volta a valer, e a seção sai de `docs/time.md` junto;
 - se está em um trabalho em andamento: a condução vai propor outro.
 
+Peça a autorização em uma mensagem só sobre a remoção. Um "sim" a uma pergunta que também oferecia manter ou mudar o agente não autoriza: pergunte de novo.
+
 Autorizado, apague só esses arquivos e rode `apm install`, que retira a cópia implantada. Confira que ela saiu.
 
 ## Entregue

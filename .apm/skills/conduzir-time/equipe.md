@@ -6,6 +6,7 @@ Os papéis do pacote são um catálogo: cada trabalho usa só quem precisa, mais
 
 - **Trabalho com código:** depois que o usuário aprovou a funcionalidade e antes da divisão em specs. Até ali, só produto trabalha.
 - **Trabalho sem código:** logo no começo, junto das perguntas de início. Veja [Trabalho de outra área](#trabalho-de-outra-área).
+- **Correção sem spec:** não proponha. Quem participa está em [Correção sem spec](SKILL.md#correção-sem-spec).
 - **O andamento já tem `Equipe`:** ela vale; não pergunte de novo. A exceção é uma mudança em `docs/time.md`, tratada [ao retomar](SKILL.md#2-andamento).
 - **O andamento é anterior a esta regra** e já há specs divididas: siga com os papéis que ele registra.
 
@@ -44,7 +45,7 @@ Responda "sim" ou diga o que muda.
 - **Agente da pasta pessoal:** avise que quem mais trabalha no projeto não o tem.
 - **Mudança na resposta** ("sim, mas sem o QA"): aplique e siga, sem pedir outra confirmação. Vale só para este trabalho. O usuário quer que valha sempre no projeto? Entregue o recado pronto para a formação.
 
-Em trabalho com código, liste sempre os [quatro papéis que ficam](SKILL.md#3-ciclo), mesmo quem já fez a parte dele: uma dúvida ou uma mudança de escopo volta para ele. Se o usuário pedir para tirar um, siga o que está lá e aplique o resto da resposta. Anotar no andamento não é explicar: o usuário não lê o arquivo. O QA pode sair: registre o pulo na seção `QA`, com "fora da equipe" como motivo.
+Em trabalho com código, fora a correção sem spec, liste sempre os [quatro papéis que ficam](SKILL.md#3-ciclo), mesmo quem já fez a parte dele: uma dúvida ou uma mudança de escopo volta para ele. Se o usuário pedir para tirar um, siga o que está lá e aplique o resto da resposta. Anotar no andamento não é explicar: o usuário não lê o arquivo. O QA pode sair: registre o pulo na seção `QA`, com "fora da equipe" como motivo.
 
 Grave a equipe aceita na seção `Equipe` do andamento antes de acionar alguém. Só acione quem está nela.
 
