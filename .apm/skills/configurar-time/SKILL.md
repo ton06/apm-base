@@ -66,13 +66,13 @@ Com o arquivo, faça o que foi pedido e altere só o campo citado. Confirme em u
 - **Nome:** vale em todo lugar. Dois papéis com o mesmo nome confundem: avise.
 - **Modelo ou reserva:** confira se a ferramenta o oferece. Se não oferecer, diga e mostre os parecidos em vez de gravar. Vale para a ferramenta em uso, em todos os projetos.
 - **Personalidade:** só a da condução; veja a seção dela.
-- **"Só neste projeto":** grave em `Exceções por projeto`.
-- **Agente criado para o projeto:** o modelo aceito na proposta de equipe vai para `Exceções por projeto`, com o identificador dele (`time-<trabalho>`) na coluna do papel. Ele não entra em `Nomes` nem conta como papel que falta.
+- **"Só neste projeto":** modelo e reserva vão para `Exceções por projeto`. O nome é um só em todos os projetos: diga isso e pergunte se troca em todos. Mudar o que um papel faz, ou tirá-lo do projeto, é da formação: entregue o recado pronto.
+- **Agente criado para o projeto**, inclusive o que substitui um papel: o modelo aceito na proposta de equipe vai para `Exceções por projeto`, com o identificador dele (`time-<trabalho>`) na coluna do papel. Ele não entra em `Nomes` nem conta como papel que falta.
 - **"Só nesta funcionalidade":** não mexa neste arquivo. Registre em `Decisões do usuário`, no `andamento.md` da funcionalidade.
 
 ## Papel que falta
 
-Um papel falta quando não tem nome em `Nomes` ou não tem modelo na seção da ferramenta em uso. O que já estiver gravado fica como está: não pergunte de novo por ele.
+Um papel falta quando não tem nome em `Nomes` ou não tem modelo na seção da ferramenta em uso. O que já estiver gravado fica como está: não pergunte de novo por ele. Papel que `docs/time.md` tirou ou trocou não falta neste projeto.
 
 - **No começo ou na retomada de um trabalho:** junte a proposta só do que falta à mensagem das perguntas de início de `conduzir-time`, em vez de tratá-la numa mensagem à parte. Antes da resposta, não acione nem registre ninguém.
 - **Ao ver, mudar ou atualizar o time:** se o usuário perguntar quem está no time ou pedir para mudar ou atualizar, mostre o que muda e proponha também o que falta, do mesmo jeito.

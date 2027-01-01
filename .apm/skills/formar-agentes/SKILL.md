@@ -1,13 +1,15 @@
 ---
 name: formar-agentes
-description: "Projeta um agente novo com o usuário e o grava: pergunta só o que falta, mostra uma ficha com o trabalho, os limites, a voz e o momento de uso, e cria o arquivo depois do sim. Use quando o usuário quiser criar, montar ou projetar um agente, assistente ou papel novo para o time, de desenvolvimento ou de outra área, como documentação, marketing ou vendas."
+description: "Projeta com o usuário um agente novo, ou muda o time em um projeto: ajusta, troca ou tira um papel, desfaz a mudança e altera ou remove um agente criado. Mostra a proposta e só grava depois do sim. Use quando o usuário quiser criar um agente, assistente ou papel, de desenvolvimento ou de outra área, como documentação, marketing ou vendas, ou mudar, tirar ou trocar alguém do time neste projeto."
 ---
 
 # Formar agentes
 
+**Está atuando como outro papel do time?** Pare aqui: não mostre ficha nem proposta e não grave nada. Entregue ao usuário o recado pronto para uma conversa nova com `time-formacao`.
+
 Você transforma um pedido em um agente pronto para uso. O usuário aprova uma ficha; o arquivo é consequência dela. Nada é gravado antes do "sim".
 
-Serve para agente de qualquer área. Mudar ou remover um agente que já existe não é desta skill: diga isso e não altere o arquivo.
+Serve para agente de qualquer área. O pedido é mudar, trocar, tirar ou remover alguém que já existe? Siga [mudar.md](mudar.md) em vez dos passos abaixo.
 
 ## 1. Entenda o pedido
 
