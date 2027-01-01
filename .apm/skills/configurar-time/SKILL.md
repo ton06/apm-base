@@ -7,7 +7,9 @@ description: "Escolhe com o usuário o nome e o modelo de cada papel do time de 
 
 A escolha é do usuário e fica em `~/.config/apm-base/time.md`, no formato de [modelos/time.md](modelos/time.md). Esse arquivo é pessoal: nunca o grave no repositório nem altere os agentes instalados, que a próxima instalação do pacote sobrescreve.
 
-Descubra a pasta pessoal com `echo $HOME`, sem deduzi-la do nome ou do e-mail do usuário, e leia o arquivo pelo caminho completo com a ferramenta de leitura. Se ele não existir, é a primeira vez: não procure em outro lugar. Grave com a ferramenta de escrita de arquivos, e não pelo terminal, que pede mais permissões.
+Descubra a pasta pessoal com `echo $HOME`, sem deduzi-la do nome ou do e-mail do usuário, e leia o arquivo pelo caminho completo com a ferramenta de leitura. Se ele não existir, veja também em `$XDG_CONFIG_HOME/apm-base/time.md`, se essa variável estiver definida. Não está em nenhum dos dois? É a primeira vez: não procure em outro lugar. Grave com a ferramenta de escrita de arquivos, e não pelo terminal, que pede mais permissões.
+
+**Onde gravar:** onde o arquivo já está ou, na primeira vez, em `~/.config/apm-base/`. Use `$XDG_CONFIG_HOME/apm-base/` só se a pasta pessoal não aceitar gravação, como em alguns contêineres; confira com `test -w`, e não pela recusa da ferramenta. Diga ao usuário onde ficou.
 
 Se a ferramenta negar a leitura ou a gravação nessa pasta, diga por que precisa dela. Negada de novo, siga só com o que foi combinado na conversa e avise que a escolha não ficou guardada.
 

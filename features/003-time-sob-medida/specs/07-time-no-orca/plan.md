@@ -28,7 +28,7 @@ O que o Orca oferece, conferido na documentação, no código e na ajuda dos com
 | Continuar a conversa dele | `orchestration send --to dispatch:<id>`, que reabre um trabalhador já fechado |
 | Limpar o contexto | não há comando para isso |
 | Receber o resultado | o Orca acorda a condução com a entrega, uma pergunta ou a parada |
-| Responder uma pergunta | `orchestration reply` |
+| Responder uma pergunta | o papel a devolve no `worker_done`, e a resposta volta por `orchestration send`; `orchestration reply` só para um `ask` que o time já sabe responder (mudou no ensaio, aceito pelo usuário em 2027-01-01) |
 | Saber os modelos | `agent models` |
 | Espaço por spec | `worktree create`, com `--branch` e `--base-branch` |
 

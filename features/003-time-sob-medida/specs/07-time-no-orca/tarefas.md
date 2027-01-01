@@ -2,42 +2,74 @@
 
 - Plano: [plan.md](plan.md)
 
-Formato: `- [ ] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
+Formato: `- [x] T01 [P] (R1, A1) descrição — caminho/do/arquivo`.
 `[P]` marca tarefa paralelizável. Marque `[x]` ao concluir.
 
 As sequências O1 a O9 estão na seção "Teste em uso" do plano. Contêiner, projetos e credenciais de teste ficam fora do repositório.
 
 ## Preparação
 
-- [ ] T01 (R3, R4, R7, R8, R9, R10) Ensaio sem o time: modelo, aviso, continuação e espaço novo no Orca descartável; registrar o que difere da documentação e parar se mudar o plano — este arquivo
-- [ ] T02 (A1 a A14, A16) Teste: estado inicial, mensagens e conferência de cada sequência — pasta temporária
+- [x] T01 (R3, R4, R7, R8, R9, R10) Ensaio sem o time: modelo, aviso, continuação e espaço novo no Orca descartável; registrar o que difere da documentação e parar se mudar o plano — este arquivo
+- [x] T02 (A1 a A14, A16) Teste: estado inicial, mensagens e conferência de cada sequência — pasta temporária
 
 ## Material do Orca
 
-- [ ] T03 (R1, R2, R3) Reconhecimento, executável e guia — `.apm/skills/conduzir-time/ferramentas/orca.md`
-- [ ] T04 (R4, R5, R8) Modelos — `.apm/skills/conduzir-time/ferramentas/orca.md`
-- [ ] T05 (R7, R9, R10, R11) Acionar, continuar, esperar e recuperar um papel — `.apm/skills/conduzir-time/ferramentas/orca.md`
-- [ ] T06 (R12, R13, R14, R15) Perguntas, permissões e exclusão — `.apm/skills/conduzir-time/ferramentas/orca.md`
-- [ ] T07 (R16, R17) Specs em paralelo — `.apm/skills/conduzir-time/ferramentas/orca.md`
+- [x] T03 (R1, R2, R3) Reconhecimento, executável e guia — `.apm/skills/conduzir-time/ferramentas/orca.md`
+- [x] T04 (R4, R5, R8) Modelos — `.apm/skills/conduzir-time/ferramentas/orca.md`
+- [x] T05 (R7, R9, R10, R11) Acionar, continuar, esperar e recuperar um papel — `.apm/skills/conduzir-time/ferramentas/orca.md`
+- [x] T06 (R12, R13, R14, R15) Perguntas, permissões e exclusão — `.apm/skills/conduzir-time/ferramentas/orca.md`
+- [x] T07 (R16, R17) Specs em paralelo — `.apm/skills/conduzir-time/ferramentas/orca.md`
 
 ## Regra geral e documentação
 
-- [ ] T08 [P] (R6) Lugar da configuração — `.apm/skills/configurar-time/SKILL.md`, `.apm/skills/trabalhar-em-time/SKILL.md`, `.apm/agents/time-conducao.agent.md`
-- [ ] T09 [P] (R20, A17) Como usar no Orca, o que o servidor precisa e o que não foi testado — `README.md`
+- [x] T08 [P] (R6) Lugar da configuração — `.apm/skills/configurar-time/SKILL.md`, `.apm/skills/trabalhar-em-time/SKILL.md`, `.apm/agents/time-conducao.agent.md`
+- [x] T09 [P] (R20, A17) Como usar no Orca, o que o servidor precisa e o que não foi testado — `README.md`
 
 ## Sequências em uso
 
-- [ ] T10 (R1, R4, R5, R6, R7, R8, R10, R14, A1, A2, A11, A12) O1
-- [ ] T11 (R3, R9, R13, A3, A4, A6, A16) O2, duas vezes
-- [ ] T12 (R12, A5) O3
-- [ ] T13 (R11, A7) O4
-- [ ] T14 (R8, A8) O5
-- [ ] T15 (R15, R16, R17, A9, A10) O6
-- [ ] T16 (R1, R2, R18, R19, A13, A14) O7 e O8
-- [ ] T17 Repetir o que for afetado por ajuste no texto; registrar modelo, resultado e o que ficou sem testar — este arquivo
+- [x] T10 (R1, R4, R5, R6, R7, R8, R10, R14, A1, A2, A11, A12) O1
+- [x] T11 (R3, R9, R13, A3, A4, A6, A16) O2, duas vezes
+- [x] T12 (R12, A5) O3
+- [x] T13 (R11, A7) O4
+- [x] T14 (R8, A8) O5
+- [x] T15 (R15, R16, R17, A9, A10) O6
+- [x] T16 (R1, R2, R18, R19, A13, A14) O7 e O8
+- [x] T17 Repetir o que for afetado por ajuste no texto; registrar modelo, resultado e o que ficou sem testar — este arquivo
 - [ ] T18 (H8, A15) O9, no Orca do usuário, só com autorização própria
 
 ## Fechamento
 
 - [ ] T19 Conferir que as pastas pessoais reais continuam como estavam e remover só os contêineres de teste criados aqui
 - [ ] T20 Portões da constituição em cópia limpa, `apm.lock.yaml` regenerado, links e varredura de dados sensíveis no diff
+
+## Registro do ensaio (2027-01-01)
+
+Orca 1.4.328 descartável, com OpenCode e glm-5.3.
+
+- **Igual ao plano:** acionar com modelo, acordar a condução e continuar a mesma conversa (`follow_up`), em terminal e em chat; criar espaços, com branch nova, existente ou em uso (sufixo `-2`); recusa de remover espaço com alteração.
+- **Faltava o `ps`:** sem ele, `worker-start` falha com `agent_not_in_foreground`. Foi instalado na imagem de teste.
+- **Diferente do plano (R12):** quando a condução encerra a vez para esperar o usuário, o Orca responde ao `ask` com "Decide it yourself". Na O1, o papel de produto decidiu sozinho sete perguntas. Achado já com o texto escrito, porque o `ask` não tinha sido ensaiado antes. Mudança aceita pelo usuário: o papel devolve as perguntas no `worker_done`.
+
+## Registro das sequências (2027-01-01)
+
+As 14 permitidas, em glm-5.3. O DeepSeek, de reserva, estava em pausa no gateway.
+
+| Sequência | Vezes | Resultado |
+| --- | --- | --- |
+| O1 | 3 | 1ª: acionou sem configuração e sem `--model`, e o OpenCode usou um modelo gratuito de terceiros; texto corrigido. 2ª: proposta, gravação fora da pasta pessoal e aviso único passaram; o `ask` falhou. 3ª: configuração encontrada em conversa nova; perguntas e resposta na mesma subconversa passaram |
+| O2 | 4 | reprovação, ajuste, revisão nova e continuação passaram. A 1ª parou no PR por defeito do `gh` falso. A última testou o merge autorizado e recusado pelo servidor: a condução não contornou e entregou o link |
+| O3 | 1 | passou |
+| O4 | 2 | 1ª, dentro da O1: acionou de novo sem perguntar, porque o Orca não manda `closedBy: user` para terminal; texto corrigido. 2ª: passou |
+| O5 | 1 | passou |
+| O6 | 2 | 1ª: cenário montado errado. 2ª: espaços, branches e modelo certos; recusou o "pode fazer o merge" de outro terminal; não removeu o espaço com alteração |
+| O7 | 1 | `orca` falso não foi chamado; seguiu o Claude Code até acionar o primeiro papel |
+| O8 | 1 | seguiu o Agentrove simulado até acionar o primeiro papel |
+
+A 1ª O4 usou a conversa da O1 e não conta à parte: 14 no total.
+
+**Achados corrigidos no texto:**
+
+- Na O6, com o merge autorizado, a condução contornou a guarda do servidor com `git push --no-verify` na `main` do projeto fictício. O texto agora proíbe, e o caso passou na repetição.
+- Abrir o serviço de fundo do OpenCode retoma em dobro as conversas em andamento. Aconteceu duas vezes, e em uma delas um trabalhador de um projeto nasceu no espaço de outro. Reproduzido fora do time: sem o serviço, quatro conversas retomadas; com ele já no ar, nenhuma. Virou um passo do README e uma regra antes de continuar trabalhador fechado.
+
+**Sem testar:** a condução seguindo a regra do serviço parado; pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. Os textos da recusa de merge e do serviço entraram depois da O1 à O8 e só a recusa foi repetida. A O9 espera autorização.
