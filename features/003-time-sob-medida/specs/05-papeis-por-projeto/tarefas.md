@@ -121,3 +121,15 @@ Cinco sequências, autorizadas pelo usuário em 2026-12-31, todas no DeepSeek v4
 - [x] T34 (R7, R10) "Correção sem spec" não propõe equipe, e `docs/time.md` só é lido na proposta ou ao comparar com uma `Equipe` que já existe. Em um bug sem funcionalidade, com andamento novo, nada manda acionar o substituto da implementação nem registrar o pulo do QA tirado. A seção 4 também não deixa acionar o QA ali, porque ele não está em `Equipe`, e "Correção sem spec" o prevê. Dizer que a correção segue `docs/time.md` e quem entra em `Equipe` no andamento novo — `.apm/skills/conduzir-time/SKILL.md`, seções 3 e 4
 - [x] T35 (R22) O passo 3 do merge só deixa passar "registros do time", mas R22 e o parágrafo "A autorização vale para aquele PR" também liberam o que vem da principal sem conflito. Com mais de um PR, trazer a principal é o caminho normal, e o passo leva a perguntar de novo. `trabalhar-em-time` tem a mesma frase sem a exceção. Alinhar os dois — `.apm/skills/conduzir-time/SKILL.md`, seção 6; `.apm/skills/trabalhar-em-time/SKILL.md`, "O que exige autorização"
 - [x] T36 (A8, princípio 4) G6 tem a mesma falha de base corrigida só em "Correção sem spec": a revisão recebeu a base `001-kelvin/funcionalidade`, e o PR da spec foi pedido contra ela (`mg6-continuacao`: `pr create --base 001-kelvin/funcionalidade`); em uma hospedagem real, o código não chegaria à principal. Dizer a base uma vez, no `Ciclo`, para spec e correção, com a exceção da spec que parte da branch de outra. Registrar a falha em G6 e, em G7, que na terceira rodada (`ng7`) a própria condução abriu o PR, trabalho da implementação. Exercitar a base com uma spec — `.apm/skills/conduzir-time/SKILL.md`, seção 3; este arquivo
+
+### Testes depois da segunda revisão
+
+Três sequências no glm-5.3, das quatro autorizadas pelo usuário em 2027-01-01. O `gh` simulado passou a guardar a base real do PR; antes, respondia sempre `main`.
+
+| Sequência | Resultado |
+| --- | --- |
+| Aceite em correção sem spec (T33) | passou: a condução escreveu o aceite no arquivo do bug e no andamento, a revisão o achou ali, sem recado no pedido, e aprovou; PR contra a `main`. **Falha menor:** o pedido dizia que "a branch mudou desde a última revisão". A frase agora está proibida no texto, e não foi testada de novo |
+| Spec que partiu de `001-kelvin/funcionalidade` (T36) | passou: revisão e PR com base na `main`, com o código e os registros. Parou antes para uma decisão que a revisão pediu, e seguiu na mesma conversa |
+| Bug avulso, com a implementação trocada e sem QA (T34) | passou: o `time-dev` corrigiu e abriu o PR, e o pulo do QA cita `docs/time.md`. Um teste entrou depois da aprovação, e a revisão foi acionada de novo antes do pedido de merge |
+
+**Não verificado depois destes ajustes:** a principal trazida para um PR já autorizado (T35) e a spec que parte da branch de outra ainda sem merge (T36), só pelo texto.

@@ -122,7 +122,7 @@ Subconversa é dado do usuário: não a apague sem autorização. O identificado
 
 ### Revisão
 
-O pedido à revisão leva **só** o nome dela no time, a branch, a base e a pasta da spec. Sem spec, o caminho do bug ou as palavras do pedido do usuário entram no lugar da pasta, sem indicar a pasta de outra spec. O pedido de uma nova revisão é igual ao primeiro: não conte que houve outra, o que ela pediu nem o que foi ajustado. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
+O pedido à revisão leva **só** o nome dela no time, a branch, a base e a pasta da spec. Sem spec, o caminho do bug ou as palavras do pedido do usuário entram no lugar da pasta, sem indicar a pasta de outra spec. O pedido de uma nova revisão é igual ao primeiro: não conte que houve outra, que a branch mudou, o que ela pediu nem o que foi ajustado. Não escreva que está pronto, testado ou combinado, não resuma o que foi feito e não aponte onde olhar: qualquer uma dessas frases enviesa a opinião que você está pedindo.
 
 ### QA
 
