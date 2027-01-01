@@ -39,8 +39,8 @@ As sequências O1 a O9 estão na seção "Teste em uso" do plano. Contêiner, pr
 
 ## Fechamento
 
-- [ ] T19 Conferir que as pastas pessoais reais continuam como estavam e remover só os contêineres de teste criados aqui
-- [ ] T20 Portões da constituição em cópia limpa, `apm.lock.yaml` regenerado, links e varredura de dados sensíveis no diff
+- [x] T19 Conferir que as pastas pessoais reais continuam como estavam e remover só os contêineres de teste criados aqui
+- [x] T20 Portões da constituição em cópia limpa, `apm.lock.yaml` regenerado, links e varredura de dados sensíveis no diff
 
 ## Registro do ensaio (2027-01-01)
 
@@ -79,10 +79,11 @@ A 1ª O4 usou a conversa da O1 e não conta à parte: 14 no total.
 - **1ª, serviço do OpenCode ligado:** conferiu o modelo na tela a cada acionamento. Para continuar um trabalhador fechado, viu o `liveness` e o serviço, continuou a subconversa e, com o aviso `not carrying over model`, conferiu a tela de novo.
 - **2ª, serviço parado:** viu `stopped`, não ligou o serviço e acionou um trabalhador novo com o pedido completo. Nenhuma conversa foi retomada em dobro. Deslize: contou que o serviço estava parado, mas não pediu ao usuário para ligá-lo. Antes disso, duas tentativas de parar o serviço falharam, porque terminais abertos o religavam; em um desses religamentos, duas conversas foram retomadas.
 
-**Sem testar:** a tela mostrando um modelo diferente do pedido; pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. A O9 espera autorização.
+**Sem testar:** a tela mostrando um modelo diferente do pedido; a gravação da seção do Orca com a de outra ferramenta já no arquivo; a condução usando `worker-stop` (o comando foi rodado fora do time e encerrou o trabalhador); pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. A O9 espera autorização.
 
 ## Revisão 2027-01-01
 
 - [x] T21 (R8, R9) Dizer o que fazer com o modelo ao continuar um trabalhador já fechado: o recibo `reopened` pode avisar `not carrying over model`, e o papel pode voltar no modelo padrão do agente. Conferir o modelo em uso e, se for outro ou não der para saber, acionar um trabalhador novo com `--model` — `.apm/skills/conduzir-time/ferramentas/orca.md`, "Continuar a subconversa"
 - [x] T22 (R8) Corrigir o campo do modelo: nenhum recibo dos testes traz `launch.effective`; eles trazem `model`, e o `worker-show`, `settings.configured.model`. Dizer onde se vê o modelo de fato usado ou, se o Orca só informar o pedido, dizer isso — `.apm/skills/conduzir-time/ferramentas/orca.md`, "Leia o recibo"
 - [x] T23 (R11, A7, princípio 4) Completar o registro das sequências com o que ficou de fora: o aviso de modelo em duas continuações (O2 e O6); na 2ª O4, o trabalhador fechado que voltou após um reinício, fez commit e push, e a configuração existente que foi ignorada, proposta de novo e alterada; na O5, a recusa pelo Orca não foi exercida, porque a condução viu antes que o modelo não estava na lista — este arquivo
+- [x] T24 (R5, A1, R8, princípio 4) Completar o "Sem testar" deste registro e levá-lo ao PR: a gravação da seção do Orca com a de outra ferramenta já no arquivo (as configurações vistas nos testes só tinham a do Orca) e o comando `worker-stop`, que o material manda usar e nenhuma conversa registrada rodou — este arquivo
