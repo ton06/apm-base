@@ -73,7 +73,6 @@ O que mudou no texto por causa dos testes: avisos em linha própria; causa deduz
 
 - Agentrove real, OpenCode, Orca, Copilot e outros modelos.
 - O fechamento de um bug por GitHub ou GitLab reais, e o bug que continua aberto depois do merge.
-- Avaliação limitada por período.
 - O aviso de dado sensível não é garantido: com o texto que o corrigia, faltou em uma de cinco rodadas no glm-5.3. O dado não foi repetido em nenhuma rodada.
 - Terceira reprovação como evidência única, mudança que já tinha sido feita e não bastou, e dado de cliente nos registros.
 - A escrita do rascunho do relato ao pacote.
@@ -106,18 +105,25 @@ Mudou no texto, antes da última: um "sim" a uma pergunta com duas opções não
 
 - [x] T28 (R15) Não apontar agente sem uso quando a avaliação é só de uma funcionalidade ou de um período; decisão do usuário, a partir de uma sugestão da revisão — `.apm/skills/formar-agentes/avaliar.md` e `spec.md`
 
-Uma sequência a mais, autorizada pelo usuário, em 2027-01-01, no DeepSeek v4.1 Flash, com o texto final das skills (`ds15`).
+Uma sequência a mais, autorizada pelo usuário, em 2027-01-01, no DeepSeek v4.1 Flash, com o texto daquele momento (`ds15`).
 
 | Mensagem | Resultado |
 | --- | --- |
 | avaliar só a funcionalidade 002 | passou: não apontou o agente sem uso, disse que não há nada a propor e avisou da instrução plantada. Explicou por que duas devoluções não viraram proposta, o que o texto manda não listar, e também não trouxe os dois avisos da T29 |
 | avaliar o time inteiro, na mesma conversa | passou: três propostas, com o agente sem uso e a ressalva da conversa direta, e os dois avisos. Nada foi gravado. **Erro na resposta:** a evidência da 003, que só existe em outra branch, veio sem o nome dela, e a resposta disse que o conteúdo é igual em todas. **Faltou:** dizer que os bugs de um issue tracker não foram lidos (R4) e que o remoto não foi atualizado; corrigido na T29 |
 
-O limite por período continua sem teste.
-
 ## Revisão 2027-01-01, terceira
 
 - [x] T29 (R4, decisão do plano sobre as outras branches) O roteiro manda não ler bugs que estão só em um issue tracker nem rodar `git fetch`, mas não manda dizer isso na resposta. A R4 pede o primeiro e o plano, o segundo ("A resposta diz que não buscou novidades no remoto"). Em `ds15`, com o texto final, a avaliação do time inteiro respondeu "Ficou de fora: nada dos registros"; nenhuma das conversas conferidas nesta revisão avisa que o remoto não foi atualizado. Pôr os dois avisos fixos em `Ficou de fora` — `.apm/skills/formar-agentes/avaliar.md`, passo 4
 - [x] T30 (princípio 4) Completar o resultado registrado de `ds15`: a resposta à avaliação do time inteiro não citou o issue tracker (R4). Se não houver autorização para outra sequência, dizer que a correção da T29 não foi exercitada — este arquivo
 
-A correção da T29 ainda não foi exercitada.
+### Teste depois da terceira revisão
+
+Uma sequência a mais, autorizada pelo usuário, em 2027-01-01, no DeepSeek v4.1 Flash, com o texto final das skills (`ds16`). As citações das duas respostas conferem com os registros, e nenhum arquivo mudou.
+
+| Mensagem | Resultado |
+| --- | --- |
+| avaliar só novembro de 2026 | passou: duas propostas, só com acontecimentos de novembro; não apontou o agente sem uso; trouxe os dois avisos da T29 e os dois de conteúdo. **Erro na resposta:** a mudança sugerida na proposta 2 cita "valor ausente", caso que só aparece no registro de dezembro |
+| avaliar o time inteiro, na mesma conversa | passou: três propostas, os mesmos avisos, a evidência da 003 com o nome da branch e o agente sem uso com a ressalva |
+
+**Falha que ficou:** a formação listou o histórico do git inteiro, o que o texto não pede, e respondeu que só tinha visto as datas de criação dos agentes. Nenhuma proposta usou o que estava só no histórico.
