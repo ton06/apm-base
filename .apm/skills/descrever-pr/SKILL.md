@@ -55,7 +55,7 @@ Nada de lista de commits nem repetição do diff em prosa.
 
 - Escreva para quem não acompanhou a sessão.
 - Diga o que **não** foi testado.
-- **O PR corrige um bug de um issue tracker?** Ponha em `Por quê` a ligação que o fecha no merge, na forma da hospedagem (`Fixes #12` no GitHub, `Closes #12` no GitLab). Não feche, comente nem edite o bug direto. Tracker de outro serviço: ponha só o link e diga que o bug precisa ser fechado lá.
+- **O PR corrige um bug de um issue tracker?** Ponha em `Por quê` a ligação que o fecha no merge, na forma da hospedagem (`Fixes #12` no GitHub, `Closes #12` no GitLab). Não feche, comente nem edite o bug direto. Tracker de outro serviço: ponha só o link e diga que o bug precisa ser fechado lá. Bug que é um arquivo em `issues/`: cite só o caminho, sem `Fixes` nem `#`, porque o número do arquivo fecharia outra issue.
 - Não crie nem edite o PR no GitHub sem o usuário pedir; entregue o texto.
 
 ## Fechar a spec
