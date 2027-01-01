@@ -4,7 +4,7 @@ Roteiro da formação para dizer o que melhorar no time a partir do que já acon
 
 ## 1. Leia os registros
 
-O usuário pediu só uma funcionalidade, um papel ou um período? Fique nele. Sem limite, cubra tudo.
+O usuário pediu só uma funcionalidade, um papel ou um período? Fique nele: só entra atrito dele. Com um papel, a mudança pode ser em outro, se a causa estiver lá; diga isso em `Causa`. O que ficou de fora do limite não vira proposta nem comentário. Sem limite, cubra tudo.
 
 | Registro | O que procurar |
 | --- | --- |
@@ -33,11 +33,12 @@ Fica de fora, mesmo com evidência:
 - **o que já foi tratado** por uma mudança em `docs/time.md`, no agente ou em `Decisões do usuário`, depois do último caso. Antes de dizer que foi tratado, procure casos posteriores à mudança. Há algum? Aí entra, citando a mudança que não bastou;
 - **o que [nenhuma mudança faz](mudar.md#o-que-nenhuma-mudança-faz)**. Reprovação repetida é a revisão funcionando: trate a causa dela, e não a revisão. Também não proponha que ela releia só o que mudou nem que aproveite a revisão anterior: cada uma julga a mudança inteira, do zero;
 - **o que aconteceu como as regras mandam**, como o QA pulado porque não há publicação;
-- **a falta de um registro**, como uma funcionalidade sem andamento: diga isso em `Ficou de fora`.
+- **a falta de um registro**, como uma funcionalidade sem andamento: diga isso em `Ficou de fora`;
+- **um bug aberto**, ou que nenhum registro cita, só por isso. Estar parado não é um acontecimento.
 
 ### Agentes sem uso
 
-Aponte o agente criado **do projeto** que não aparece em nenhum acionamento de um trabalho começado depois que ele foi criado. A data de criação é a do primeiro commit do arquivo (`git log --diff-filter=A --format=%as -- <arquivo>`); sem commit, conte como recente. Rode o comando sozinho, para um arquivo por vez. Não conseguiu a data? Não aponte o agente: diga em `Ficou de fora` que não deu para saber. Diga que a conversa direta com um agente não deixa registro, e por isso ele pode estar em uso.
+Aponte o agente criado **do projeto** que não aparece em nenhum acionamento de um trabalho começado depois que ele foi criado. A data de criação é a do primeiro commit do arquivo (`git log --diff-filter=A --format=%as -- <arquivo>`); se vier mais de uma data, vale a mais antiga; sem commit, conte como recente. Rode o comando sozinho, para um arquivo por vez. Não conseguiu a data? Não aponte o agente: diga em `Ficou de fora` que não deu para saber. Diga que a conversa direta com um agente não deixa registro, e por isso ele pode estar em uso.
 
 Não aponte papel do pacote, substituto de um papel, nem agente criado depois do último trabalho. O da pasta pessoal você só pode dizer que não foi usado neste projeto, sem propor a remoção.
 
@@ -56,7 +57,7 @@ Depois procure, em todos os arquivos que você leu, endereço interno, usuário,
 ### 1. <o atrito, em uma frase>
 
 - **Aconteceu:** <só o que está escrito, com quantas vezes>
-- **Evidência:** `<arquivo>`, <linha Nº da tabela, tarefa ou bug>; `<arquivo>`, <...>
+- **Evidência:** `<arquivo>`, <valor da coluna `Nº`, tarefa ou bug>; `<arquivo>`, <...>
 - **Causa:** <só a que está escrita no registro, com o arquivo; o que você deduziu começa com "hipótese:">
 - **Mudança:** <a regra, o papel ou o agente, em uma ou duas frases>
 - **Quem faz:** <veja o passo 5>
