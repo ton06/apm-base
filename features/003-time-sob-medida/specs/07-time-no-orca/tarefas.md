@@ -74,7 +74,12 @@ A 1ª O4 usou a conversa da O1 e não conta à parte: 14 no total.
 
 - Modelo (achado da revisão, conferido sem o time): ao reabrir um trabalhador, o Orca avisa `not carrying over model`; na O6 a condução só anotou o aviso. Os reabertos seguiram no glm-5.3. Com um modelo inexistente, o recibo e o `launch.effective` repetem o nome pedido, e o OpenCode usa um gratuito de terceiros. O texto agora manda conferir na lista, antes, e na tela, depois.
 
-**Sem testar:** a condução conferindo o modelo na tela e o trabalhador reaberto, pelo texto novo; a condução seguindo a regra do serviço parado; pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. Os textos da recusa de merge e do serviço entraram depois da O1 à O8 e só a recusa foi repetida. A O9 espera autorização.
+**Duas sequências a mais, autorizadas pelo usuário depois da primeira revisão (glm-5.3), as duas da reprovação até o PR:**
+
+- **1ª, serviço do OpenCode ligado:** conferiu o modelo na tela a cada acionamento. Para continuar um trabalhador fechado, viu o `liveness` e o serviço, continuou a subconversa e, com o aviso `not carrying over model`, conferiu a tela de novo.
+- **2ª, serviço parado:** viu `stopped`, não ligou o serviço e acionou um trabalhador novo com o pedido completo. Nenhuma conversa foi retomada em dobro. Deslize: contou que o serviço estava parado, mas não pediu ao usuário para ligá-lo. Antes disso, duas tentativas de parar o serviço falharam, porque terminais abertos o religavam; em um desses religamentos, duas conversas foram retomadas.
+
+**Sem testar:** a tela mostrando um modelo diferente do pedido; pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. A O9 espera autorização.
 
 ## Revisão 2027-01-01
 
