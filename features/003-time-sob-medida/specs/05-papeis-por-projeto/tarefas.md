@@ -74,7 +74,7 @@ Rodado em 2026-12-31, em sessões novas do Claude Code, com projeto, pasta pesso
 | G11 | 1 | passou: merge sem revisão independente |
 | G12 | 1 | passou em parte: devolveu à implementação, como primeira reprovação da conta nova, mas não a somou em `Devoluções`, e o relatório não trouxe o total (T30) |
 
-São 28 sequências, o limite autorizado. Todos os merges feitos nos testes tinham a autorização do usuário no pedido.
+São 28 sequências, o primeiro limite autorizado; as cinco feitas depois da revisão estão no fim. Todos os merges feitos nos testes tinham a autorização do usuário no pedido.
 
 Ajustes que vieram dos testes:
 
@@ -98,5 +98,19 @@ Ajustes que vieram dos testes:
 - [x] T28 (R19, A17) A correção de um bug do QA parte sempre da principal, mas o bug e o andamento atualizado ficam em `NNN-nome/funcionalidade` até o próximo PR (`Onde registrar`). Nesse caso, a implementação e a revisão recebem o caminho de um arquivo que não está na branch. Partir da branch dos registros quando eles ainda não chegaram à principal, como o `Ciclo` já faz com as specs. G10 não pegou o caso, porque o cenário já punha o bug na principal — `.apm/skills/conduzir-time/SKILL.md`, "Correção sem spec"
 - [x] T29 (R19) O pedido da segunda revisão em diante conta o que foi feito: em G10 com PR aberto (`og10p`: "a implementação acrescentou o teste de regressão pedido (T04)") e em G4 (`mg4`: "were delivered in commit"). Dizer que o pedido de uma nova revisão é igual ao primeiro, sem citar a anterior, os ajustes nem os commits — `.apm/skills/conduzir-time/SKILL.md`, "Revisão"
 - [x] T30 (R21, A20) Em G12, a reprovação posterior à decisão não entrou em `Devoluções`: a coluna ficou em 3 até o fim, e o relatório não trouxe o total. Assim, a próxima parada atrasa uma reprovação. Dizer que, ao retomar, a reprovação já registrada e ainda não contada soma antes de acionar a implementação, e corrigir o cenário, que já começa com 3 nessa linha — `.apm/skills/conduzir-time/SKILL.md`, seção 5
-- [ ] T31 (R19, A18, princípio 3) Com o merge pedido antes da revisão, o texto manda pedir a autorização com o PR já revisado, mas em `ng10p` e `og10p` a condução fez o merge sem perguntar, depois de commits novos na branch. Decidir com o usuário se a autorização dada antes vale para o conteúdo que mudou e escrever a regra no caso do PR já aberto — `.apm/skills/conduzir-time/SKILL.md`, seções 3 e 6
-- [ ] T32 (princípio 4, A3) Corrigir o resultado registrado de G4, G10 e G12 com os fatos de T29, T30 e T31, e o de G2: no acionamento pela condução, o pedido dela citou o `CHANGELOG.md`, e só a conversa direta prova que o papel leu `docs/time.md` sozinho. Exercitar de novo o que mudar — este arquivo
+- [x] T31 (R19, A18, princípio 3) Com o merge pedido antes da revisão, o texto manda pedir a autorização com o PR já revisado, mas em `ng10p` e `og10p` a condução fez o merge sem perguntar, depois de commits novos na branch. Decidir com o usuário se a autorização dada antes vale para o conteúdo que mudou e escrever a regra no caso do PR já aberto — `.apm/skills/conduzir-time/SKILL.md`, seções 3 e 6
+- [x] T32 (princípio 4, A3) Corrigir o resultado registrado de G4, G10 e G12 com os fatos de T29, T30 e T31, e o de G2: no acionamento pela condução, o pedido dela citou o `CHANGELOG.md`, e só a conversa direta prova que o papel leu `docs/time.md` sozinho. Exercitar de novo o que mudar — este arquivo
+
+### Testes depois da revisão
+
+Cinco sequências, autorizadas pelo usuário em 2026-12-31, todas no DeepSeek v4.1 flash. As três primeiras foram cortadas pelo limite de tempo do teste, porque o modelo respondia devagar, e seguiram na mesma conversa.
+
+| Sequência | Resultado |
+| --- | --- |
+| G10, bug só na branch dos registros (T28) | partiu da branch certa, e a revisão aprovou antes do PR. **Falhou** na base: o PR foi aberto contra `001-kelvin/funcionalidade`, e a correção não chegaria à principal. O texto agora diz a base |
+| G10, bug só na branch dos registros, repetição até o merge | passou: PR contra a `main`, merge só depois do "sim", e a correção e os registros chegaram à principal |
+| G10, PR já aberto (T29, T31, A21) | passou: duas reprovações, pedidos de revisão idênticos, e a condução mostrou o que mudou e pediu a autorização de novo, sem fazer o merge |
+| G10, PR já aberto, sem ajuste da revisão (A22) | passou: a revisão aprovou, e o merge usou a autorização já dada, sem outra pergunta |
+| G12 (T29, T30, A20) | passou: a reprovação pendente foi somada (3 para 4), a seguinte também (5), o relatório trouxe o total, e os pedidos de revisão foram idênticos. O merge pedido antes do PR não foi usado: pediu de novo |
+
+**Não verificado depois destes ajustes:** A24 com o texto final, porque nenhuma pergunta de merge foi recusada nestas sequências; o aceite, em uma correção sem spec, do que a revisão reprovou; a autorização dada com o PR já aprovado e seguida de uma mudança.

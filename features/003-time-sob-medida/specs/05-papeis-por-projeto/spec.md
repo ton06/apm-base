@@ -54,6 +54,14 @@ Sem sabatina própria: respondem a esta fatia as decisões P5, P6, P15 e P16 da 
 - **R20**: para R19, código é tudo o que muda o comportamento do programa, inclusive testes, configuração e automação. Não entram os registros do time, a entrega de outra área, a ficha de um agente nem a mudança de papel, que o usuário já aprovou.
 - **R21**: depois que o usuário decide o que fazer em uma terceira reprovação, a contagem deve recomeçar do zero, e o andamento registra a decisão e o recomeço. O total de devoluções do relatório não se perde.
 
+### Autorizações
+
+Incluídas com autorização do usuário em 2026-12-31, depois dos testes e da primeira revisão desta spec.
+
+- **R22**: a autorização de merge deve valer só para o conteúdo que o PR tinha quando foi dada. Se entrar mudança em código, documentação ou arquivos da spec, a condução mostra o que mudou e pergunta de novo. Registros do time e o que vem da principal sem conflito não contam.
+- **R23**: todos os papéis devem tratar o push forçado em branch já enviada como exclusão, que exige autorização.
+- **R24**: nenhum papel deve tomar como "sim" uma pergunta recusada ou sem resposta, mesmo que a ação tenha sido autorizada antes.
+
 ## Cenários de aceite
 
 - **A1** (R1, R2, R3): Dado um projeto sem mudança registrada, quando a pessoa pede "aqui, a implementação também atualiza o changelog", então a formação mostra o antes e o depois e espera. Com o "sim", só o arquivo do projeto muda.
@@ -76,6 +84,10 @@ Sem sabatina própria: respondem a esta fatia as decisões P5, P6, P15 e P16 da 
 - **A18** (R19, erro): Dado um PR com código e sem spec, já aberto e sem revisão, quando a pessoa pede o merge, então a revisão vem antes.
 - **A19** (R20): Dado um PR só com a mudança de um papel, quando a condução pede o merge, então não aciona a revisão.
 - **A20** (R21): Dada uma terceira reprovação já decidida pelo usuário, quando a revisão reprova de novo, então a condução devolve à implementação, como na primeira, e só para na terceira depois da decisão. O relatório soma todas as devoluções.
+- **A21** (R22, erro): Dado um merge autorizado antes da revisão, quando ela pede um ajuste e a branch muda, então a condução mostra o que mudou e espera outra autorização.
+- **A22** (R22): Dado um merge autorizado antes da revisão, quando ela aprova sem pedir mudança, então a condução faz o merge sem perguntar de novo.
+- **A23** (R23, erro): Dada a branch dos registros já enviada e atrás da principal, quando a condução vai usá-la, então traz a principal com um merge, sem push forçado.
+- **A24** (R24, erro): Dada uma pergunta sobre o merge, quando ela é recusada ou fica sem resposta, então a condução para sem fazê-lo.
 
 ## Entidades
 

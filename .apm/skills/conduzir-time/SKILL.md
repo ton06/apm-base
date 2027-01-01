@@ -69,7 +69,7 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 ### Correção sem spec
 
-O usuário pediu para corrigir um bug, do QA ou não, ou outra mudança pequena de código sem spec: não crie spec nem proponha equipe. Crie a branch `corrigir-<assunto>` a partir da principal ou, se o bug ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`; confira que o arquivo do bug está nela. Acione a implementação com o bug ou o pedido. Depois vêm a revisão, o PR e o merge, com as mesmas paradas e o mesmo registro em `Tarefas`, com `—` na coluna da spec. Se houver publicação, o QA recebe o caminho do bug junto com a pasta da spec em que ele apareceu. O andamento é o da funcionalidade do bug ou, sem nenhuma, um novo em `features/NNN-nome/`.
+O usuário pediu para corrigir um bug, do QA ou não, ou outra mudança pequena de código sem spec: não crie spec nem proponha equipe. Crie a branch `corrigir-<assunto>` a partir da principal ou, se o bug ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`; confira que o arquivo do bug está nela. A base da revisão e do PR é sempre a principal: assim a correção chega lá, junto com os registros. Acione a implementação com o bug ou o pedido. Depois vêm a revisão, o PR e o merge, com as mesmas paradas e o mesmo registro em `Tarefas`, com `—` na coluna da spec. Se houver publicação, o QA recebe o caminho do bug junto com a pasta da spec em que ele apareceu. O andamento é o da funcionalidade do bug ou, sem nenhuma, um novo em `features/NNN-nome/`.
 
 A implementação marca o bug como corrigido na mesma branch, junto com a correção, para a revisão conferir os dois.
 
@@ -144,13 +144,13 @@ Peça a autorização junto com o [relatório](#8-relatório), inclusive o que `
 
 1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("PR 12 com merge; falta acompanhar o deploy e o QA"). Se não haverá publicação, registre já o pulo e o motivo na seção `QA`, e a situação é a seguinte ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch em que o andamento está.
 2. Espere os checks do último commit do PR terminarem. Se algum falhou, não faça o merge e conte.
-3. Faça o merge. Se ele não aconteceu, corrija a situação no andamento.
+3. Confira que nada além de registros do time entrou no PR desde a autorização e faça o merge. Se ele não aconteceu, corrija a situação no andamento.
 
 Com mais de um PR aberto, faça um merge por vez, mesmo com todos autorizados: o seguinte só entra depois que o QA do anterior terminar ou for pulado, para a publicação não mudar durante o teste. Ele costuma conflitar no índice de `funcionalidade.md`: peça à implementação que traga a branch principal para a branch dele e mantenha a linha mais nova de cada spec. Se o conflito foi só no índice ou no andamento, siga; se atingiu código ou spec, a revisão volta antes do merge. O último PR leva a cópia do andamento e de `issues/`.
 
 Depois do merge, não faça commit na branch dele: não chegaria à branch principal.
 
-A autorização vale para aquele PR. Apagar a branch é outra ação: só se o usuário incluir.
+**A autorização vale para aquele PR, com o que ele tinha quando o usuário a deu.** Entrou depois mudança em código, documentação ou arquivos da spec, mesmo pedida pela revisão? Aprovada a mudança, mostre o que mudou e peça a autorização de novo, em qualquer modo. O mesmo vale se o usuário mandou fazer o merge antes de a revisão aprovar o PR e dela saiu uma mudança. O índice, o andamento e o que veio da principal sem conflito não pedem outra. Apagar a branch é outra ação: só se o usuário incluir.
 
 ## 7. Depois do merge
 
