@@ -526,7 +526,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1b14c0533c6972999a07caf79302c9a90ac3bd063308acf03d296f867949208e
+  content_hash: sha256:8f2c9aba2bd6633bdcd0dc0633582a92eddd361491875ec6a7b91f7809884af4
 - kind: project-relative
   target: claude
   value: .claude/skills/formar-agentes/modelos/agente.md
@@ -1219,7 +1219,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:1b14c0533c6972999a07caf79302c9a90ac3bd063308acf03d296f867949208e
+  content_hash: sha256:8f2c9aba2bd6633bdcd0dc0633582a92eddd361491875ec6a7b91f7809884af4
 - kind: project-relative
   target: opencode
   value: .agents/skills/formar-agentes/modelos/agente.md
@@ -1989,7 +1989,7 @@ local_deployed_file_hashes:
   .agents/skills/escrever-spec/SKILL.md: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
   .agents/skills/escrever-spec/modelos/spec.md: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
   .agents/skills/formar-agentes/SKILL.md: sha256:2839b307d6ca115484c0de0d57bb0b5e1188e4804323007a6b0278428217ef18
-  .agents/skills/formar-agentes/avaliar.md: sha256:1b14c0533c6972999a07caf79302c9a90ac3bd063308acf03d296f867949208e
+  .agents/skills/formar-agentes/avaliar.md: sha256:8f2c9aba2bd6633bdcd0dc0633582a92eddd361491875ec6a7b91f7809884af4
   .agents/skills/formar-agentes/modelos/agente.md: sha256:e540eaaa9a5ccd14ecfa508a2e6a361b645d4886fda3233c4310bfc043550845
   .agents/skills/formar-agentes/modelos/time-do-projeto.md: sha256:941d88214975a25987129c14fa1bbf3654a984f8d0573c4616a97da7325e2aa4
   .agents/skills/formar-agentes/mudar.md: sha256:e18d12a8b95aa549d2d271462b5499b87cf1f9ad20f1ddcafc1e4600a47b9808
@@ -2057,7 +2057,7 @@ local_deployed_file_hashes:
   .claude/skills/escrever-spec/SKILL.md: sha256:0785087c6fe41d9a0ce3ac3770e45b3eef156d067c669e9df8fa8cd82e8cdcaf
   .claude/skills/escrever-spec/modelos/spec.md: sha256:eb16430be74d6e6c03250d037eede680d9f952739edcb337ece92ed95b131b80
   .claude/skills/formar-agentes/SKILL.md: sha256:2839b307d6ca115484c0de0d57bb0b5e1188e4804323007a6b0278428217ef18
-  .claude/skills/formar-agentes/avaliar.md: sha256:1b14c0533c6972999a07caf79302c9a90ac3bd063308acf03d296f867949208e
+  .claude/skills/formar-agentes/avaliar.md: sha256:8f2c9aba2bd6633bdcd0dc0633582a92eddd361491875ec6a7b91f7809884af4
   .claude/skills/formar-agentes/modelos/agente.md: sha256:e540eaaa9a5ccd14ecfa508a2e6a361b645d4886fda3233c4310bfc043550845
   .claude/skills/formar-agentes/modelos/time-do-projeto.md: sha256:941d88214975a25987129c14fa1bbf3654a984f8d0573c4616a97da7325e2aa4
   .claude/skills/formar-agentes/mudar.md: sha256:e18d12a8b95aa549d2d271462b5499b87cf1f9ad20f1ddcafc1e4600a47b9808
