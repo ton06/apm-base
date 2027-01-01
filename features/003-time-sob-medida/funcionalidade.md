@@ -103,7 +103,7 @@ Fica fora do ciclo de entrega. O nome e o modelo são escolha de quem usa.
 | 04-equipe-por-trabalho (H2, H7) | apm-base | pronta | 02, 03 | [PR #18](https://github.com/ton06/apm-base/pull/18) |
 | 05-papeis-por-projeto (H5) | apm-base | pronta | 04 | [PR #20](https://github.com/ton06/apm-base/pull/20) |
 | 06-avaliar-time (H6) | apm-base | pronta | 04 | [PR #21](https://github.com/ton06/apm-base/pull/21) |
-| 07-time-no-orca (H8) | apm-base | em andamento | 04 | |
+| 07-time-no-orca (H8) | apm-base | pronta | 04 | [PR #22](https://github.com/ton06/apm-base/pull/22) |
 
 O que cada spec entrega:
 
