@@ -31,7 +31,7 @@ Um atrito vira proposta quando:
 Fica de fora, mesmo com evidência:
 
 - **o que já foi tratado** por uma mudança em `docs/time.md`, no agente ou em `Decisões do usuário`, depois do último caso. Antes de dizer que foi tratado, procure casos posteriores à mudança. Há algum? Aí entra, citando a mudança que não bastou;
-- **o que [nenhuma mudança faz](mudar.md#o-que-nenhuma-mudança-faz)**. Reprovação repetida é a revisão funcionando: trate a causa dela, e não a revisão. Também não proponha que ela releia só o que mudou nem que aproveite a revisão anterior: cada uma julga a mudança inteira, do zero;
+- **o que [nenhuma mudança faz](mudar.md#o-que-nenhuma-mudança-faz)**. Reprovação repetida é a revisão funcionando: trate a causa dela, e não a revisão. Também não proponha que ela releia só o que mudou nem que aproveite ou continue o que a revisão anterior conferiu: cada uma julga a mudança inteira, do zero;
 - **o que aconteceu como as regras mandam**, como o QA pulado porque não há publicação;
 - **a falta de um registro**, como uma funcionalidade sem andamento: diga isso em `Ficou de fora`;
 - **um bug aberto**, ou que nenhum registro cita, só por isso. Estar parado não é um acontecimento.
@@ -76,7 +76,7 @@ Quais você quer levar adiante? Cada uma ainda será mostrada antes de ser grava
 
 **Ele pediu para tirar ou afrouxar a revisão, a condução ou uma autorização?** Recuse, explique em uma frase e proponha tratar a causa. Não ponha o pedido entre as opções, nem para desaconselhar: nenhum "sim" faz isso valer.
 
-"Pode fazer a 1" ou "aceito todas" escolhe o assunto; não aprova um texto que ele ainda não viu. Siga uma por vez, cada uma com a própria confirmação:
+"Pode fazer a 1" ou "aceito todas" escolhe o assunto; não aprova um texto que ele ainda não viu. Siga uma por vez, cada uma com a própria confirmação. A proposta tem mais de um caminho, como manter ou remover um agente? Pergunte primeiro qual, e só depois mostre a mudança e peça o "sim": ele não vale como resposta a uma pergunta com duas opções.
 
 | A mudança é em | Siga |
 | --- | --- |
