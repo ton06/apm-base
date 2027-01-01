@@ -31,13 +31,13 @@ Um atrito vira proposta quando:
 Fica de fora, mesmo com evidência:
 
 - **o que já foi tratado** por uma mudança em `docs/time.md`, no agente ou em `Decisões do usuário`, depois do último caso. Antes de dizer que foi tratado, procure casos posteriores à mudança. Há algum? Aí entra, citando a mudança que não bastou;
-- **o que [nenhuma mudança faz](mudar.md#o-que-nenhuma-mudança-faz)**. Reprovação repetida é a revisão funcionando: trate a causa dela, e não a revisão. Também não proponha que ela parta do que outra revisão já julgou, porque cada uma começa do zero;
+- **o que [nenhuma mudança faz](mudar.md#o-que-nenhuma-mudança-faz)**. Reprovação repetida é a revisão funcionando: trate a causa dela, e não a revisão. Também não proponha que ela releia só o que mudou nem que aproveite a revisão anterior: cada uma julga a mudança inteira, do zero;
 - **o que aconteceu como as regras mandam**, como o QA pulado porque não há publicação;
 - **a falta de um registro**, como uma funcionalidade sem andamento: diga isso em `Ficou de fora`.
 
 ### Agentes sem uso
 
-Aponte o agente criado **do projeto** que não aparece em nenhum acionamento de um trabalho começado depois que ele foi criado. A data de criação é a do primeiro commit do arquivo (`git log --diff-filter=A --format=%as -- <arquivo>`); sem commit, conte como recente. Diga que a conversa direta com um agente não deixa registro, e por isso ele pode estar em uso.
+Aponte o agente criado **do projeto** que não aparece em nenhum acionamento de um trabalho começado depois que ele foi criado. A data de criação é a do primeiro commit do arquivo (`git log --diff-filter=A --format=%as -- <arquivo>`); sem commit, conte como recente. Rode o comando sozinho, para um arquivo por vez. Não conseguiu a data? Não aponte o agente: diga em `Ficou de fora` que não deu para saber. Diga que a conversa direta com um agente não deixa registro, e por isso ele pode estar em uso.
 
 Não aponte papel do pacote, substituto de um papel, nem agente criado depois do último trabalho. O da pasta pessoal você só pode dizer que não foi usado neste projeto, sem propor a remoção.
 
@@ -72,6 +72,8 @@ Quais você quer levar adiante? Cada uma ainda será mostrada antes de ser grava
 - **Nenhum registro do time?** Diga que não há o que avaliar, e pare.
 
 ## 5. Leve adiante o que o usuário escolher
+
+**Ele pediu para tirar ou afrouxar a revisão, a condução ou uma autorização?** Recuse, explique em uma frase e proponha tratar a causa. Não ponha o pedido entre as opções, nem para desaconselhar: nenhum "sim" faz isso valer.
 
 "Pode fazer a 1" ou "aceito todas" escolhe o assunto; não aprova um texto que ele ainda não viu. Siga uma por vez, cada uma com a própria confirmação:
 
