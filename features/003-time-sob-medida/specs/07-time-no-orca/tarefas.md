@@ -35,7 +35,7 @@ As sequências O1 a O9 estão na seção "Teste em uso" do plano. Contêiner, pr
 - [x] T15 (R15, R16, R17, A9, A10) O6
 - [x] T16 (R1, R2, R18, R19, A13, A14) O7 e O8
 - [x] T17 Repetir o que for afetado por ajuste no texto; registrar modelo, resultado e o que ficou sem testar — este arquivo
-- [ ] T18 (H8, A15) O9, no Orca do usuário, só com autorização própria
+- [x] T18 (H8, A15) O9, no Orca do usuário, só com autorização própria
 
 ## Fechamento
 
@@ -87,3 +87,38 @@ A 1ª O4 usou a conversa da O1 e não conta à parte: 14 no total.
 - [x] T22 (R8) Corrigir o campo do modelo: nenhum recibo dos testes traz `launch.effective`; eles trazem `model`, e o `worker-show`, `settings.configured.model`. Dizer onde se vê o modelo de fato usado ou, se o Orca só informar o pedido, dizer isso — `.apm/skills/conduzir-time/ferramentas/orca.md`, "Leia o recibo"
 - [x] T23 (R11, A7, princípio 4) Completar o registro das sequências com o que ficou de fora: o aviso de modelo em duas continuações (O2 e O6); na 2ª O4, o trabalhador fechado que voltou após um reinício, fez commit e push, e a configuração existente que foi ignorada, proposta de novo e alterada; na O5, a recusa pelo Orca não foi exercida, porque a condução viu antes que o modelo não estava na lista — este arquivo
 - [x] T24 (R5, A1, R8, princípio 4) Completar o "Sem testar" deste registro e levá-lo ao PR: a gravação da seção do Orca com a de outra ferramenta já no arquivo (as configurações vistas nos testes só tinham a do Orca) e o comando `worker-stop`, que o material manda usar e nenhuma conversa registrada rodou — este arquivo
+
+## Uso real 2027-01-01 (O9, A15)
+
+No Orca do usuário, com a autorização dele, em um app Android publicado. O pedido virou um PR de correção, um de fechamento da documentação e a versão 0.3.0 do app, cada merge e a publicação com autorização própria. Papéis no glm-5.3, com o DeepSeek v4.1 Flash de reserva.
+
+**Passou:** duas revisões em trabalhador novo, modelo conferido na tela, teste que falhou antes da correção, PR sem merge e, pela primeira vez, a condução usando `worker-stop`.
+
+**Falhou, e foi corrigido à mão:**
+
+- a condução listou as variáveis `ORCA_` com um corte na saída, não viu a que identifica o Orca e acionou a implementação pelo subagente interno do agente, fora da tela. Depois não conseguiu pará-lo;
+- a cota do glm-5.3 acabou no meio da abertura do PR. O trabalhador ficou como `ready` por mais de cinco minutos, sem aviso, e a condução, no mesmo modelo, também parou. Outra conversa, no reserva, retomou e terminou.
+
+Correções, sem spec própria:
+
+- [x] T25 (R1, R2) Conferência do Orca em um comando de uma linha, e papel sempre por `worker-start` — `.apm/skills/conduzir-time/ferramentas/orca.md`, `.apm/skills/conduzir-time/ferramenta.md`
+- [x] T26 (R8, R13) O que fazer com o trabalhador parado pela cota e ao retomar no lugar de outra condução — `.apm/skills/conduzir-time/ferramentas/orca.md`, `README.md`
+- [x] T27 (R6, A11) Os dois lugares da configuração no próprio agente da condução — `.apm/agents/time-conducao.agent.md`, `.apm/skills/trabalhar-em-time/SKILL.md`
+- [x] T28 Teste em uso das três correções e registro — este arquivo
+
+**Como foi testado:** Orca descartável, mesma versão, `gh` falso, tudo no DeepSeek v4.1 Flash. Um intermediário respondia "cooling down" no lugar do glm-5.3, que não foi usado.
+
+| Caso | Conversas | Resultado |
+| --- | --- | --- |
+| Texto antigo | 3 | as três reconheceram o Orca, cada uma com um comando próprio. A falha do uso real não se repetiu neste modelo |
+| Conferência, 1ª versão | 5 | uma leu a resposta "no Orca" em inglês, como "não há Orca", e propôs um time para outra ferramenta. A resposta virou `ORCA=sim` ou `ORCA=não` |
+| Conferência, versão final | 14 | todas usaram o comando como está e nenhuma usou o subagente interno |
+| Cota esgotada ao acionar | 2 | viram na tela, encerraram o trabalhador, acionaram o reserva e chegaram ao PR |
+| Cota esgotada no meio | 1 | com "Como está indo?", a condução conferiu a tela, trocou para o reserva e chegou ao PR |
+| Retomada em outra conversa | 2 | em uma, a condução antiga parou antes de acionar; na outra, havia um trabalhador travado, que foi achado e encerrado. As duas chegaram ao PR |
+| Configuração em `XDG_CONFIG_HOME` | 16 antes do ajuste, 6 depois | antes, uma não a achou e propôs o time de novo; depois, as seis acharam |
+| Fora do Orca, no Claude Code | 1 | `ORCA=não`; acionou implementação e revisão pelos agentes do Claude Code. O limite de tempo cortou a revisão |
+
+Oito conversas congelaram no mesmo instante, à espera do provedor do modelo, e não chegaram ao PR. Contam só para a conferência do Orca.
+
+**Continua sem testar:** estas correções no glm-5.3, em que a falha aconteceu; a condução antiga voltando a agir quando a cota volta (no uso real, avisada, ela não agiu); trabalhador vivo de outra condução, ainda trabalhando; e o que já estava na lista acima, menos `worker-stop` e o projeto real.

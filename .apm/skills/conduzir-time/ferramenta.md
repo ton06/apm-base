@@ -4,7 +4,7 @@ Aqui, "ferramenta" é o programa em que esta conversa roda. As regras do time s�
 
 ## Antes de usar um recurso dela
 
-Leia o começo de cada arquivo da pasta [ferramentas/](ferramentas/): ele diz quais recursos identificam a ferramenta. Se esses recursos existirem nesta conversa, leia o arquivo inteiro e siga-o. Se nenhum combinar, siga a tabela abaixo com o que a ferramenta oferecer. Não pergunte ao usuário qual é a ferramenta.
+Leia o começo de cada arquivo da pasta [ferramentas/](ferramentas/): ele diz quais recursos identificam a ferramenta. Se ele trouxer um comando para conferir, rode-o como está escrito, sem trocar nem cortar a saída. Se esses recursos existirem nesta conversa, leia o arquivo inteiro e siga-o. Se nenhum combinar, siga a tabela abaixo com o que a ferramenta oferecer. Não pergunte ao usuário qual é a ferramenta.
 
 O arquivo de uma ferramenta diz só **como** fazer. Se ele contrariar uma regra do time, como autorização, revisão independente ou parada, vale a regra.
 

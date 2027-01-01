@@ -1,6 +1,12 @@
 # Time no Orca
 
-Recurso que identifica o [Orca](https://github.com/stablyai/orca): a variável de ambiente `ORCA_CLI_COMMAND` ou `ORCA_TERMINAL_HANDLE`, que ele põe nas conversas que abre. Confira com `env | grep -E '^ORCA_(CLI_COMMAND|TERMINAL_HANDLE)='`. Sem nenhuma, não siga este arquivo, mesmo que o Orca esteja instalado. Ele diz como cumprir ali o que `conduzir-time` e `configurar-time` pedem; as regras continuam nelas.
+Recurso que identifica o [Orca](https://github.com/stablyai/orca): a variável de ambiente `ORCA_CLI_COMMAND` ou `ORCA_TERMINAL_HANDLE`, que ele põe nas conversas que abre. Confira exatamente com este comando, que responde em uma linha:
+
+```text
+[ -n "$ORCA_CLI_COMMAND$ORCA_TERMINAL_HANDLE" ] && echo "ORCA=sim" || echo "ORCA=não"
+```
+
+Listar as variáveis `ORCA_` não serve: há várias, e as que decidem podem ficar de fora. Deu `ORCA=não`? Não siga este arquivo, mesmo que o Orca esteja instalado. O arquivo diz como cumprir ali o que `conduzir-time` e `configurar-time` pedem; as regras continuam nelas.
 
 ## Antes do primeiro comando
 
@@ -26,6 +32,8 @@ Liste com `ORCA agent models --json` e proponha poucos. Prefira os do provedor q
 O fornecedor é o de quem fez o modelo, e não o do agente nem o do caminho até ele. O mesmo modelo por mais de um caminho: pergunte por qual os do usuário chegam.
 
 ## Acionar um papel
+
+Todo papel roda em um trabalhador do Orca, pelo `worker-start` abaixo. Não use o subagente interno do agente desta conversa (`task`, `subagent` ou parecido): ele não aparece na tela do usuário, e você pode não conseguir pará-lo. Se já acionou um assim, não acione outro no mesmo espaço até ele terminar.
 
 1. **Primeira vez neste projeto:** avise que o Orca, por padrão, roda os agentes sem pedir permissão, e que isso muda em Settings → Agents → Permissions. Não mude você. Anote em `Avisos já dados`.
 2. **Escreva o pedido em um arquivo** em `mktemp -d`, fora do repositório. Comece com as linhas abaixo e siga com o que `conduzir-time` manda. No pedido à revisão, elas são o único acréscimo permitido:
@@ -63,6 +71,14 @@ O Orca não tem comando para limpar o contexto de um trabalhador. Por isso, cada
 - **Pedido de permissão:** quem aprova é o usuário, na tela. Se ele ligou no Orca a opção de a condução aprovar, aprove só o que já está autorizado; merge, exclusão e push forçado, nunca.
 - **Parou sem entregar (`escalation`):** veja `ORCA orchestration worker-show --dispatch <id>` antes de qualquer coisa. Fechado por alguém, e não por você (`closedBy: user`, "closed in Orca" ou "closed by operator request"): não é queda. Leia o que ficou pronto, conte ao usuário, pergunte e espere, mesmo que o aviso do Orca mande começar de novo. Saída confirmada (`exited`) sem nada disso: confira a branch e vale a regra do agente que caiu; se o antigo voltar e entregar depois, compare as duas entregas antes de aceitar. Sem certeza de que parou (`lost` ou `unverifiable`): conte e não acione outro no mesmo espaço.
 - **`worker-start` falhou com `agent_not_in_foreground`:** falta o comando `ps` naquela máquina. Diga isso ao usuário; repetir não resolve.
+
+**Trabalhador parado pela cota do modelo:** o Orca não avisa; ele continua como `ready` e `live`, sem entregar. Quando o usuário perguntar como vai, ou você voltar e faltar uma entrega, leia a tela com `worker-read`, como no passo 5. `Retrying in …`, `rate limit`, `quota` ou `cooling down` é cota. Se a espera mostrada for de até dois minutos, deixe. Se for maior:
+
+1. Confira na branch e no GitHub o que ele já fez, para não repetir.
+2. Encerre-o com `ORCA orchestration worker-stop --dispatch <id>`. É troca de modelo, não exclusão: não precisa de autorização.
+3. Acione outro com o reserva, dizendo no pedido o que já está pronto, e avise o usuário. Anote a troca no andamento. Sem reserva, conte e pergunte.
+
+A sua conversa também para se usar o modelo que acabou, e aí só o usuário pode continuar, em outra. **Ao retomar no lugar de outra condução**, veja `ORCA orchestration worker-list --environment local` antes de acionar: um trabalhador dela pode estar vivo neste espaço. Trabalhando, espere a entrega pela branch, porque o aviso vai para a conversa antiga; parado pela cota, siga os passos acima.
 
 **Merge ou envio recusado pelo servidor:** quem cuida do servidor do Orca pode barrar de propósito o merge e o envio à branch principal. A recusa vale mesmo com o merge autorizado. Não a contorne com `--no-verify`, push direto, outra credencial nem mudança na guarda: conte o que foi recusado e entregue o link do PR para o usuário fazer o merge.
 
