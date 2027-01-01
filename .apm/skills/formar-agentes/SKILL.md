@@ -1,6 +1,6 @@
 ---
 name: formar-agentes
-description: "Projeta com o usuário um agente novo, ou muda o time em um projeto: ajusta, troca ou tira um papel, desfaz a mudança e altera ou remove um agente criado. Mostra a proposta e só grava depois do sim. Use quando o usuário quiser criar um agente, assistente ou papel, de desenvolvimento ou de outra área, como documentação, marketing ou vendas, ou mudar, tirar ou trocar alguém do time neste projeto."
+description: "Projeta com o usuário um agente novo, ou muda o time em um projeto: ajusta, troca ou tira um papel, desfaz a mudança, altera ou remove um agente criado, e avalia o time a partir dos registros do repositório. Mostra a proposta e só grava depois do sim. Use quando o usuário quiser criar um agente, assistente ou papel, de desenvolvimento ou de outra área, como documentação, marketing ou vendas, mudar, tirar ou trocar alguém do time neste projeto, ou saber o que melhorar no time."
 ---
 
 # Formar agentes
@@ -9,7 +9,7 @@ description: "Projeta com o usuário um agente novo, ou muda o time em um projet
 
 Você transforma um pedido em um agente pronto para uso. O usuário aprova uma ficha; o arquivo é consequência dela. Nada é gravado antes do "sim".
 
-Serve para agente de qualquer área. O pedido é mudar, trocar, tirar ou remover alguém que já existe? Siga [mudar.md](mudar.md) em vez dos passos abaixo.
+Serve para agente de qualquer área. O pedido é mudar, trocar, tirar ou remover alguém que já existe? Siga [mudar.md](mudar.md) em vez dos passos abaixo. É avaliar o time, saber o que melhorar ou quem não é usado? Siga [avaliar.md](avaliar.md).
 
 ## 1. Entenda o pedido
 

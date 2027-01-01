@@ -17,11 +17,11 @@ Cada agente `time-*` tem um papel. O papel diz o que fazer; esta skill diz como 
 | implementação | `time-implementacao` | código, testes e correção de bugs |
 | revisão | `time-revisao` | procurar falhas em specs e implementações |
 | QA | `time-qa` | exercer o publicado pela tela e registrar os achados |
-| formação | `time-formacao` | criar agentes e adaptar os papéis ao projeto com o usuário, fora do ciclo de entrega |
+| formação | `time-formacao` | criar agentes, adaptar os papéis ao projeto e avaliar o time com o usuário, fora do ciclo de entrega |
 
 O projeto pode ter outros agentes `time-*`, criados pela formação. O arquivo de cada um diz o trabalho dele.
 
-A formação conversa direto com o usuário, porque ele precisa aprovar cada ficha e cada mudança: ninguém a aciona como subagente. Diga a ele para abrir uma conversa com ela e entregue o recado pronto.
+A formação conversa direto com o usuário, porque ele precisa aprovar cada ficha e cada mudança: ninguém a aciona como subagente. Pedido para avaliar o time ou dizer o que melhorar nele também é dela: não avalie nem adiante uma opinião. Diga a ele para abrir uma conversa com ela e entregue o recado pronto.
 
 ## Mudanças deste projeto
 

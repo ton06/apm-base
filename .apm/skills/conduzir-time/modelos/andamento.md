@@ -8,7 +8,7 @@
 
 ## Equipe
 
-Quem o usuário aceitou para este trabalho. Agente que falta entra como "a criar". Em trabalho com código, as quatro primeiras linhas ficam sempre: complete-as, sem apagar nenhuma. Em trabalho sem código, apague as quatro. Papel trocado no projeto leva o substituto na linha dele: "<nome> (implementação, por `time-<trabalho>`)".
+Quem o usuário aceitou para este trabalho. Agente que falta entra como "a criar". Em trabalho com código, as quatro primeiras linhas ficam sempre: complete-as, sem apagar nenhuma. Em trabalho sem código, apague as quatro. Em correção sem spec, deixe só quem participa dela: implementação, revisão e, se houver publicação, QA. Papel trocado no projeto leva o substituto na linha dele: "<nome> (implementação, por `time-<trabalho>`)".
 
 | Quem | Por quê | Quando atua | Modelo |
 | --- | --- | --- | --- |

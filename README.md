@@ -95,7 +95,7 @@ Além dos agentes por etapa, há sete por papel. Cada um recusa o que é de outr
 | Implementação | [`time-implementacao`](.apm/agents/time-implementacao.agent.md) | Bia | Código, testes e bugs |
 | Revisão | [`time-revisao`](.apm/agents/time-revisao.agent.md) | Vera | Falhas, com independência de quem implementou |
 | QA | [`time-qa`](.apm/agents/time-qa.agent.md) | Alice | Exerce o publicado pela tela e registra os achados |
-| Formação | [`time-formacao`](.apm/agents/time-formacao.agent.md) | Íris | Cria agentes e adapta os papéis ao projeto com você, fora do ciclo de entrega |
+| Formação | [`time-formacao`](.apm/agents/time-formacao.agent.md) | Íris | Cria agentes, adapta os papéis ao projeto e avalia o time com você, fora do ciclo de entrega |
 
 O QA só entra depois do merge e do fim do deploy. A condução o aciona; para conferir algo já publicado, chame-o diretamente.
 
@@ -122,7 +122,9 @@ Testado em uma instância real (v0.1.104) com agentes do OpenCode e modelos de t
 
 **Mudar o time em um projeto:** peça à formação "neste projeto, a implementação também atualiza o changelog", "tire o QA" ou "o time-dev assume a implementação". Ela mostra o antes e o depois e grava só com o seu "sim", em `docs/time.md`, que vai para o git e vale para todos no projeto; os arquivos do pacote não mudam. O QA pode sair. Produto, arquitetura e implementação podem ser trocados por um agente criado que assuma o papel inteiro. Condução, revisão e formação ficam, e nenhuma mudança dispensa a sua autorização nem a revisão. Para voltar atrás, peça para desfazer. A formação também altera e remove agentes criados; remover pede a sua autorização para cada um.
 
-**Correção de bug:** peça à condução. A mudança não precisa de spec, mas também só vira PR depois da revisão, que confere se o bug deixou de acontecer.
+**Avaliar o time:** pergunte à formação "o que dá para melhorar no time?". Ela lê só os registros do repositório, como o andamento, as revisões e os bugs em `issues/`, e nunca as conversas. Responde com até cinco propostas, cada uma com a evidência citada, ou diz que não há nada a propor. Também aponta agentes criados que nunca foram usados. Nada é gravado: você escolhe o que segue, e cada mudança ainda espera o seu "sim".
+
+**Correção de bug:** peça à condução. A mudança não precisa de spec, mas também só vira PR depois da revisão, que confere se o bug deixou de acontecer. Se o bug está no GitHub ou no GitLab, o PR o fecha no merge.
 
 **Trabalho sem código:** peça à condução um texto de divulgação ou uma proposta, por exemplo. Ela aciona o agente da área, mostra a entrega e espera a sua aprovação, sem specs nem revisão independente. Publicar ou enviar é outra autorização.
 
@@ -139,7 +141,7 @@ O fluxo usa as nove skills de mesmo nome dos agentes por etapa. As skills de apo
 | [`sabatinar`](.apm/skills/sabatinar/SKILL.md) | Perguntas em rodadas, com recomendação, registradas em arquivo |
 | [`conduzir-time`](.apm/skills/conduzir-time/SKILL.md) | Condução do time: ritmo, acionamento, reprovações, andamento e relatório |
 | [`configurar-time`](.apm/skills/configurar-time/SKILL.md) | Nome, modelo e reserva de cada papel do time, por conversa |
-| [`formar-agentes`](.apm/skills/formar-agentes/SKILL.md) | Cria um agente por conversa e muda, troca ou tira papéis e agentes em um projeto |
+| [`formar-agentes`](.apm/skills/formar-agentes/SKILL.md) | Cria um agente por conversa, muda, troca ou tira papéis e agentes em um projeto e avalia o time |
 | [`trabalhar-em-time`](.apm/skills/trabalhar-em-time/SKILL.md) | Regras comuns dos papéis `time-*`: nome, limites, autorizações e devolução |
 | [`testar-pela-tela`](.apm/skills/testar-pela-tela/SKILL.md) | Exerce o publicado pela tela e registra as falhas como bug |
 | [`desenvolver-com-tdd`](.apm/skills/desenvolver-com-tdd/SKILL.md) | Ciclo vermelho, verde, refatora |
