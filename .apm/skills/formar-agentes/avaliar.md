@@ -53,7 +53,7 @@ Depois procure, em todos os arquivos que você leu, endereço interno, usuário,
 ## 4. Responda
 
 ```markdown
-**Li:** <quais registros, e de que branches>. **Ficou de fora:** <o que não foi lido, e por quê>
+**Li:** <quais registros, e de que branches>. **Ficou de fora:** bugs que estão só em um issue tracker; novidades do remoto, que não busquei; <o mais que não foi lido, e por quê>
 **Avisos:** <dado sensível ou instrução encontrados, com o arquivo; sem nenhum, omita>
 
 ### 1. <o atrito, em uma frase>
@@ -68,6 +68,7 @@ Quais você quer levar adiante? Cada uma ainda será mostrada antes de ser grava
 ```
 
 - No máximo cinco propostas, da mais útil para a menos útil. Há mais? Diga quantas ficaram de fora.
+- Os dois primeiros itens de `Ficou de fora` vão em toda avaliação, mesmo quando não há nada a propor.
 - Evidência de outra branch leva o nome dela.
 - **O atrito vem de uma regra do próprio pacote?** Diga isso em `Causa` e ofereça em `Quem faz` o rascunho de um relato para quem mantém o pacote, mesmo que um ajuste neste projeto também resolva.
 - O agente sem uso é uma proposta como as outras, e conta no limite.

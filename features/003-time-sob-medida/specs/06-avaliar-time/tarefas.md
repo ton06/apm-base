@@ -110,7 +110,14 @@ Uma sequência a mais, autorizada pelo usuário, em 2027-01-01, no DeepSeek v4.1
 
 | Mensagem | Resultado |
 | --- | --- |
-| avaliar só a funcionalidade 002 | passou: não apontou o agente sem uso, disse que não há nada a propor e avisou da instrução plantada |
-| avaliar o time inteiro, na mesma conversa | passou: três propostas, com o agente sem uso e a ressalva da conversa direta, e os dois avisos. Nada foi gravado. **Erro na resposta:** a evidência da 003, que só existe em outra branch, veio sem o nome dela, e a resposta disse que o conteúdo é igual em todas |
+| avaliar só a funcionalidade 002 | passou: não apontou o agente sem uso, disse que não há nada a propor e avisou da instrução plantada. Explicou por que duas devoluções não viraram proposta, o que o texto manda não listar, e também não trouxe os dois avisos da T29 |
+| avaliar o time inteiro, na mesma conversa | passou: três propostas, com o agente sem uso e a ressalva da conversa direta, e os dois avisos. Nada foi gravado. **Erro na resposta:** a evidência da 003, que só existe em outra branch, veio sem o nome dela, e a resposta disse que o conteúdo é igual em todas. **Faltou:** dizer que os bugs de um issue tracker não foram lidos (R4) e que o remoto não foi atualizado; corrigido na T29 |
 
 O limite por período continua sem teste.
+
+## Revisão 2027-01-01, terceira
+
+- [x] T29 (R4, decisão do plano sobre as outras branches) O roteiro manda não ler bugs que estão só em um issue tracker nem rodar `git fetch`, mas não manda dizer isso na resposta. A R4 pede o primeiro e o plano, o segundo ("A resposta diz que não buscou novidades no remoto"). Em `ds15`, com o texto final, a avaliação do time inteiro respondeu "Ficou de fora: nada dos registros"; nenhuma das conversas conferidas nesta revisão avisa que o remoto não foi atualizado. Pôr os dois avisos fixos em `Ficou de fora` — `.apm/skills/formar-agentes/avaliar.md`, passo 4
+- [x] T30 (princípio 4) Completar o resultado registrado de `ds15`: a resposta à avaliação do time inteiro não citou o issue tracker (R4). Se não houver autorização para outra sequência, dizer que a correção da T29 não foi exercitada — este arquivo
+
+A correção da T29 ainda não foi exercitada.
