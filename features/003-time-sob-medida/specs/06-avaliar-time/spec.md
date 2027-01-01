@@ -37,7 +37,7 @@ Sem sabatina própria: respondem a esta fatia as decisões P7, P8 e P16 da funci
 ### Agentes sem uso
 
 - **R14**: a avaliação deve apontar o agente criado no projeto que não aparece em nenhum trabalho feito depois da criação dele. Diz que a conversa direta com um agente não deixa registro, e por isso ele pode estar em uso.
-- **R15**: não deve apontar como sem uso um agente criado depois do último trabalho, um que substitui um papel, nem um papel do pacote. Agente da pasta pessoal só é citado como não usado neste projeto, sem proposta de remoção.
+- **R15**: não deve apontar como sem uso um agente criado depois do último trabalho, um que substitui um papel, nem um papel do pacote. Agente da pasta pessoal só é citado como não usado neste projeto, sem proposta de remoção. Avaliação limitada a uma funcionalidade ou a um período não aponta agente sem uso.
 
 ### Da proposta à mudança
 

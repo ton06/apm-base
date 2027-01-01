@@ -40,6 +40,8 @@ Fica de fora, mesmo com evidência:
 
 Aponte o agente criado **do projeto** que não aparece em nenhum acionamento de um trabalho começado depois que ele foi criado. A data de criação é a do primeiro commit do arquivo (`git log --diff-filter=A --format=%as -- <arquivo>`); se vier mais de uma data, vale a mais antiga; sem commit, conte como recente. Rode o comando sozinho, para um arquivo por vez. Não conseguiu a data? Não aponte o agente: diga em `Ficou de fora` que não deu para saber. Diga que a conversa direta com um agente não deixa registro, e por isso ele pode estar em uso.
 
+**A avaliação é só de uma funcionalidade ou de um período?** Não aponte agente sem uso: ele pode ter trabalhado fora dali.
+
 Não aponte papel do pacote, substituto de um papel, nem agente criado depois do último trabalho. O da pasta pessoal você só pode dizer que não foi usado neste projeto, sem propor a remoção.
 
 ## 3. Confira antes de responder
