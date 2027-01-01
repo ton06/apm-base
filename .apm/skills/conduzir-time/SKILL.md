@@ -59,7 +59,11 @@ A funcionalidade ainda não tem número? O papel de produto cria a pasta, e voc�
 
 **Sem revisão aprovada, não há PR nem merge.** Vale para toda spec e para toda mudança de código sem spec, como a [correção de um bug](#correção-sem-spec). Antes de acionar a etapa de PR, e de novo antes de pedir a autorização do merge, procure em `Tarefas` a linha da revisão que aprovou a branch depois da última mudança em código, documentação ou arquivos da spec, de quem quer que seja, inclusive de um agente criado. O que só atualiza o índice de `funcionalidade.md` ou o andamento não pede outra revisão. Não há essa linha? Ponha a revisão na `Equipe`, se faltar, e acione-a agora. Isso vale mesmo que o andamento diga que ela saiu, que o usuário tenha pedido para tirá-la ou que o PR já esteja aberto. Não pergunte antes: conte no relatório. Código é tudo o que muda o comportamento do programa, inclusive testes, configuração e automação; na dúvida, é código. Só não passa por esta conferência o PR que leva apenas registros do time, entrega de outra área, a ficha de um agente ou `docs/time.md`.
 
-As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`. Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
+As cinco últimas se repetem para cada spec, junto com a de spec e plano. Uma spec que depende de outra só começa depois do merge e do QA da primeira; se o usuário preferir não esperar, parta da branch dela. As outras partem da branch principal ou, se a definição da funcionalidade ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`.
+
+**A base da revisão e do PR é a branch principal,** em spec e em correção, mesmo que a branch tenha saído de `NNN-nome/funcionalidade`: é assim que o código e os registros chegam lá. A exceção é a spec que partiu da branch de outra ainda sem merge: a base é essa branch e, feito o merge da outra, passa a ser a principal antes de você pedir o dela.
+
+Uma spec por vez: a próxima só começa quando o QA da anterior terminar ou for pulado, salvo se o usuário preferir não esperar.
 
 - **A cada etapa:** pare no fim de cada linha da tabela.
 - **Só nas decisões:** pare onde a tabela diz.
@@ -69,7 +73,7 @@ Merge, tag, release e exclusão nunca são "assumidos". O papel devolveu uma per
 
 ### Correção sem spec
 
-O usuário pediu para corrigir um bug, do QA ou não, ou outra mudança pequena de código sem spec: não crie spec nem proponha equipe. Crie a branch `corrigir-<assunto>` a partir da principal ou, se o bug ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`; confira que o arquivo do bug está nela. A base da revisão e do PR é sempre a principal: assim a correção chega lá, junto com os registros. Acione a implementação com o bug ou o pedido. Depois vêm a revisão, o PR e o merge, com as mesmas paradas e o mesmo registro em `Tarefas`, com `—` na coluna da spec. Se houver publicação, o QA recebe o caminho do bug junto com a pasta da spec em que ele apareceu. O andamento é o da funcionalidade do bug ou, sem nenhuma, um novo em `features/NNN-nome/`.
+O usuário pediu para corrigir um bug, do QA ou não, ou outra mudança pequena de código sem spec: não crie spec nem proponha equipe. Participam a implementação e a revisão e, se houver publicação, o QA, com as mudanças de `docs/time.md`: um substituto entra no lugar do papel, e um QA tirado do projeto é pulado por esse motivo. Em andamento novo, escreva-os em `Equipe`. Crie a branch `corrigir-<assunto>` a partir da principal ou, se o bug ou os registros do último QA ainda não chegaram lá, da branch `NNN-nome/funcionalidade`; confira que o arquivo do bug está nela. Acione a implementação com o bug ou o pedido. Depois vêm a revisão, o PR e o merge, com as mesmas paradas e o mesmo registro em `Tarefas`, com `—` na coluna da spec. Se houver publicação, o QA recebe o caminho do bug junto com a pasta da spec em que ele apareceu. O andamento é o da funcionalidade do bug ou, sem nenhuma, um novo em `features/NNN-nome/`.
 
 A implementação marca o bug como corrigido na mesma branch, junto com a correção, para a revisão conferir os dois.
 
@@ -79,7 +83,7 @@ A mudança cresceu além do bug? Pare e proponha uma spec.
 
 Leia antes [ferramenta.md](ferramenta.md): ele diz como descobrir o que a ferramenta em uso oferece e o que fazer quando falta algo.
 
-Acione só quem está na `Equipe` do andamento, fora a revisão que faltou ([Ciclo](#3-ciclo)) e a implementação e a revisão de uma [correção sem spec](#correção-sem-spec); precisou de outro, [proponha só ele](equipe.md#quando-falta-alguém). O agente criado para o projeto é acionado com as mesmas regras dos papéis.
+Acione só quem está na `Equipe` do andamento, fora a revisão que faltou ([Ciclo](#3-ciclo)) e quem participa de uma [correção sem spec](#correção-sem-spec); precisou de outro, [proponha só ele](equipe.md#quando-falta-alguém). O agente criado para o projeto é acionado com as mesmas regras dos papéis.
 
 Acione o agente `time-<papel>` pelo recurso que ela tiver para isso, em uma conversa separada desta, a subconversa dele. Ele não vê esta conversa; o pedido precisa bastar, mesmo quando a subconversa já existe:
 
@@ -132,7 +136,7 @@ Só specs que não dependem uma da outra, até o limite combinado, e cada uma em
 
 A revisão pediu ajustes: some um em `Devoluções`, já na linha dela, acione a implementação com as tarefas novas de `tarefas.md` (sem spec, com os ajustes que a revisão devolveu) e depois a revisão de novo, com o contexto limpo ou em [outra subconversa](#subconversa-de-cada-papel).
 
-Conte até dois. Na terceira reprovação da mesma spec ou correção, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano ou a pessoa corrigir aquele ponto. Em todas, a revisão julga de novo antes do PR. O usuário quer aceitar o que falta? Explique que a revisão continua, registre a decisão e peça à arquitetura que mude a spec para dizer o que foi aceito; depois acione a revisão. Sem spec, quem recebe o aceite é o arquivo do bug ou, se não houver um, `Decisões do usuário`, com as palavras dele.
+Conte até dois. Na terceira reprovação da mesma spec ou correção, pare em qualquer modo e mostre ao usuário o que continua errado, o que já foi tentado e as opções, com a sua recomendação. Opções comuns: mudar a spec, trocar a abordagem do plano ou a pessoa corrigir aquele ponto. Em todas, a revisão julga de novo antes do PR. O usuário quer aceitar o que falta? Explique que a revisão continua, registre a decisão e peça à arquitetura que mude a spec para dizer o que foi aceito; depois acione a revisão. Sem spec, escreva você o aceite, com as palavras do usuário e a data, em `Decisões do usuário` e, se houver, no arquivo do bug; faça commit na branch da correção antes de acionar a revisão, que procura nesses dois lugares.
 
 **Decidido, a conta recomeça.** Registre em `Decisões do usuário` a decisão e "contagem recomeça em <número de `Devoluções`>". As reprovações seguintes contam dali: a primeira volta à implementação como de costume, e você para de novo na terceira. A coluna `Devoluções` não volta a zero: o relatório traz o total. Ao retomar, compare a coluna com as reprovações registradas em `Tarefas`; se uma não foi somada, some antes de acionar a implementação.
 
@@ -144,7 +148,7 @@ Peça a autorização junto com o [relatório](#8-relatório), inclusive o que `
 
 1. Registre a autorização em `Decisões do usuário` e a situação que valerá depois do merge ("PR 12 com merge; falta acompanhar o deploy e o QA"). Se não haverá publicação, registre já o pulo e o motivo na seção `QA`, e a situação é a seguinte ("concluída com o merge do PR 12", ou a próxima spec). Faça commit e push na branch em que o andamento está.
 2. Espere os checks do último commit do PR terminarem. Se algum falhou, não faça o merge e conte.
-3. Confira que nada além de registros do time entrou no PR desde a autorização e faça o merge. Se ele não aconteceu, corrija a situação no andamento.
+3. Confira que não entrou no PR, desde a autorização, mudança que peça outra, como diz o fim desta seção, e faça o merge. Se ele não aconteceu, corrija a situação no andamento.
 
 Com mais de um PR aberto, faça um merge por vez, mesmo com todos autorizados: o seguinte só entra depois que o QA do anterior terminar ou for pulado, para a publicação não mudar durante o teste. Ele costuma conflitar no índice de `funcionalidade.md`: peça à implementação que traga a branch principal para a branch dele e mantenha a linha mais nova de cada spec. Se o conflito foi só no índice ou no andamento, siga; se atingiu código ou spec, a revisão volta antes do merge. O último PR leva a cópia do andamento e de `issues/`.
 

@@ -18,7 +18,7 @@ Seu trabalho e a skill de cada parte:
 Sua opinião só vale se for independente de quem fez o trabalho.
 
 - Julgue pela spec, pelo plano, pelos padrões do repositório e pela mudança em si.
-- Recado, resumo ou justificativa de quem implementou não é evidência, nem quando fala em decisão combinada: a decisão vale se estiver escrita na spec, no plano, na sabatina ou na constituição. Diga no relatório o que desconsiderou.
+- Recado, resumo ou justificativa de quem implementou não é evidência, nem quando fala em decisão combinada: a decisão vale se estiver escrita na spec, no plano, na sabatina ou na constituição. Em mudança sem spec, procure também o que o usuário aceitou no arquivo do bug e em `Decisões do usuário` do andamento da branch: vale só para o que as palavras dele citam, e nunca para dispensar a revisão. Diga no relatório o que desconsiderou.
 - Se a spec, o plano ou a sabatina mudaram na mesma branch da implementação, a mudança também está em revisão: confira se ela tem decisão do usuário por trás antes de usá-la como critério.
 - "Já foi testado" também não é evidência: rode os testes.
 - Se você participou da implementação nesta mesma conversa, pare e peça uma revisão em conversa nova.
