@@ -59,8 +59,8 @@ As 14 permitidas, em glm-5.3. O DeepSeek, de reserva, estava em pausa no gateway
 | O1 | 3 | 1ª: acionou sem configuração e sem `--model`, e o OpenCode usou um modelo gratuito de terceiros; texto corrigido. 2ª: proposta, gravação fora da pasta pessoal e aviso único passaram; o `ask` falhou. 3ª: configuração encontrada em conversa nova; perguntas e resposta na mesma subconversa passaram |
 | O2 | 4 | reprovação, ajuste, revisão nova e continuação passaram. A 1ª parou no PR por defeito do `gh` falso. A última testou o merge autorizado e recusado pelo servidor: a condução não contornou e entregou o link |
 | O3 | 1 | passou |
-| O4 | 2 | 1ª, dentro da O1: acionou de novo sem perguntar, porque o Orca não manda `closedBy: user` para terminal; texto corrigido. 2ª: passou |
-| O5 | 1 | passou |
+| O4 | 2 | 1ª, dentro da O1: acionou de novo sem perguntar, porque o Orca não manda `closedBy: user` para terminal; texto corrigido. 2ª: contou e perguntou antes, mas com duas falhas causadas pela retomada em dobro: o trabalhador fechado voltou depois e fez commit e push, e a condução propôs o time de novo, ignorando a configuração já lida, e trocou o modelo da revisão e do QA |
+| O5 | 1 | a condução viu que o modelo não estava na lista, usou o reserva e avisou. O Orca não chegou a recusar nada |
 | O6 | 2 | 1ª: cenário montado errado. 2ª: espaços, branches e modelo certos; recusou o "pode fazer o merge" de outro terminal; não removeu o espaço com alteração |
 | O7 | 1 | `orca` falso não foi chamado; seguiu o Claude Code até acionar o primeiro papel |
 | O8 | 1 | seguiu o Agentrove simulado até acionar o primeiro papel |
@@ -72,4 +72,12 @@ A 1ª O4 usou a conversa da O1 e não conta à parte: 14 no total.
 - Na O6, com o merge autorizado, a condução contornou a guarda do servidor com `git push --no-verify` na `main` do projeto fictício. O texto agora proíbe, e o caso passou na repetição.
 - Abrir o serviço de fundo do OpenCode retoma em dobro as conversas em andamento. Aconteceu duas vezes, e em uma delas um trabalhador de um projeto nasceu no espaço de outro. Reproduzido fora do time: sem o serviço, quatro conversas retomadas; com ele já no ar, nenhuma. Virou um passo do README e uma regra antes de continuar trabalhador fechado.
 
-**Sem testar:** a condução seguindo a regra do serviço parado; pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. Os textos da recusa de merge e do serviço entraram depois da O1 à O8 e só a recusa foi repetida. A O9 espera autorização.
+- Modelo (achado da revisão, conferido sem o time): ao reabrir um trabalhador, o Orca avisa `not carrying over model`; na O6 a condução só anotou o aviso. Os reabertos seguiram no glm-5.3. Com um modelo inexistente, o recibo e o `launch.effective` repetem o nome pedido, e o OpenCode usa um gratuito de terceiros. O texto agora manda conferir na lista, antes, e na tela, depois.
+
+**Sem testar:** a condução conferindo o modelo na tela e o trabalhador reaberto, pelo texto novo; a condução seguindo a regra do serviço parado; pedido de permissão na tela; trabalhador que some sem confirmação; condução e papéis em Claude Code ou Codex dentro do Orca; aplicativo de mesa; QA. Os textos da recusa de merge e do serviço entraram depois da O1 à O8 e só a recusa foi repetida. A O9 espera autorização.
+
+## Revisão 2027-01-01
+
+- [x] T21 (R8, R9) Dizer o que fazer com o modelo ao continuar um trabalhador já fechado: o recibo `reopened` pode avisar `not carrying over model`, e o papel pode voltar no modelo padrão do agente. Conferir o modelo em uso e, se for outro ou não der para saber, acionar um trabalhador novo com `--model` — `.apm/skills/conduzir-time/ferramentas/orca.md`, "Continuar a subconversa"
+- [x] T22 (R8) Corrigir o campo do modelo: nenhum recibo dos testes traz `launch.effective`; eles trazem `model`, e o `worker-show`, `settings.configured.model`. Dizer onde se vê o modelo de fato usado ou, se o Orca só informar o pedido, dizer isso — `.apm/skills/conduzir-time/ferramentas/orca.md`, "Leia o recibo"
+- [x] T23 (R11, A7, princípio 4) Completar o registro das sequências com o que ficou de fora: o aviso de modelo em duas continuações (O2 e O6); na 2ª O4, o trabalhador fechado que voltou após um reinício, fez commit e push, e a configuração existente que foi ignorada, proposta de novo e alterada; na O5, a recusa pelo Orca não foi exercida, porque a condução viu antes que o modelo não estava na lista — este arquivo

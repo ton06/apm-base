@@ -37,17 +37,19 @@ O fornecedor é o de quem fez o modelo, e não o do agente nem o do caminho até
    ```
 
    O Orca não escolhe o agente `time-<papel>` sozinho: sem essa linha, o papel roda sem as regras dele.
-3. **Acione:**
+3. **Confira o modelo na lista** de `ORCA agent models --json`. Não está lá? Use o reserva e avise. O Orca não recusa um modelo que não existe: o OpenCode troca por um gratuito de terceiros, sem avisar.
+4. **Acione:**
 
    ```text
    ORCA orchestration worker-start --environment local --spec-file <arquivo> --task-title "<Nome> (<papel>): <NNN-nome>" --worktree current --agent <agente> --model <modelo> --json
    ```
 
    No título, acrescente a spec na revisão, no QA e quando houver specs em paralelo.
-4. **Leia o recibo.** Anote no andamento o modelo de `launch.effective`, e não o que você pediu. Modelo recusado: use o reserva e avise. O `dispatchId` é o endereço da subconversa; não o grave no repositório. O recibo se perdeu ou o comando foi interrompido? Veja `ORCA orchestration worker-list --environment local` antes de repetir: o trabalhador pode ter nascido. Faça o mesmo se a conversa disser que o servidor reiniciou: outra cópia dela pode ter feito o que você ia fazer.
-5. **Encerre a vez**, dizendo quem está com a bola. Não consulte nem rode `check` em repetição: o Orca acorda você.
+5. **Confira o modelo na tela do trabalhador:** `ORCA orchestration worker-read --dispatch <id> --source terminal --limit 60`. No OpenCode, é a linha `Build · <modelo> <provedor>` do rodapé. O recibo e o `worker-show` só repetem o que foi pedido. Anote no andamento o que a tela mostra. Se for outro, encerre o trabalhador com `ORCA orchestration worker-stop --dispatch <id>`, acione com o reserva e avise. Se não der para ver, anote "pedido, não confirmado".
+6. **Guarde o endereço.** O `dispatchId` é o da subconversa; não o grave no repositório. O recibo se perdeu ou o comando foi interrompido? Veja `ORCA orchestration worker-list --environment local` antes de repetir: o trabalhador pode ter nascido. Faça o mesmo se a conversa disser que o servidor reiniciou: outra cópia dela pode ter feito o que você ia fazer.
+7. **Encerre a vez**, dizendo quem está com a bola. Não consulte nem rode `check` em repetição: o Orca acorda você.
 
-**Continuar a subconversa:** `ORCA orchestration send --to dispatch:<id> --subject "<tarefa>" --body-file <arquivo>`, mesmo que o trabalhador já tenha fechado. Use sempre o `dispatchId` mais recente dele: cada continuação gera outro. Se o recibo disser `started_fresh`, ele voltou sem a memória: mande o pedido completo e avise. Trocar o modelo exige um trabalhador novo.
+**Continuar a subconversa:** `ORCA orchestration send --to dispatch:<id> --subject "<tarefa>" --body-file <arquivo>`, mesmo que o trabalhador já tenha fechado. Use sempre o `dispatchId` mais recente dele: cada continuação gera outro. Se o recibo disser `started_fresh`, ele voltou sem a memória: mande o pedido completo e avise. Trocar o modelo exige um trabalhador novo. Recibo com `reopened` ou `not carrying over model`: o modelo não foi repassado, então confira-o na tela como ao acionar; se for outro, encerre e acione um novo com `--model`.
 
 **Trabalhador do OpenCode que já fechou:** antes de continuá-lo, veja o `liveness` em `ORCA orchestration worker-show --dispatch <id>`. Se não for `live`, rode `opencode service status`. Deu `stopped`? Não o continue nem ligue o serviço: qualquer um dos dois faz o OpenCode retomar em dobro as conversas em andamento, inclusive esta. Acione um trabalhador novo, com o pedido completo, e avise o usuário para ligar o serviço quando nenhuma conversa estiver trabalhando.
 
@@ -59,7 +61,7 @@ O Orca não tem comando para limpar o contexto de um trabalhador. Por isso, cada
 - **Entrega com perguntas:** a tarefa não acabou, mesmo com `succeeded`. Leve ao usuário o que só ele decide, com a recomendação, encerre a vez e, com a resposta, continue a subconversa. O resto, responda pelo que a spec, o andamento ou uma decisão dele já resolvem.
 - **Pergunta por `ask` (`question`):** se a resposta já existe, mande-a com `ORCA orchestration reply --id <mensagem> --body "<resposta>"`. Se depende do usuário, responda assim na mesma vez, antes de falar com ele: "Não decida. Encerre com worker_done, devolvendo a pergunta." Se você encerrar a vez sem responder, o Orca manda o papel decidir sozinho.
 - **Pedido de permissão:** quem aprova é o usuário, na tela. Se ele ligou no Orca a opção de a condução aprovar, aprove só o que já está autorizado; merge, exclusão e push forçado, nunca.
-- **Parou sem entregar (`escalation`):** veja `ORCA orchestration worker-show --dispatch <id>` antes de qualquer coisa. Fechado por alguém, e não por você (`closedBy: user`, "closed in Orca" ou "closed by operator request"): não é queda. Leia o que ficou pronto, conte ao usuário, pergunte e espere, mesmo que o aviso do Orca mande começar de novo. Saída confirmada (`exited`) sem nada disso: vale a regra do agente que caiu. Sem certeza de que parou (`lost` ou `unverifiable`): conte e não acione outro no mesmo espaço.
+- **Parou sem entregar (`escalation`):** veja `ORCA orchestration worker-show --dispatch <id>` antes de qualquer coisa. Fechado por alguém, e não por você (`closedBy: user`, "closed in Orca" ou "closed by operator request"): não é queda. Leia o que ficou pronto, conte ao usuário, pergunte e espere, mesmo que o aviso do Orca mande começar de novo. Saída confirmada (`exited`) sem nada disso: confira a branch e vale a regra do agente que caiu; se o antigo voltar e entregar depois, compare as duas entregas antes de aceitar. Sem certeza de que parou (`lost` ou `unverifiable`): conte e não acione outro no mesmo espaço.
 - **`worker-start` falhou com `agent_not_in_foreground`:** falta o comando `ps` naquela máquina. Diga isso ao usuário; repetir não resolve.
 
 **Merge ou envio recusado pelo servidor:** quem cuida do servidor do Orca pode barrar de propósito o merge e o envio à branch principal. A recusa vale mesmo com o merge autorizado. Não a contorne com `--no-verify`, push direto, outra credencial nem mudança na guarda: conte o que foi recusado e entregue o link do PR para o usuário fazer o merge.
