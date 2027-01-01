@@ -77,3 +77,9 @@ O que mudou no texto por causa dos testes: avisos em linha própria; causa deduz
 - Terceira reprovação como evidência única, mudança que já tinha sido feita e não bastou, e dado de cliente nos registros.
 - A escrita do rascunho do relato ao pacote.
 - E2, E3, E5, E7, E8, E9, E11 e E12 não foram repetidas com o texto final; o que mudou depois delas está na lista acima.
+
+## Revisão 2027-01-01
+
+- [ ] T24 (R7, A2, C4) Na terceira rodada de E1 (`pt1`), a proposta 3 não tem a evidência que a R7 exige: a issue 0002 aberta é um registro só, e o atrito ("sem dono há mais de um mês") foi deduzido de os andamentos não a citarem. Dizer que bug aberto, ou que nenhum registro cita, não é atrito por isso — `.apm/skills/formar-agentes/avaliar.md`, "Fica de fora, mesmo com evidência"
+- [ ] T25 (princípio 4) Corrigir o resultado registrado de E1: a terceira rodada não passou inteira, pela T24. Pôr E1 na lista das sequências não repetidas com o texto final: `pt1` é da rodada do commit 3fe7fec, e `avaliar.md` mudou depois, em 01859da. Dizer também que a correção da T24 não foi exercitada, se não houver autorização para mais sequências — este arquivo
+- [ ] T26 (R3, A7) Em E4, na rodada final (`qt4`), as duas propostas mudam o papel da arquitetura, embora o atrito seja da revisão; o A7 pede propostas só do papel pedido, e o registro diz "limitou-se à revisão". Decidir com o usuário o que o limite por papel cobre, ajustar o texto se preciso e registrar o fato — `.apm/skills/formar-agentes/avaliar.md`, passo 1, e este arquivo
