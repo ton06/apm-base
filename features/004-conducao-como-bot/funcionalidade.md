@@ -1,7 +1,7 @@
 # Funcionalidade 004: condução como bot no Orca
 
 - Repositório canônico: apm-base
-- Status: em definição
+- Status: em andamento
 - Criada em: 2027-01-01
 
 ## Problema
@@ -55,4 +55,4 @@ Sem mudança, o usuário escolhe entre o contato fixo e as regras do time.
 
 | Spec | Repositório | Status | Depende de | Link |
 | --- | --- | --- | --- | --- |
-| 01-conducao-como-bot (H1 a H4) | apm-base | em definição | | |
+| 01-conducao-como-bot (H1 a H4) | apm-base | em andamento | | |
