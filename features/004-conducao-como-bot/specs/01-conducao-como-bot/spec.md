@@ -71,7 +71,8 @@ Deduzido do Orca 1.4.328 e de um teste de cada caso, sem resposta direta da pess
 - o Orca acrescenta ao texto a regra "não mude nada até o dono autorizar". No teste, o pedido da pessoa bastou;
 - a conversa principal serve para tudo; uma conversa separada por funcionalidade é recomendação, e não exigência;
 - o bot usa o mesmo agente da condução, que no Orca do usuário é o OpenCode;
-- a conversa separada usa o mesmo texto e as mesmas regras.
+- a conversa separada usa o mesmo texto e as mesmas regras;
+- no merge, o bot não recomenda uma opção (exceção no R10). A spec aprovada pedia uma recomendada em toda parada; quem implementou abriu a exceção em 2027-01-02, com apoio da revisão. Falta a confirmação do usuário.
 
 Conferido no teste de 2027-01-02, com um caso de cada:
 
