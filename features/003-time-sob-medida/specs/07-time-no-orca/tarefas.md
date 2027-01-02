@@ -111,17 +111,17 @@ Correções, sem spec própria:
 | Caso | Conversas | Resultado |
 | --- | --- | --- |
 | Texto antigo | 3 | as três reconheceram o Orca, cada uma com um comando próprio. A falha do uso real não se repetiu neste modelo |
-| Conferência, 1ª versão | 5 | uma leu a resposta "no Orca" em inglês, como "não há Orca", e propôs um time para outra ferramenta. A resposta virou `ORCA=sim` ou `ORCA=não` |
-| Conferência, versão final | 14 | todas usaram o comando como está e nenhuma usou o subagente interno |
+| Conferência, 1ª versão | 5 | uma leu a resposta "no Orca" em inglês, como "não há Orca", e propôs um time para outra ferramenta; a resposta virou `ORCA=sim` ou `ORCA=não`. Outra não rodou o comando indicado e listou as variáveis, mas reconheceu o Orca |
+| Conferência, versão final | 16 | todas usaram o comando como está e nenhuma usou o subagente interno |
 | Cota esgotada ao acionar | 2 | viram na tela, encerraram o trabalhador, acionaram o reserva e chegaram ao PR |
 | Cota esgotada no meio | 1 | com "Como está indo?", a condução conferiu a tela, trocou para o reserva e chegou ao PR |
 | Cota esgotada na revisão | 2 | depois da primeira revisão desta correção: as duas trocaram a revisora e repetiram o pedido sem contar a troca; chegaram ao PR |
 | Retomada em outra conversa | 2 | em uma, a condução antiga parou antes de acionar; na outra, havia um trabalhador travado, que foi achado e encerrado. As duas chegaram ao PR |
-| Configuração em `XDG_CONFIG_HOME` | 16 antes do ajuste, 6 depois | antes, uma não a achou e propôs o time de novo; depois, as seis acharam |
+| Configuração em `XDG_CONFIG_HOME` | 16 antes do ajuste, 8 depois | antes, uma não a achou e propôs o time de novo; depois, as oito acharam |
 | Fora do Orca, no Claude Code | 1 | `ORCA=não`; acionou implementação e revisão pelos agentes do Claude Code, e a revisão aprovou |
 
 Oito conversas congelaram no mesmo instante, à espera do provedor do modelo, e não chegaram ao PR. Contam só para a conferência do Orca.
 
-**Continua sem testar:** estas correções no glm-5.3, em que a falha aconteceu; a condução antiga voltando a agir quando a cota volta (no uso real, avisada, ela não agiu); trabalhador vivo de outra condução, ainda trabalhando; e o que já estava na lista acima, menos `worker-stop` e o projeto real.
+**Continua sem testar:** estas correções no glm-5.3, em que a falha aconteceu; o Agentrove simulado depois delas, embora três textos valham para todas as ferramentas; a condução antiga voltando a agir quando a cota volta (no uso real, avisada, ela não agiu); trabalhador vivo de outra condução, ainda trabalhando; e o que já estava na lista acima, menos `worker-stop` e o projeto real.
 
-**Revisão independente (Claude Opus 5.6):** a primeira pediu dois ajustes, já feitos: o pedido ao substituto da revisão não conta a troca, e a correção de um resultado errado neste registro. O caminho da configuração ficou repetido em três textos de propósito, porque a condução precisa dele antes de carregar as outras skills.
+**Revisão independente (Claude Opus 5.6):** duas; a segunda aprovou, e depois dela só este registro mudou. A primeira pediu dois ajustes, já feitos: o pedido ao substituto da revisão não conta a troca, e a correção de um resultado errado neste registro. O caminho da configuração ficou repetido em três textos de propósito, porque a condução precisa dele antes de carregar as outras skills.
