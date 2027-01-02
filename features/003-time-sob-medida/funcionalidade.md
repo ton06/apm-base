@@ -1,7 +1,7 @@
 # Funcionalidade 003: time sob medida
 
 - Repositório canônico: apm-base
-- Status: em andamento
+- Status: concluída
 - Criada em: 2026-12-28
 
 ## Problema
