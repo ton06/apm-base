@@ -30,7 +30,7 @@ Sem sabatina própria: respondem a esta fatia as regras da funcionalidade e um t
 
 ### Decisões em "Needs you"
 
-- **R10**: toda parada que espera a pessoa deve aparecer em "Needs you", com a pergunta, as opções e a recomendada, além de estar na conversa.
+- **R10**: toda parada que espera a pessoa deve aparecer em "Needs you", com a pergunta, as opções e a recomendada, além de estar na conversa. No merge não há recomendada: a decisão é da pessoa. O bot sem projeto vinculado é a exceção, no R7.
 - **R11**: respondida em qualquer um dos dois lugares, a pergunta deve sair de "Needs you" e não ser feita de novo.
 - **R12**: resposta dada em "Needs you" vale como a da conversa, inclusive como autorização, desde que o Orca a mostre como sendo da própria pessoa. Resposta de outra pessoa, de outro bot, de um trabalhador ou de um conector não autoriza.
 - **R13**: a autorização de merge pedida ali deve dizer o PR e a base, e continua valendo só para o que o PR tinha naquele momento.
