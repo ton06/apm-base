@@ -106,7 +106,7 @@ Correções, sem spec própria:
 - [x] T27 (R6, A11) Os dois lugares da configuração no próprio agente da condução — `.apm/agents/time-conducao.agent.md`, `.apm/skills/trabalhar-em-time/SKILL.md`
 - [x] T28 Teste em uso das três correções e registro — este arquivo
 
-**Como foi testado:** Orca descartável, mesma versão, `gh` falso, tudo no DeepSeek v4.1 Flash. Um intermediário respondia "cooling down" no lugar do glm-5.3, que não foi usado.
+**Como foi testado:** Orca descartável, mesma versão, `gh` falso, tudo no DeepSeek v4.1 Flash. Um intermediário fazia o papel do glm-5.3, que não foi usado: respondia "cooling down" ou, até a hora de cortar a cota, atendia com o DeepSeek.
 
 | Caso | Conversas | Resultado |
 | --- | --- | --- |
@@ -115,10 +115,13 @@ Correções, sem spec própria:
 | Conferência, versão final | 14 | todas usaram o comando como está e nenhuma usou o subagente interno |
 | Cota esgotada ao acionar | 2 | viram na tela, encerraram o trabalhador, acionaram o reserva e chegaram ao PR |
 | Cota esgotada no meio | 1 | com "Como está indo?", a condução conferiu a tela, trocou para o reserva e chegou ao PR |
+| Cota esgotada na revisão | 2 | depois da primeira revisão desta correção: as duas trocaram a revisora e repetiram o pedido sem contar a troca; chegaram ao PR |
 | Retomada em outra conversa | 2 | em uma, a condução antiga parou antes de acionar; na outra, havia um trabalhador travado, que foi achado e encerrado. As duas chegaram ao PR |
 | Configuração em `XDG_CONFIG_HOME` | 16 antes do ajuste, 6 depois | antes, uma não a achou e propôs o time de novo; depois, as seis acharam |
-| Fora do Orca, no Claude Code | 1 | `ORCA=não`; acionou implementação e revisão pelos agentes do Claude Code. O limite de tempo cortou a revisão |
+| Fora do Orca, no Claude Code | 1 | `ORCA=não`; acionou implementação e revisão pelos agentes do Claude Code, e a revisão aprovou |
 
 Oito conversas congelaram no mesmo instante, à espera do provedor do modelo, e não chegaram ao PR. Contam só para a conferência do Orca.
 
 **Continua sem testar:** estas correções no glm-5.3, em que a falha aconteceu; a condução antiga voltando a agir quando a cota volta (no uso real, avisada, ela não agiu); trabalhador vivo de outra condução, ainda trabalhando; e o que já estava na lista acima, menos `worker-stop` e o projeto real.
+
+**Revisão independente (Claude Opus 5.6):** a primeira pediu dois ajustes, já feitos: o pedido ao substituto da revisão não conta a troca, e a correção de um resultado errado neste registro. O caminho da configuração ficou repetido em três textos de propósito, porque a condução precisa dele antes de carregar as outras skills.

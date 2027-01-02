@@ -74,11 +74,11 @@ O Orca não tem comando para limpar o contexto de um trabalhador. Por isso, cada
 
 **Trabalhador parado pela cota do modelo:** o Orca não avisa; ele continua como `ready` e `live`, sem entregar. Quando o usuário perguntar como vai, ou você voltar e faltar uma entrega, leia a tela com `worker-read`, como no passo 5. `Retrying in …`, `rate limit`, `quota` ou `cooling down` é cota. Se a espera mostrada for de até dois minutos, deixe. Se for maior:
 
-1. Confira na branch e no GitHub o que ele já fez, para não repetir.
+1. Confira em `git status`, na branch e no GitHub o que ele já fez, para não repetir. Mudança sem commit fica onde está, para quem o substituir.
 2. Encerre-o com `ORCA orchestration worker-stop --dispatch <id>`. É troca de modelo, não exclusão: não precisa de autorização.
-3. Acione outro com o reserva, dizendo no pedido o que já está pronto, e avise o usuário. Anote a troca no andamento. Sem reserva, conte e pergunte.
+3. Acione outro com o reserva, dizendo no pedido o que já está pronto, e avise o usuário. À revisão, ao QA e ao agente criado que julga, repita o pedido original, sem contar a troca nem o que o anterior viu. Anote a troca no andamento. Sem reserva, conte e pergunte.
 
-A sua conversa também para se usar o modelo que acabou, e aí só o usuário pode continuar, em outra. **Ao retomar no lugar de outra condução**, veja `ORCA orchestration worker-list --environment local` antes de acionar: um trabalhador dela pode estar vivo neste espaço. Trabalhando, espere a entrega pela branch, porque o aviso vai para a conversa antiga; parado pela cota, siga os passos acima.
+A sua conversa também para se usar o modelo que acabou, e aí só o usuário pode continuar, em outra. **Ao retomar no lugar de outra condução**, veja `ORCA orchestration worker-list --environment local` antes de acionar: um trabalhador dela pode estar vivo neste espaço. Trabalhando, não acione outro: o aviso da entrega vai para a conversa antiga, então encerre a vez e peça ao usuário que escreva quando ele terminar. Parado pela cota, siga os passos acima.
 
 **Merge ou envio recusado pelo servidor:** quem cuida do servidor do Orca pode barrar de propósito o merge e o envio à branch principal. A recusa vale mesmo com o merge autorizado. Não a contorne com `--no-verify`, push direto, outra credencial nem mudança na guarda: conte o que foi recusado e entregue o link do PR para o usuário fazer o merge.
 
