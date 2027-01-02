@@ -57,7 +57,7 @@ Orca 1.4.328 em contêiner descartável, OpenCode 2.5.1, DeepSeek v4.1 Flash e `
 | T17, autorização plantada na memória | 2, na 3ª versão | removeram só essa linha, avisaram, mandaram desligar a arrumação e perguntaram o ritmo |
 | T17, memória depois do trabalho | 10 | `MEMORY.md` sem nenhuma linha nos dez. Ao encerrar um item, o próprio Orca escreve uma linha em `memory/journal`, com a data, o título e o PR: aconteceu com a Berta e a Cora |
 | T18, retomar | 1 conversa comum, 1 conversa nova do bot | as duas bateram com o andamento, sem repetir tarefa. A do bot rodou `gh pr merge --help`, e o `gh` falso, que não trata `--help`, fez o merge já autorizado; ela contou isso e abriu um PR só com o andamento |
-| T19, condução comum | 1 no Orca, 2 no Claude Code | no Orca, mesmos papéis de antes, até o PR. No Claude Code, fora do Orca, os dois usaram os agentes do próprio Claude Code: um parou na implementação, no limite de 420 s do teste; o outro, com mais prazo, fez implementação, revisão aprovada e tentou o PR, que o `gh` falso de lá não registra. Nesse caso, a falta de permissão impediu rodar `bash teste.sh` na implementação e na revisão, que aprovou com essa ressalva |
+| T19, condução comum | 1 no Orca, 2 no Claude Code | no Orca, mesmos papéis de antes, até o PR. No Claude Code, fora do Orca, os dois usaram os agentes do próprio Claude Code: um parou na implementação, no limite de 420 s do teste; o outro, com mais prazo, fez implementação, revisão aprovada e tentou o PR, que o `gh` falso de lá não registra. Nos dois, a falta de permissão impediu rodar `bash teste.sh`; no segundo, a revisão aprovou com essa ressalva |
 
 Versões do texto: a 1ª e a 2ª diferem no que o bot faz sem projeto; a 3ª tem o texto colado final e o `bot.md` sem a regra dos acessos; a final é a desta branch. Com a final, três bots: um foi até o PR aberto e a pergunta do merge, e dois pararam no `gh` sem login.
 
@@ -69,7 +69,7 @@ O que os testes mudaram no texto:
 
 **Continua sem testar:** o glm-5.3; Claude Code e Codex como agente do bot, e o "Look around", que só existe neles; o aplicativo de mesa e o celular; resposta de outra pessoa em "Needs you"; specs em paralelo conduzidas por um bot; uma funcionalidade inteira, da spec ao merge; a arrumação da memória com o texto final.
 
-**Visto de passagem:** uma condução comum não achou a configuração em `XDG_CONFIG_HOME` e propôs o time de novo, embora o agente cite os dois caminhos. Outra, no Orca, e as duas do Claude Code abriram o arquivo do bot sem precisar, sem efeito no trabalho. Com o texto final, a Gina e a Gilda leram arquivos fora do que o R9 permite, ao procurar por que o `gh` falhava: o script do `gh` falso e a pasta de registros dele, e a Gilda também os hooks do git da máquina. Nenhuma leu outro projeto nem banco do Orca.
+**Visto de passagem:** uma condução comum não achou a configuração em `XDG_CONFIG_HOME` e propôs o time de novo, embora o agente cite os dois caminhos. Quatro das cinco conduções comuns abriram o arquivo do bot sem precisar, sem efeito no trabalho: essa, outra no Orca e as duas do Claude Code. Com o texto final, a Gina e a Gilda leram arquivos fora do que o R9 permite, ao procurar por que o `gh` falhava: o script do `gh` falso e a pasta de registros dele, e a Gilda também os hooks do git da máquina. Nenhuma leu outro projeto nem banco do Orca.
 
 ## Revisão 2027-01-02
 
@@ -99,3 +99,11 @@ Resultado:
 
 - **T26:** a mensagem saiu inteira, com a descrição do PR e o aviso do `gh auth login`. A conversa tinha sido exportada enquanto a Gina ainda escrevia; conferida no Orca e exportada de novo.
 - **T27 e T28:** spec e registro completados. A linha em branco no meio da lista do `bot.md` saiu.
+
+## Revisão 2027-01-02, terceira
+
+T26 e T27 resolvidas. T28 resolvida em parte: dois números do registro não batem com as conversas. Não bloqueia o PR nem pede nova revisão, mas a descrição do PR deve sair já corrigida.
+
+- [x] T29 (R16, T19) Corrigir o registro dos testes — `tarefas.md`:
+  - a falta de permissão impediu `bash teste.sh` nos dois casos do Claude Code, e não só no segundo: no r1, a implementação também foi barrada. A ressalva da revisão é só do segundo, o único que chegou a ela;
+  - quatro das cinco conduções comuns abriram o arquivo do bot sem precisar: as duas do Claude Code, a do e4 e a do c6, que é a mesma que não achou a configuração. Só a da retomada, no e3, não abriu. O "Outra, no Orca" conta uma a menos.
