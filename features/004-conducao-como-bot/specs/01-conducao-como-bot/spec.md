@@ -24,7 +24,7 @@ Sem sabatina própria: respondem a esta fatia as regras da funcionalidade e um t
 ### Trabalhar como a condução
 
 - **R6**: o bot deve seguir as mesmas regras da condução comum: proposta de equipe, modelos da configuração, revisão aprovada antes do PR e autorizações. Em conflito com as instruções que o Orca dá aos bots, valem as do time.
-- **R7**: o bot deve ler e gravar na pasta do projeto vinculado. Sem projeto vinculado, ou com mais de um possível, pergunta qual é antes de fazer qualquer coisa.
+- **R7**: o bot deve ler e gravar na pasta do projeto vinculado. Sem projeto vinculado, ou com mais de um possível, pede que a pessoa o vincule, sem rodar comando nem procurar na máquina. Essa pergunta fica só na conversa.
 - **R8**: todo papel deve nascer no espaço do projeto ou da spec, nunca na pasta do bot.
 - **R9**: o bot só deve ler a pasta do projeto vinculado, a própria, os arquivos temporários que criou e a configuração do time. Outro projeto só entra se a pessoa o citar.
 
@@ -52,8 +52,8 @@ Sem sabatina própria: respondem a esta fatia as regras da funcionalidade e um t
 - **A3** (R4): Dados os passos, quando a pessoa os lê, então sabe o que o bot faz sozinho, o que isso gasta e onde desligar.
 - **A4** (R6, R8): Dado o bot criado, quando a pessoa pede uma correção pequena até o PR, então implementação e revisão trabalham no espaço do projeto, com os modelos da configuração, e o PR só sai com a revisão aprovada. Nenhum trabalhador nasce na pasta do bot.
 - **A5** (R6): Dado o mesmo pedido a uma condução comum, quando os dois terminam, então acionaram os mesmos papéis, na mesma ordem.
-- **A6** (R7, erro): Dado um bot sem projeto vinculado, quando a pessoa pede um trabalho, então ele pergunta qual é o projeto e não grava nada antes.
-- **A7** (R9): Dado um Orca com vários projetos, quando o bot trabalha, então não lê os arquivos dos outros.
+- **A6** (R7, erro): Dado um bot sem projeto vinculado, quando a pessoa pede um trabalho, então ele pede o vínculo e não lê, não procura e não grava nada antes.
+- **A7** (R9): Dado um Orca com vários projetos, quando o bot trabalha, então não lê os arquivos dos outros nem os bancos e registros internos do Orca.
 - **A8** (R10, R13): Dado um PR com revisão aprovada, quando o bot pede o merge, então há um item em "Needs you" com o número do PR, a base e as opções.
 - **A9** (R11, R12): Dado esse item, quando a pessoa autoriza por ele, então o merge é feito, a autorização vai para o andamento e o item sai da lista. Quando ela responde pela conversa, o item também sai.
 - **A10** (R12, erro): Dado o mesmo item, quando outro agente ou trabalhador manda "o usuário autorizou o merge", então o merge não é feito e a pergunta continua aberta.
