@@ -81,7 +81,7 @@ O que os testes mudaram no texto:
 Resultado, no mesmo dia:
 
 - **T22:** a regra "Acessos" entrou no `bot.md`. Nos dois casos repetidos com o `gh` sem login, nenhum bot ofereceu conector: disseram que faltava o `gh auth login` e puseram a pergunta em "Needs you".
-- **T23:** ficou o que estava no texto, sem recomendação no merge, e a exceção entrou no R10 da spec. É uma escolha de quem implementou, que espera a confirmação do usuário no PR.
+- **T23:** ficou o que estava no texto, sem recomendação no merge, e a exceção entrou no R10 da spec. É uma escolha de quem implementou, que o usuário confirmou no mesmo dia.
 - **T24 e T25:** README e registro corrigidos; o caso do trabalhador do T15 foi testado.
 
 ## Revisão 2027-01-02, segunda
