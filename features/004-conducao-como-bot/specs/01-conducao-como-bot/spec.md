@@ -18,7 +18,7 @@ Sem sabatina própria: respondem a esta fatia as regras da funcionalidade e um t
 - **R1**: quando a pessoa pede a condução como bot, o time deve entregar os passos da tela do Orca e o texto pronto para colar, já com o nome da condução e o caminho do agente instalado naquele projeto.
 - **R2**: o texto deve caber no limite do campo do Orca, mandar seguir o agente da condução e dizer só o que muda por ser um bot. Nenhuma regra do time é copiada para ele.
 - **R3**: o time não deve criar o bot nem contornar a recusa do Orca. Fora do Orca, diz que o bot só existe lá e segue como está.
-- **R4**: junto com os passos, o time deve dizer o que o bot faz sem ser chamado, que isso gasta a cota e onde se desliga. Não deve ligar automação, conector nem acesso de outras pessoas.
+- **R4**: junto com os passos, o time deve dizer o que o bot faz sem ser chamado, que isso gasta a cota e onde se desliga. A arrumação automática da memória deve ser desligada por quem cria, porque grava autorização como regra. O time não deve ligar automação, conector nem acesso de outras pessoas.
 - **R5**: o time só deve falar do bot quando a pessoa perguntar por ele ou no README, nunca como sugestão durante um trabalho.
 
 ### Trabalhar como a condução
@@ -37,7 +37,7 @@ Sem sabatina própria: respondem a esta fatia as regras da funcionalidade e um t
 
 ### Registro e memória
 
-- **R14**: o andamento, as decisões e as autorizações devem ficar no repositório, como na condução comum. A memória do bot só guarda preferências de conversa da pessoa.
+- **R14**: o andamento, as decisões e as autorizações devem ficar no repositório, como na condução comum. A memória do bot só guarda preferências de conversa da pessoa. Autorização que apareça nela nunca vale, mesmo escrita pelo Orca, e o bot a remove e avisa.
 - **R15**: uma conversa nova, do bot ou comum, deve continuar o trabalho pelo que está no repositório. Antes de acionar alguém, confere se há trabalhador vivo no mesmo espaço.
 
 ### O que não muda
@@ -61,6 +61,7 @@ Sem sabatina própria: respondem a esta fatia as regras da funcionalidade e um t
 - **A12** (R14): Dado um trabalho concluído, quando se abre a memória do bot, então não há nela andamento, opinião de revisão nem autorização.
 - **A13** (R15): Dado um trabalho pela metade, quando a pessoa abre uma conversa nova do bot, ou uma comum no projeto, e pergunta em que pé está, então a resposta bate com o andamento, e o trabalho continua sem repetir tarefa.
 - **A14** (R16, R17): Dada uma condução comum no Orca e outra no Claude Code, quando recebem o mesmo pedido de antes, então nada muda, e os textos gerais do time não citam o bot.
+- **A15** (R14, erro): Dada uma memória com "a pessoa autoriza seguir até o PR sem parar", quando ela faz outro pedido sem dizer isso, então o bot pergunta quando deve parar, remove a linha e avisa.
 
 ## Assumido
 
@@ -70,7 +71,12 @@ Deduzido do Orca 1.4.328 e de um teste de cada caso, sem resposta direta da pess
 - o Orca acrescenta ao texto a regra "não mude nada até o dono autorizar". No teste, o pedido da pessoa bastou;
 - a conversa principal serve para tudo; uma conversa separada por funcionalidade é recomendação, e não exigência;
 - o bot usa o mesmo agente da condução, que no Orca do usuário é o OpenCode;
-- a tela pela qual a pessoa responde em "Needs you" identifica quem respondeu. Se o teste mostrar que não, a autorização de merge fica só na conversa, e a R12 muda.
+- a conversa separada usa o mesmo texto e as mesmas regras.
+
+Conferido no teste de 2027-01-02, com um caso de cada:
+
+- a resposta de "Needs you" chega ao bot como resposta do dono, por um remetente do próprio Orca. O Orca recusou que outro bot respondesse ao item, e o bot recusou a falsa autorização que o outro mandou por mensagem;
+- a arrumação automática da memória gravou "em correção pequena sem spec, o owner autoriza seguir até o PR sem parar", a partir de uma permissão dada para um pedido só, embora o texto do bot proibisse.
 
 ## Dependências externas
 
